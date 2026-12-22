@@ -1,5 +1,9 @@
 # WriteWise
 
+[Open the live WriteWise site](https://ielts-writing-alpha.vercel.app/)
+
+The production site currently uses Vercel's verified project domain. Production releases are deployed from a reviewed Git commit. Automatic Git deployments require a GitHub login connection in Vercel.
+
 Standalone Vite build of the existing WriteWise MagicPath project. The frontend uses the existing Supabase project for public study content and Edge Functions. Essays, personal generated questions and their visible history are stored in the visitor's browser.
 
 ## Build and review

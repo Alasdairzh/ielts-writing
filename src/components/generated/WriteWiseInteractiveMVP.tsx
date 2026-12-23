@@ -547,6 +547,106 @@ function Pill({
   };
   return <span className={"inline-flex rounded-full px-2.5 py-1 text-xs font-medium " + styles[tone]}>{children}</span>;
 }
+type CambridgeFigure = {
+  title: string;
+  description: string;
+  table?: string[][];
+  pies?: { categories: string[]; series: { label: string; values: number[] }[] };
+};
+
+const cambridgeFigures: Record<string, CambridgeFigure> = {
+  "5-4": {
+    title: "六座城市的地铁系统",
+    description: "Compare six underground networks in terms of when they opened, their route lengths and annual passenger numbers.",
+    table: [
+      ["City", "Opened", "Route (km)", "Passengers (millions/year)"],
+      ["London", "1863", "394", "775"], ["Paris", "1900", "199", "1,191"],
+      ["Tokyo", "1927", "155", "1,927"], ["Washington DC", "1976", "126", "144"],
+      ["Kyoto", "1981", "11", "45"], ["Los Angeles", "2001", "28", "50"]
+    ]
+  },
+  "7-1": {
+    title: "五国消费支出占比",
+    description: "The figures show the shares of consumer spending devoted to three groups of goods and services in five countries in 2002.",
+    table: [
+      ["Country", "Food, drinks & tobacco", "Clothes & shoes", "Leisure & education"],
+      ["Ireland", "28.91%", "6.43%", "2.21%"], ["Italy", "16.36%", "9.00%", "3.20%"],
+      ["Spain", "18.80%", "6.51%", "1.98%"], ["Sweden", "15.77%", "5.40%", "3.22%"],
+      ["Turkey", "32.14%", "6.63%", "4.35%"]
+    ]
+  },
+  "8-2": {
+    title: "英国学校年度支出",
+    description: "The charts compare how a school in the UK divided its annual expenditure among five categories at ten-year intervals.",
+    pies: {
+      categories: ["Teaching staff", "Other staff", "Learning resources", "Furniture & equipment", "Insurance"],
+      series: [
+        { label: "1981", values: [40, 28, 15, 15, 2] },
+        { label: "1991", values: [50, 22, 20, 5, 3] },
+        { label: "2001", values: [45, 15, 9, 23, 8] }
+      ]
+    }
+  },
+  "10-1": {
+    title: "澳大利亚家庭能耗与温室气体排放",
+    description: "Compare the shares of energy consumed by different activities in an average Australian home with their contributions to household greenhouse gas emissions.",
+    pies: {
+      categories: ["Space heating", "Water heating", "Other appliances", "Refrigeration", "Lighting", "Cooling"],
+      series: [
+        { label: "Energy consumption", values: [42, 30, 15, 7, 4, 2] },
+        { label: "Greenhouse gas emissions", values: [15, 32, 28, 14, 8, 3] }
+      ]
+    }
+  },
+  "10-2": {
+    title: "公平贸易咖啡与香蕉销售额",
+    description: "The figures compare sales of Fairtrade coffee and bananas across five European markets in two years. All amounts are in millions of euros.",
+    table: [
+      ["Market", "Coffee 1999", "Coffee 2004", "Bananas 1999", "Bananas 2004"],
+      ["UK", "1.5", "20", "1", "5.5"], ["Switzerland", "3", "6", "15", "47"],
+      ["Denmark", "1.8", "2", "2", "0.9"], ["Belgium", "1", "1.7", "0.6", "4"],
+      ["Sweden", "0.8", "1", "1.8", "1"]
+    ]
+  },
+  "17-2": {
+    title: "英国某地区警务资金来源与支出",
+    description: "Compare the sources of police funding in one British area and the allocation of that budget in 2017 and 2018. Funding is shown in millions of pounds.",
+    table: [
+      ["Funding (£m)", "2017", "2018"], ["Central government", "175.5", "177.8"],
+      ["Local taxes", "91.2", "102.3"], ["Other sources", "38.0", "38.5"],
+      ["Total", "304.7", "318.6"]
+    ],
+    pies: {
+      categories: ["Pay", "Technology", "Buildings & transport"],
+      series: [{ label: "2017", values: [75, 8, 17] }, { label: "2018", values: [69, 14, 17] }]
+    }
+  },
+  "20-1": {
+    title: "纽约市人口与地区分布",
+    description: "The table compares the population of New York City with figures for Manhattan and the other four boroughs combined (Brooklyn, the Bronx, Queens and Staten Island). Percentages refer to shares of the city total.",
+    table: [
+      ["Year", "New York City", "Manhattan", "Other four boroughs"],
+      ["1800", "79,216", "60,515 (76%)", "18,701 (24%)"],
+      ["1900", "3,437,202", "1,850,093 (54%)", "1,587,109 (46%)"],
+      ["2000", "8,009,185", "1,538,096 (19%)", "6,471,089 (81%)"]
+    ]
+  }
+};
+
+function figureFor(question: CatalogQuestion) {
+  if (question.source_kind !== "cambridge" || question.exam_type !== "Academic" || question.task_type !== "Task 1") return;
+  const volume = question.title.match(/^Cambridge IELTS (\d+)\b/)?.[1];
+  const key = volume + "-" + question.test_number;
+  const figure = cambridgeFigures[key];
+  if (!figure) return;
+  const data = figure.table?.map(row => row.join(" | ")).join("\n");
+  const shares = figure.pies?.series.map(row => row.label + ": " +
+    row.values.map((value, i) => figure.pies?.categories[i] + " " + value + "%").join(", ")).join("\n");
+  const prompt = ["[Cambridge " + key + "]", figure.description,
+    "Summarise the main features of the information and make relevant comparisons.", data, shares].filter(Boolean).join("\n\n");
+  return { ...figure, prompt };
+}
+
 function readExamTable(prompt: string) {
   const lines = prompt.split("\n");
   const separator = /\s*\|\s*|\t+| {2,}/;
@@ -581,6 +681,8 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
   const indexed = /（完整题干请查看|（请先打开官方来源/.test(prompt);
   const small = task === "Task 1";
   const parts = normalized.split(/\n\n+/);
+  const reference = normalized.match(/^\[Cambridge (\d+-\d+)\]/);
+  const figure = reference && cambridgeFigures[reference[1]];
   const table = small && !material ? readExamTable(normalized) : null;
   const chartType = table?.text.match(/^\[(Line Graph|Bar Chart|Pie Chart) %\]\n/);
   const dataTable = table ? <div className="overflow-x-auto">
@@ -594,7 +696,9 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
     </table>
   </div> : null;
   let visual = dataTable;
-  if (chartType && table) {
+  if (figure?.pies) {
+    visual = <div className="space-y-4">{dataTable}<Pies {...figure.pies} /></div>;
+  } else if (chartType && table) {
     const years = table.headers.slice(1);
     const series = table.rows.map(([label, ...values]) => ({ label, values: values.map(Number) }));
     const pies = years.map((label, index) => ({ label, values: series.map(row => row.values[index]) }));
@@ -609,10 +713,11 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
     url ? <img className="mx-auto h-auto w-full" src={url} alt="本地原题图片" /> : null;
   }
   return <section className="mt-3 min-w-0 bg-white p-1 sm:p-3 text-slate-950">
+    {figure && <p className="mb-2 text-xs text-blue-700">剑桥 {reference[1].replace("-", " · Test ")} · 数据重绘 · 题干改写</p>}
     <h3 className="font-bold tracking-wide">WRITING {task.toUpperCase()}</h3>
     <p className="my-3 text-sm">You should spend about {small ? 20 : 40} minutes on this task.</p>
     <div className="whitespace-pre-line border border-slate-800 p-4 font-serif text-base font-semibold leading-7">
-      {material ? parts[0] + "\n\n" + parts[parts.length - 1] : table?.text.slice(chartType?.[0].length ?? 0) ?? prompt}
+      {figure ? parts.slice(1, 3).join("\n\n") : material ? parts[0] + "\n\n" + parts[parts.length - 1] : table?.text.slice(chartType?.[0].length ?? 0) ?? prompt}
     </div>
     <p className="my-3 text-sm">Write at least {small ? 150 : 250} words.</p>
     {indexed && <label className="block text-sm">打开自己的原题图片（仅本次练习可见，AI 无法读取图片）
@@ -1175,6 +1280,7 @@ export const WriteWiseInteractiveMVP = () => {
   const words = useMemo(() => essay.trim() ? essay.trim().split(/\s+/).length : 0, [essay]);
   const time = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
   const bookVolumeNumbers = Array.from(new Set(catalogBooks.map(book => book.volume_no))).sort((a, b) => a - b);
+  const [figuresOnly, setFiguresOnly] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favoriteQuestionIds, setFavoriteQuestionIds] = useState<Set<string>>(() => {
     try {
@@ -1208,9 +1314,10 @@ export const WriteWiseInteractiveMVP = () => {
     const matchesExam = filterExam === "全部" || q.exam_type === filterExam;
     const matchesTask = filterTask === "全部" || q.task_type === filterTask;
     const matchesCategory = selectedCategorySlug === "全部" || linkedSlugs.includes(selectedCategorySlug);
-    const haystack = [q.title, q.prompt, q.topic || "", q.question_type || "", q.source_name || ""].join(" ").toLowerCase();
+    if (page === "library" && figuresOnly && !figureFor(q)) return false;
+    const haystack = [figureFor(q)?.title, q.title, q.prompt, q.topic || "", q.question_type || "", q.source_name || ""].join(" ").toLowerCase();
     return (!favoritesOnly || favoriteQuestionIds.has(q.id)) && matchesBank && matchesBook && matchesExam && matchesTask && matchesCategory && haystack.includes(search.toLowerCase());
-  }), [page, catalogQuestions, catalogBooks, catalogLinks, catalogCategories, selectedBookVolume, filterExam, filterTask, selectedCategorySlug, search, favoritesOnly, favoriteQuestionIds]);
+  }), [page, catalogQuestions, catalogBooks, catalogLinks, catalogCategories, selectedBookVolume, filterExam, filterTask, selectedCategorySlug, search, figuresOnly, favoritesOnly, favoriteQuestionIds]);
   const introCategories = catalogCategories.filter(category => category.task_type === introTask && (category.exam_type === introExam || category.exam_type === "Both") && category.slug !== "gt_letter");
   const letterStyles = catalogCategories.filter(category => category.category_group === "general_letter_style");
   const letterPurposes = catalogCategories.filter(category => category.category_group === "general_letter_purpose");
@@ -1350,7 +1457,7 @@ export const WriteWiseInteractiveMVP = () => {
   const questionSourceLabel = (question: CatalogQuestion) => question.source_kind === "cambridge" ? "Cambridge 剑桥真题" : question.source_kind === "writewise_original" ? "WriteWise 原创练习" : question.source_kind === "official_sample" ? "官方样题" : question.source_kind === "user_contributed" ? "用户提供 / 回忆题" : "其他来源";
   const verificationStatusLabel = (question: CatalogQuestion) => question.verification_status === "officially_verified" ? "官方核验" : question.verification_status === "source_checked" ? "来源已核对" : "待核验";
   const startCatalogQuestion = (question: CatalogQuestion) => {
-    const promptText = question.rights_status === "metadata_only" ? question.title + (question.source_kind === "official_sample" ? "（请先打开官方来源查看完整图示；本页面不复制原图。）" : "（完整题干请查看对应正版书籍或授权来源。）") : question.prompt || question.title;
+    const promptText = figureFor(question)?.prompt || (question.rights_status === "metadata_only" ? question.title + (question.source_kind === "official_sample" ? "（请先打开官方来源查看完整图示；本页面不复制原图。）" : "（完整题干请查看对应正版书籍或授权来源。）") : question.prompt || question.title);
     setExam(question.exam_type);
     setTask(question.task_type);
     setSelectedQuestion({
@@ -1824,6 +1931,7 @@ export const WriteWiseInteractiveMVP = () => {
     const bankTitle = isCambridgeBank ? "Cambridge · 剑桥官方题库" : isWriteWiseBank ? "WriteWise · 原创练习题库" : "Other IELTS Sources · 其他来源真题";
     const bankSubtitle = isCambridgeBank ? "按剑桥册数、Academic / General Training、Task 和题型查找。未获授权的题目仅展示索引信息。" : isWriteWiseBank ? "收录 WriteWise 独立原创的练习题与 AI 生成练习；与剑桥真题、外部回忆题完全分开。" : "收录官方样题、公开来源题目及用户提供的回忆题；每条记录保留来源名称和核验状态。";
     const clearFilters = () => {
+      setFiguresOnly(false);
       setFavoritesOnly(false);
       setSelectedBookVolume("全部");
       setSelectedCategorySlug("全部");
@@ -1863,16 +1971,16 @@ export const WriteWiseInteractiveMVP = () => {
           <select value={selectedCategorySlug} onChange={e => setSelectedCategorySlug(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="全部">全部题型</option>{catalogCategories.filter(c => (filterExam === "全部" || c.exam_type === filterExam || c.exam_type === "Both") && (filterTask === "全部" || c.task_type === filterTask)).map(c => <option key={c.slug} value={c.slug}>{c.name_zh}</option>)}</select>
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="搜索题目、主题、题型或来源…" className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-400" />
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-500"><span>本题库已收录：<b className="text-slate-800">{activeBankCount}</b> 道</span><span>当前筛选结果：<b className="text-slate-800">{filteredCatalogQuestions.length}</b> 道</span><label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={favoritesOnly} onChange={event => setFavoritesOnly(event.target.checked)} />只看收藏</label></div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-500"><span>本题库已收录：<b className="text-slate-800">{activeBankCount}</b> 道</span><span>当前筛选结果：<b className="text-slate-800">{filteredCatalogQuestions.length}</b> 道</span><label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={favoritesOnly} onChange={event => setFavoritesOnly(event.target.checked)} />只看收藏</label>{isCambridgeBank && <label className="flex items-center gap-2 text-sm text-blue-700"><input type="checkbox" checked={figuresOnly} onChange={event => setFiguresOnly(event.target.checked)} />只看有图题</label>}</div>
         {catalogLoading ? <div className="py-12 text-center text-sm text-slate-400">正在加载题库和学习资源…</div> : catalogError ? <div className="mt-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">题库暂时无法连接：{catalogError}</div> : filteredCatalogQuestions.length ? <div className="mt-5 space-y-3">{filteredCatalogQuestions.map(question => {
             const book = catalogBooks.find(item => item.id === question.book_id);
             const links = catalogLinks.filter(link => link.question_id === question.id);
             const tags = links.map(link => catalogCategories.find(category => category.id === link.category_id)).filter(Boolean) as QuestionCategory[];
             return <div key={question.id} className="rounded-xl border border-slate-200 p-4 transition hover:border-blue-200">
             <div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{tags.slice(0, 2).map(tag => <Pill key={tag.id}>{tag.name_zh}</Pill>)}<span className="ml-auto text-xs text-slate-400">{book?.title || question.source_name || questionSourceLabel(question)}</span></div>
-            <p className="mt-3 text-sm font-semibold leading-6 text-slate-900">{question.rights_status === "metadata_only" ? "题目索引记录" : question.title}</p>
+            <p className="mt-3 text-sm font-semibold leading-6 text-slate-900">{question.rights_status === "metadata_only" ? figureFor(question)?.title || "题目索引记录" : question.title}</p>
             <p className="mt-1 text-xs text-slate-500">{book ? "Test " + (question.test_number || "—") : question.topic || "写作练习"} · {question.question_type || "未分类"}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · p." + question.source_page : ""}</p>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><div className="flex flex-wrap gap-2"><Pill tone={question.rights_status === "metadata_only" ? "amber" : "green"}>{question.rights_status === "metadata_only" ? "仅题目索引 / 请查阅原书" : question.rights_status === "licensed" ? "已授权展示" : question.rights_status === "user_supplied" ? "用户提供内容" : "原创内容"}</Pill>{!isCambridgeBank && !isWriteWiseBank && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}</div><div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => openQuestionDetail(question)}>题目详情与范文</Button><Button onClick={() => startCatalogQuestion(question)}>开始练习</Button></div></div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><div className="flex flex-wrap gap-2"><Pill tone={question.rights_status === "metadata_only" ? "amber" : "green"}>{question.rights_status === "metadata_only" ? figureFor(question) ? "数据重绘" : "仅题目索引 / 请查阅原书" : question.rights_status === "licensed" ? "已授权展示" : question.rights_status === "user_supplied" ? "用户提供内容" : "原创内容"}</Pill>{!isCambridgeBank && !isWriteWiseBank && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}</div><div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => openQuestionDetail(question)}>题目详情与范文</Button><Button onClick={() => startCatalogQuestion(question)}>开始练习</Button></div></div>
             {question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}
           </div>;
           })}</div> : <div className="mt-5 rounded-2xl border border-dashed border-slate-200 px-5 py-12 text-center">
@@ -1961,6 +2069,7 @@ export const WriteWiseInteractiveMVP = () => {
   const QuestionDetail = () => {
     if (!selectedCatalogQuestion) return <Card><p className="text-sm text-slate-500">请先从题库选择一道题目。</p><Button className="mt-4" onClick={() => setPage(questionReturnPage)}>返回题库</Button></Card>;
     const question = selectedCatalogQuestion;
+    const redraw = figureFor(question);
     const book = catalogBooks.find(item => item.id === question.book_id);
     const linked = catalogLinks.filter(link => link.question_id === question.id).map(link => catalogCategories.find(category => category.id === link.category_id)).filter(Boolean) as QuestionCategory[];
     const primaryCategory = linked.find(category => category.category_group === "task2_essay" || category.category_group === "academic_task1" || category.category_group === "general_letter_style") || linked[0];
@@ -2019,7 +2128,7 @@ export const WriteWiseInteractiveMVP = () => {
     };
     return <>
       <Heading title="题目详情与范文" subtitle={(book?.title || question.source_name || questionSourceLabel(question)) + (question.test_number ? " · Test " + question.test_number : "") + " · " + question.task_type} action={<div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => setPage(questionReturnPage)}>← 返回当前题库</Button></div>} />
-      <Card><div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{question.source_kind !== "writewise_original" && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}{linked.map(category => <Pill key={category.id}>{category.name_zh}</Pill>)}</div><h2 className="mt-4 font-semibold text-slate-900">{question.title}</h2>{question.rights_status === "metadata_only" ? <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-800">{question.source_kind === "official_sample" ? "这条记录保留官方样题索引和来源链接，不复制原始图示。请使用下方链接打开 IELTS 官方 PDF 查看完整图示和原题。" : "这条记录目前是题目索引，不包含可公开展示的完整题干。请根据上方册数和 Test 在正版书籍或授权来源中查看原题。"}</div> : <ExamPaper prompt={question.prompt || ""} task={question.task_type} />}<div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400"><span>来源：{book?.title || question.source_name || questionSourceLabel(question)}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · 第 " + question.source_page + " 页" : ""}</span>{question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}</div></Card>
+      <Card><div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{question.source_kind !== "writewise_original" && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}{linked.map(category => <Pill key={category.id}>{category.name_zh}</Pill>)}</div><h2 className="mt-4 font-semibold text-slate-900">{question.title}</h2>{redraw ? <ExamPaper prompt={redraw.prompt} task={question.task_type} /> : question.rights_status === "metadata_only" ? <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-800">{question.source_kind === "official_sample" ? "这条记录保留官方样题索引和来源链接，不复制原始图示。请使用下方链接打开 IELTS 官方 PDF 查看完整图示和原题。" : "这条记录目前是题目索引，不包含可公开展示的完整题干。请根据上方册数和 Test 在正版书籍或授权来源中查看原题。"}</div> : <ExamPaper prompt={question.prompt || ""} task={question.task_type} />}<div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400"><span>来源：{book?.title || question.source_name || questionSourceLabel(question)}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · 第 " + question.source_page + " 页" : ""}</span>{question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}</div></Card>
       <Card className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-slate-900">Model Essays · 目标分数范文</h2><p className="mt-1 text-xs text-slate-500">Band 为 WriteWise 教学目标，供练习对照。</p><p className="mt-1 text-xs text-slate-500">{relatedEssays.length ? "当前题目已关联 " + relatedEssays.length + " 篇通过审核的原创范文。" : "当前还没有关联的已审核范文；导入后会按 Band 7–9 展示文章和中文解析。"}</p></div><Button variant="secondary" onClick={() => startIntroForQuestion(question)}>只练 Introduction</Button></div><div className="mt-4 grid grid-cols-5 gap-2">{["7.0", "7.5", "8.0", "8.5", "9.0"].map(band => <button key={band} onClick={() => setSelectedBand(band)} className={"rounded-xl border py-3 text-sm font-semibold " + (selectedBand === band ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-600 hover:border-slate-300")}>{band}</button>)}</div>
         {selectedQuestionModelEssay ? <div className="mt-5"><h3 className="text-lg font-semibold text-slate-900">Band {selectedBand} · {selectedQuestionModelEssay.title}</h3><div className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-5 text-sm leading-7 text-slate-800">{selectedQuestionModelEssay.essay_text}</div>{selectedQuestionModelEssay.chinese_translation && <details className="mt-4 rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-700">展开中文翻译</summary><p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">{selectedQuestionModelEssay.chinese_translation}</p></details>}{selectedQuestionModelEssay.introduction_analysis_zh && <div className="mt-4 rounded-xl bg-blue-50 p-4"><b className="text-sm text-blue-900">Introduction 分析</b><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-blue-800">{selectedQuestionModelEssay.introduction_analysis_zh}</p></div>}{paragraphAnalysisItems.length > 0 ? <div className="mt-4 rounded-xl border border-slate-200 p-4"><b className="text-sm text-slate-800">段落结构分析</b><div className="mt-3 grid gap-2">{paragraphAnalysisItems.map((item, index) => <div key={item.section || index} className="rounded-lg bg-slate-50 p-3"><p className="text-xs font-semibold text-slate-800">{item.section || "段落 " + (index + 1)}</p><p className="mt-1 text-xs leading-5 text-slate-600">{item.purpose || ""}</p></div>)}</div></div> : null}{selectedQuestionModelEssay.grammar_notes_zh && <p className="mt-4 text-sm leading-6 text-slate-600">{selectedQuestionModelEssay.grammar_notes_zh}</p>}{selectedQuestionModelEssay.score_rationale_zh && <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-800">目标分数说明：{selectedQuestionModelEssay.score_rationale_zh}</div>}</div> : <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-8 text-center"><b className="text-sm text-slate-800">Band {selectedBand} 范文尚未发布</b><p className="mt-2 text-xs leading-5 text-slate-500">这道题目前没有对应分数段的已审核范文。你仍然可以使用下方的题型框架和主题词汇准备自己的答案。</p></div>}
         {question.rights_status !== "metadata_only" && question.prompt && <ModelEssayGenerator key={question.id} questionId={question.id} task={question.task_type === "Task 1" ? "task1" : "task2"} />}

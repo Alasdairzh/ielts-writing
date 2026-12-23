@@ -1,5 +1,5 @@
 import { taskOneMaterials } from "./taskOneMaterials";
-const palette = ["#1d4ed8", "#0f766e", "#b45309", "#7c3aed", "#be185d"];
+const palette = ["#1d4ed8", "#0f766e", "#b45309", "#7c3aed", "#be185d", "#475569"];
 type Series = {
   label: string;
   values: number[];

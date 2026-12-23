@@ -14,7 +14,7 @@ function readRows(prompt: string) {
     }];
   });
 }
-function Plot({
+export function Plot({
   title,
   unit,
   labels,
@@ -80,7 +80,7 @@ function Plot({
     </ul>
   </figure>;
 }
-function Pies({
+export function Pies({
   categories,
   series
 }: {

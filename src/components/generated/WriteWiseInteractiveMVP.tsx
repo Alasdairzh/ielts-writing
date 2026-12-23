@@ -1,3 +1,4 @@
+import { taskOneMaterials } from "./taskOneMaterials";
 import { TaskOneVisual } from "./TaskOneVisual";
 import { useEffect, useMemo, useRef, useState } from "react";
 type GradingReport = {
@@ -463,7 +464,7 @@ const questions = [{
   task: "Task 1",
   topic: "Environment",
   type: "Line graph",
-  title: "The percentage of renewable energy use in four countries between 2000 and 2020.",
+  title: taskOneMaterials.find(item => item.kind === "Line Graph")!.prompt,
   level: "中等",
   time: "20 分钟"
 }, {
@@ -471,7 +472,7 @@ const questions = [{
   task: "Task 1",
   topic: "Process",
   type: "Process diagram",
-  title: "The process of producing recycled paper from used materials.",
+  title: taskOneMaterials.find(item => item.kind === "Process Diagram")!.prompt,
   level: "中等",
   time: "20 分钟"
 }, {
@@ -545,6 +546,44 @@ function Pill({
     amber: "bg-amber-50 text-amber-700"
   };
   return <span className={"inline-flex rounded-full px-2.5 py-1 text-xs font-medium " + styles[tone]}>{children}</span>;
+}
+function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [image, setImage] = useState<File | null>(null);
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    if (!image) return;
+    const source = URL.createObjectURL(image);
+    setUrl(source);
+    return () => URL.revokeObjectURL(source);
+  }, [image]);
+  const normalized = prompt.trim().replace(/\r\n/g, "\n");
+  const material = taskOneMaterials.find(item => item.prompt === normalized);
+  const indexed = /（完整题干请查看|（请先打开官方来源/.test(prompt);
+  const small = task === "Task 1";
+  const parts = normalized.split(/\n\n+/);
+  const visual = material ? <TaskOneVisual prompt={material.prompt} /> :
+    url ? <img className="mx-auto h-auto w-full" src={url} alt="本地原题图片" /> : null;
+  return <section className="mt-3 min-w-0 bg-white p-3 text-slate-950">
+    <h3 className="font-bold tracking-wide">WRITING {task.toUpperCase()}</h3>
+    <p className="my-3 text-sm">You should spend about {small ? 20 : 40} minutes on this task.</p>
+    <div className="whitespace-pre-line border border-slate-800 p-4 font-serif text-base font-semibold leading-7">
+      {material ? parts[0] + "\n\n" + parts[parts.length - 1] : prompt}
+    </div>
+    <p className="my-3 text-sm">Write at least {small ? 150 : 250} words.</p>
+    {indexed && <label className="block text-sm">打开自己的原题图片（仅本次练习可见，AI 无法读取图片）
+      <input className="my-2 block w-full text-xs" type="file" accept="image/png,image/jpeg,image/webp"
+        onChange={event => setImage(event.target.files?.[0] || null)} />
+    </label>}
+    {visual && <>
+      {visual}
+      <button className="mt-3 text-sm font-semibold text-blue-700" onClick={() => dialog.current?.showModal()}>放大看图</button>
+      <dialog ref={dialog} aria-label="题目图示" className="m-auto max-h-[92vh] w-[96vw] max-w-5xl overflow-auto rounded-xl p-4 backdrop:bg-black/50">
+        <button className="sticky left-0 top-0 z-10 rounded-lg bg-slate-900 px-4 py-2 text-sm text-white" onClick={() => dialog.current?.close()}>关闭大图</button>
+        <div className="min-w-[700px]">{visual}</div>
+      </dialog>
+    </>}
+  </section>;
 }
 function Button({
   children,
@@ -1641,7 +1680,7 @@ export const WriteWiseInteractiveMVP = () => {
           <div className="flex flex-wrap gap-2"><Pill tone="blue">AI 生成</Pill><Pill>{item.task === "task1" ? "Task 1" : "Task 2"}</Pill><Pill>{questionDifficultyLabels[item.difficulty]}</Pill></div>
           <h3 className="mt-2 font-semibold">{item.title}</h3>
           <p className="mt-1 text-xs text-slate-500">{item.questionType} · {item.topic}</p>
-          <p className="mt-2 whitespace-pre-wrap text-sm leading-6">{item.prompt}</p>
+          <ExamPaper prompt={item.prompt} task={item.task === "task1" ? "Task 1" : "Task 2"} />
           <div className="mt-3"><Button onClick={() => begin({
             exam: item.questionType === "Letter" ? "General Training" : "Academic",
             task: item.task === "task1" ? "Task 1" : "Task 2",
@@ -1801,7 +1840,7 @@ export const WriteWiseInteractiveMVP = () => {
           </label>}
           {introQuestion && <div className="mt-4">
             <h3 className="text-sm font-semibold">{introQuestion.title}</h3>
-            <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-700">{introQuestion.prompt}</p>
+            <ExamPaper key={introQuestion.id} prompt={introQuestion.prompt || ""} task={introQuestion.task_type} />
           </div>}
           <div className="mt-5 rounded-xl bg-blue-50 p-4"><b className="text-sm text-blue-900">本次训练目标</b><p className="mt-1 text-xs leading-5 text-blue-800">{isGeneralLetter ? "先判断收信人关系和正式程度，再根据投诉、请求、道歉等目的写出开头。" : introTask === "Task 1" ? "用一句话准确改写图表/流程/地图的题目背景，不要提前写数据结论。" : "改写题目背景，并清晰回应题目指令；Opinion / Discussion 等题型需要明确立场。"}</p></div>
         </Card>
@@ -1890,7 +1929,7 @@ export const WriteWiseInteractiveMVP = () => {
     };
     return <>
       <Heading title="题目详情与范文" subtitle={(book?.title || question.source_name || questionSourceLabel(question)) + (question.test_number ? " · Test " + question.test_number : "") + " · " + question.task_type} action={<div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => setPage(questionReturnPage)}>← 返回当前题库</Button></div>} />
-      <Card><div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{question.source_kind !== "writewise_original" && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}{linked.map(category => <Pill key={category.id}>{category.name_zh}</Pill>)}</div><h2 className="mt-4 font-semibold text-slate-900">{question.title}</h2>{question.rights_status === "metadata_only" ? <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-800">{question.source_kind === "official_sample" ? "这条记录保留官方样题索引和来源链接，不复制原始图示。请使用下方链接打开 IELTS 官方 PDF 查看完整图示和原题。" : "这条记录目前是题目索引，不包含可公开展示的完整题干。请根据上方册数和 Test 在正版书籍或授权来源中查看原题。"}</div> : <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-700">{question.prompt}</p>}{question.source_kind === "writewise_original" && <TaskOneVisual prompt={question.prompt || ""} />}<div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400"><span>来源：{book?.title || question.source_name || questionSourceLabel(question)}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · 第 " + question.source_page + " 页" : ""}</span>{question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}</div></Card>
+      <Card><div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{question.source_kind !== "writewise_original" && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}{linked.map(category => <Pill key={category.id}>{category.name_zh}</Pill>)}</div><h2 className="mt-4 font-semibold text-slate-900">{question.title}</h2>{question.rights_status === "metadata_only" ? <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-800">{question.source_kind === "official_sample" ? "这条记录保留官方样题索引和来源链接，不复制原始图示。请使用下方链接打开 IELTS 官方 PDF 查看完整图示和原题。" : "这条记录目前是题目索引，不包含可公开展示的完整题干。请根据上方册数和 Test 在正版书籍或授权来源中查看原题。"}</div> : <ExamPaper prompt={question.prompt || ""} task={question.task_type} />}<div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400"><span>来源：{book?.title || question.source_name || questionSourceLabel(question)}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · 第 " + question.source_page + " 页" : ""}</span>{question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}</div></Card>
       <Card className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-slate-900">Model Essays · 目标分数范文</h2><p className="mt-1 text-xs text-slate-500">Band 为 WriteWise 教学目标，供练习对照。</p><p className="mt-1 text-xs text-slate-500">{relatedEssays.length ? "当前题目已关联 " + relatedEssays.length + " 篇通过审核的原创范文。" : "当前还没有关联的已审核范文；导入后会按 Band 7–9 展示文章和中文解析。"}</p></div><Button variant="secondary" onClick={() => startIntroForQuestion(question)}>只练 Introduction</Button></div><div className="mt-4 grid grid-cols-5 gap-2">{["7.0", "7.5", "8.0", "8.5", "9.0"].map(band => <button key={band} onClick={() => setSelectedBand(band)} className={"rounded-xl border py-3 text-sm font-semibold " + (selectedBand === band ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-600 hover:border-slate-300")}>{band}</button>)}</div>
         {selectedQuestionModelEssay ? <div className="mt-5"><h3 className="text-lg font-semibold text-slate-900">Band {selectedBand} · {selectedQuestionModelEssay.title}</h3><div className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-5 text-sm leading-7 text-slate-800">{selectedQuestionModelEssay.essay_text}</div>{selectedQuestionModelEssay.chinese_translation && <details className="mt-4 rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-700">展开中文翻译</summary><p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">{selectedQuestionModelEssay.chinese_translation}</p></details>}{selectedQuestionModelEssay.introduction_analysis_zh && <div className="mt-4 rounded-xl bg-blue-50 p-4"><b className="text-sm text-blue-900">Introduction 分析</b><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-blue-800">{selectedQuestionModelEssay.introduction_analysis_zh}</p></div>}{paragraphAnalysisItems.length > 0 ? <div className="mt-4 rounded-xl border border-slate-200 p-4"><b className="text-sm text-slate-800">段落结构分析</b><div className="mt-3 grid gap-2">{paragraphAnalysisItems.map((item, index) => <div key={item.section || index} className="rounded-lg bg-slate-50 p-3"><p className="text-xs font-semibold text-slate-800">{item.section || "段落 " + (index + 1)}</p><p className="mt-1 text-xs leading-5 text-slate-600">{item.purpose || ""}</p></div>)}</div></div> : null}{selectedQuestionModelEssay.grammar_notes_zh && <p className="mt-4 text-sm leading-6 text-slate-600">{selectedQuestionModelEssay.grammar_notes_zh}</p>}{selectedQuestionModelEssay.score_rationale_zh && <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-800">目标分数说明：{selectedQuestionModelEssay.score_rationale_zh}</div>}</div> : <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-8 text-center"><b className="text-sm text-slate-800">Band {selectedBand} 范文尚未发布</b><p className="mt-2 text-xs leading-5 text-slate-500">这道题目前没有对应分数段的已审核范文。你仍然可以使用下方的题型框架和主题词汇准备自己的答案。</p></div>}
         {question.rights_status !== "metadata_only" && question.prompt && <ModelEssayGenerator key={question.id} questionId={question.id} task={question.task_type === "Task 1" ? "task1" : "task2"} />}
@@ -1917,7 +1956,7 @@ export const WriteWiseInteractiveMVP = () => {
   </>;
   const Writing = () => <>
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><div className="flex gap-2"><Pill tone="blue">{exam}</Pill><Pill>{task}</Pill><Pill tone={mode === "exam" ? "amber" : "green"}>{mode === "exam" ? "考试模式" : "自由练习"}</Pill></div><h1 className="mt-3 text-xl font-bold text-slate-900">在线写作编辑器</h1><p className="mt-1 text-xs text-slate-500">作文会自动保存在当前浏览器，无需注册。</p></div><Button variant="secondary" onClick={() => setPage("practice")}>← 返回练习中心</Button></div>
-    <div className="grid gap-4 xl:grid-cols-[0.82fr_1.5fr]"><Card className="h-fit"><h2 className="font-semibold text-slate-900">写作题目</h2><div className="mt-4 rounded-xl bg-slate-50 p-4"><p className="whitespace-pre-wrap text-sm leading-6 text-slate-700">{selectedQuestion.title}</p><TaskOneVisual prompt={selectedQuestion.title} /></div><div className="mt-4 space-y-3 text-xs text-slate-500"><div className="flex justify-between"><span>建议时间</span><b className="text-slate-700">{task === "Task 1" ? "20 分钟" : "40 分钟"}</b></div><div className="flex justify-between"><span>最低建议字数</span><b className="text-slate-700">{task === "Task 1" ? "150 words" : "250 words"}</b></div></div><div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4"><b className="text-xs text-blue-800">写作提醒</b><p className="mt-1 text-xs leading-5 text-blue-700">回应题目所有要求，合理安排段落，并预留时间检查语法和拼写。</p></div></Card>
+    <div className="grid gap-4 xl:grid-cols-[0.82fr_1.5fr]"><Card className="h-fit"><h2 className="font-semibold text-slate-900">写作题目</h2><div className="mt-4 rounded-xl bg-slate-50 p-4"><ExamPaper key={selectedQuestion.title} prompt={selectedQuestion.title} task={task} /></div><div className="mt-4 space-y-3 text-xs text-slate-500"><div className="flex justify-between"><span>建议时间</span><b className="text-slate-700">{task === "Task 1" ? "20 分钟" : "40 分钟"}</b></div><div className="flex justify-between"><span>最低建议字数</span><b className="text-slate-700">{task === "Task 1" ? "150 words" : "250 words"}</b></div></div><div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4"><b className="text-xs text-blue-800">写作提醒</b><p className="mt-1 text-xs leading-5 text-blue-700">回应题目所有要求，合理安排段落，并预留时间检查语法和拼写。</p></div></Card>
     <Card><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold text-slate-900">你的作文</h2><div className="flex items-center gap-2"><span className="text-xs text-slate-400">剩余时间</span><b className={"rounded-lg px-3 py-1.5 font-mono text-lg " + (seconds < 300 ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-800")}>{time}</b>{mode === "exam" ? <Button variant="secondary" onClick={() => setRunning(true)} disabled={running || seconds === 0}>开始计时</Button> : <div className="flex gap-2"><Button variant="secondary" onClick={() => setRunning(true)} disabled={running || seconds === 0}>开始计时</Button><Button variant="secondary" onClick={() => setRunning(false)} disabled={!running}>暂停</Button></div>}</div></div><textarea readOnly={grading} value={essay} onChange={e => setEssay(e.target.value)} placeholder="Start writing your essay here..." className="mt-4 min-h-[260px] w-full resize-y sm:min-h-[420px] rounded-xl border border-slate-200 p-4 text-sm leading-7 text-slate-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><div className="mt-3 flex flex-wrap items-center justify-between gap-3"><div className="text-xs text-slate-500">Word Count：<b className="text-slate-800">{words}</b> / {task === "Task 1" ? "150" : "250"} · <span className={saveError ? "text-rose-600" : "text-emerald-600"}>{savingEssay ? "正在保存…" : saveError ? "同步失败" : lastSavedAt ? "已保存在本机" : "自动保存已开启"}</span></div><div className="flex gap-2"><Button variant="secondary" onClick={() => {
               void saveEssay(false);
             }} disabled={savingEssay || grading}>保存草稿</Button><Button onClick={() => {

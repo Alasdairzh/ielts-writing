@@ -547,6 +547,25 @@ function Pill({
   };
   return <span className={"inline-flex rounded-full px-2.5 py-1 text-xs font-medium " + styles[tone]}>{children}</span>;
 }
+function readExamTable(prompt: string) {
+  const lines = prompt.split("\n");
+  const separator = /\s*\|\s*|\t+| {2,}/;
+  const cells = (line: string) => line.trim().replace(/^\||\|$/g, "").trim().split(separator);
+  const start = lines.findIndex(line => cells(line).length >= 2);
+  if (start < 0) return null;
+  const headers = cells(lines[start]);
+  const rows: string[][] = [];
+  let end = start + 1;
+  for (; end < lines.length; end++) {
+    const row = cells(lines[end]);
+    if (row.length === 1) break;
+    if (row.length !== headers.length) return null;
+    if (!row.every(cell => /^:?-+:?$/.test(cell))) rows.push(row);
+  }
+  if (rows.length < 2 || !rows.every(row => row.some(cell => /\d/.test(cell)))) return null;
+  return { headers, rows, text: [...lines.slice(0, start), ...lines.slice(end)].join("\n").trim() };
+}
+
 function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [image, setImage] = useState<File | null>(null);
@@ -562,13 +581,23 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
   const indexed = /（完整题干请查看|（请先打开官方来源/.test(prompt);
   const small = task === "Task 1";
   const parts = normalized.split(/\n\n+/);
-  const visual = material ? <TaskOneVisual prompt={material.prompt} /> :
+  const table = small && !material ? readExamTable(normalized) : null;
+  const visual = table ? <div className="overflow-x-auto">
+    <table className="w-full border-collapse text-center text-sm tabular-nums">
+      <thead><tr>{table.headers.map((cell, index) =>
+        <th key={index} scope="col" className="border border-slate-500 bg-slate-100 p-2">{cell}</th>)}</tr></thead>
+      <tbody>{table.rows.map(([label, ...values], index) => <tr key={index}>
+        <th scope="row" className="border border-slate-500 p-2 text-left">{label}</th>
+        {values.map((value, column) => <td key={column} className="border border-slate-500 p-2">{value}</td>)}
+      </tr>)}</tbody>
+    </table>
+  </div> : material ? <TaskOneVisual prompt={material.prompt} /> :
     url ? <img className="mx-auto h-auto w-full" src={url} alt="本地原题图片" /> : null;
-  return <section className="mt-3 min-w-0 bg-white p-3 text-slate-950">
+  return <section className="mt-3 min-w-0 bg-white p-1 sm:p-3 text-slate-950">
     <h3 className="font-bold tracking-wide">WRITING {task.toUpperCase()}</h3>
     <p className="my-3 text-sm">You should spend about {small ? 20 : 40} minutes on this task.</p>
     <div className="whitespace-pre-line border border-slate-800 p-4 font-serif text-base font-semibold leading-7">
-      {material ? parts[0] + "\n\n" + parts[parts.length - 1] : prompt}
+      {material ? parts[0] + "\n\n" + parts[parts.length - 1] : table?.text ?? prompt}
     </div>
     <p className="my-3 text-sm">Write at least {small ? 150 : 250} words.</p>
     {indexed && <label className="block text-sm">打开自己的原题图片（仅本次练习可见，AI 无法读取图片）
@@ -1956,8 +1985,8 @@ export const WriteWiseInteractiveMVP = () => {
   </>;
   const Writing = () => <>
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><div className="flex gap-2"><Pill tone="blue">{exam}</Pill><Pill>{task}</Pill><Pill tone={mode === "exam" ? "amber" : "green"}>{mode === "exam" ? "考试模式" : "自由练习"}</Pill></div><h1 className="mt-3 text-xl font-bold text-slate-900">在线写作编辑器</h1><p className="mt-1 text-xs text-slate-500">作文会自动保存在当前浏览器，无需注册。</p></div><Button variant="secondary" onClick={() => setPage("practice")}>← 返回练习中心</Button></div>
-    <div className="grid gap-4 xl:grid-cols-[0.82fr_1.5fr]"><Card className="h-fit"><h2 className="font-semibold text-slate-900">写作题目</h2><div className="mt-4 rounded-xl bg-slate-50 p-4"><ExamPaper key={selectedQuestion.title} prompt={selectedQuestion.title} task={task} /></div><div className="mt-4 space-y-3 text-xs text-slate-500"><div className="flex justify-between"><span>建议时间</span><b className="text-slate-700">{task === "Task 1" ? "20 分钟" : "40 分钟"}</b></div><div className="flex justify-between"><span>最低建议字数</span><b className="text-slate-700">{task === "Task 1" ? "150 words" : "250 words"}</b></div></div><div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4"><b className="text-xs text-blue-800">写作提醒</b><p className="mt-1 text-xs leading-5 text-blue-700">回应题目所有要求，合理安排段落，并预留时间检查语法和拼写。</p></div></Card>
-    <Card><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold text-slate-900">你的作文</h2><div className="flex items-center gap-2"><span className="text-xs text-slate-400">剩余时间</span><b className={"rounded-lg px-3 py-1.5 font-mono text-lg " + (seconds < 300 ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-800")}>{time}</b>{mode === "exam" ? <Button variant="secondary" onClick={() => setRunning(true)} disabled={running || seconds === 0}>开始计时</Button> : <div className="flex gap-2"><Button variant="secondary" onClick={() => setRunning(true)} disabled={running || seconds === 0}>开始计时</Button><Button variant="secondary" onClick={() => setRunning(false)} disabled={!running}>暂停</Button></div>}</div></div><textarea readOnly={grading} value={essay} onChange={e => setEssay(e.target.value)} placeholder="Start writing your essay here..." className="mt-4 min-h-[260px] w-full resize-y sm:min-h-[420px] rounded-xl border border-slate-200 p-4 text-sm leading-7 text-slate-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><div className="mt-3 flex flex-wrap items-center justify-between gap-3"><div className="text-xs text-slate-500">Word Count：<b className="text-slate-800">{words}</b> / {task === "Task 1" ? "150" : "250"} · <span className={saveError ? "text-rose-600" : "text-emerald-600"}>{savingEssay ? "正在保存…" : saveError ? "同步失败" : lastSavedAt ? "已保存在本机" : "自动保存已开启"}</span></div><div className="flex gap-2"><Button variant="secondary" onClick={() => {
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"><Card className="h-fit min-w-0"><div id="writing-question" className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold text-slate-900">写作题目</h2><button className="text-sm text-blue-700 xl:hidden" onClick={() => document.getElementById("writing-answer")?.focus()}>回到答题区 ↓</button></div><div className="mt-4"><ExamPaper key={selectedQuestion.title} prompt={selectedQuestion.title} task={task} /></div><div className="mt-4 space-y-3 text-xs text-slate-500"><div className="flex justify-between"><span>建议时间</span><b className="text-slate-700">{task === "Task 1" ? "20 分钟" : "40 分钟"}</b></div><div className="flex justify-between"><span>最低建议字数</span><b className="text-slate-700">{task === "Task 1" ? "150 words" : "250 words"}</b></div></div><div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4"><b className="text-xs text-blue-800">写作提醒</b><p className="mt-1 text-xs leading-5 text-blue-700">回应题目所有要求，合理安排段落，并预留时间检查语法和拼写。</p></div></Card>
+    <Card className="min-w-0"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold text-slate-900">你的作文</h2><button className="text-sm text-blue-700 xl:hidden" onClick={() => document.getElementById("writing-question")?.scrollIntoView({block: "center"})}>↑ 查看题目</button><div className="flex flex-wrap items-center gap-2"><span className="text-xs text-slate-400">剩余时间</span><b className={"rounded-lg px-3 py-1.5 font-mono text-lg " + (seconds < 300 ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-800")}>{time}</b>{mode === "exam" ? <Button variant="secondary" onClick={() => setRunning(true)} disabled={running || seconds === 0}>开始计时</Button> : <div className="flex gap-2"><Button variant="secondary" onClick={() => setRunning(true)} disabled={running || seconds === 0}>开始计时</Button><Button variant="secondary" onClick={() => setRunning(false)} disabled={!running}>暂停</Button></div>}</div></div><textarea id="writing-answer" readOnly={grading} value={essay} onChange={e => setEssay(e.target.value)} placeholder="Start writing your essay here..." className="mt-4 min-h-[52dvh] w-full resize-y sm:min-h-[420px] rounded-xl border border-slate-200 p-3 text-base leading-7 text-slate-800 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><div className="mt-3 flex flex-wrap items-center justify-between gap-3"><div className="text-xs text-slate-500">Word Count：<b className="text-slate-800">{words}</b> / {task === "Task 1" ? "150" : "250"} · <span className={saveError ? "text-rose-600" : "text-emerald-600"}>{savingEssay ? "正在保存…" : saveError ? "同步失败" : lastSavedAt ? "已保存在本机" : "自动保存已开启"}</span></div><div className="flex gap-2"><Button variant="secondary" onClick={() => {
               void saveEssay(false);
             }} disabled={savingEssay || grading}>保存草稿</Button><Button onClick={() => {
               void submit();

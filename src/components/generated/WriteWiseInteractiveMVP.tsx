@@ -1252,14 +1252,28 @@ export const WriteWiseInteractiveMVP = () => {
     }
   };
   const toggleSavedVocabulary = (id: string) => setVocabSavedIds(old => old.includes(id) ? old.filter(item => item !== id) : [...old, id]);
-  const startVocabularyPractice = (mode: "zh-choice" | "en-zh" | "zh-spell") => {
-    const topicId = selectedVocabTopic?.id;
-    const pool = vocabularyEntries.filter(entry => (vocabTopicSlug === "全部" || entry.topic_id === topicId) && (practiceEntryType === "全部" || entry.entry_type === practiceEntryType));
+  const startVocabularyPractice = (
+    mode: "zh-choice" | "en-zh" | "zh-spell",
+    scope: "filtered" | "topic" | "wrong" | "saved" | "daily" = "filtered"
+  ) => {
+    const pool = vocabularyEntries.filter(entry => {
+      if (scope === "wrong") return vocabWrongIds.includes(entry.id);
+      if (scope === "saved") return vocabSavedIds.includes(entry.id);
+      if (scope === "daily") return entry.entry_type !== "sentence";
+      const inTopic = vocabTopicSlug === "全部" || entry.topic_id === selectedVocabTopic?.id;
+      return inTopic && (scope === "topic" || practiceEntryType === "全部" || entry.entry_type === practiceEntryType);
+    });
     if (!pool.length) {
       setToast("这个筛选条件下暂时没有可练习的词汇。");
       return;
     }
-    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const priority = (id: string) => vocabWrongIds.includes(id) ? 0 : vocabMasteredIds.includes(id) ? 2 : 1;
+    const shuffled = pool.map(entry => ({ entry, random: Math.random() }))
+      .sort((a, b) => priority(a.entry.id) - priority(b.entry.id) || a.random - b.random)
+      .slice(0, 10).map(item => item.entry);
+    if (scope !== "filtered") setPracticeEntryType("全部");
+    if (scope !== "filtered" && scope !== "topic") setVocabTopicSlug("全部");
+    setPage("vocabularyStudio");
     setPracticeMode(mode);
     setPracticeIds(shuffled.map(entry => entry.id));
     setPracticeIndex(0);
@@ -1641,6 +1655,38 @@ export const WriteWiseInteractiveMVP = () => {
   const Dashboard = () => <>
     <Heading title="欢迎使用 WriteWise" subtitle="无需注册，打开就能练习。作文和成绩保存在当前浏览器。" action={<Button onClick={() => setPage("practice")}>＋ 开始新练习</Button>} />
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[["最近估算成绩", gradedEssays[0]?.report.overall.toFixed(1) ?? "—", "AI 练习估分"], ["累计作文", String(savedEssays.length), "保存在当前浏览器"], ["本周已提交", String(weekEssays.length), "周一至今"], ["本周计时练习", weekMinutes + " 分钟", "按已提交的作文统计"]].map(([label, value, detail]) => <Card key={label}><p className="text-sm text-slate-500">{label}</p><p className="mt-3 text-3xl font-bold">{value}</p><p className="mt-2 text-xs text-slate-500">{detail}</p></Card>)}</div>
+    {vocabularyEntries.length > 0 && <Card className="mt-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-semibold">写作词汇 · {vocabularyEntries.length} 条</h2>
+        <Button variant="secondary" onClick={() => {
+          setVocabTopicSlug("全部");
+          setVocabTab("topics");
+          setPage("vocabularyStudio");
+        }}>浏览 {vocabularyTopics.length} 个主题 →</Button>
+      </div>
+      <div className="my-4 grid gap-3 sm:grid-cols-3">
+        {vocabularyTopics.slice(0, 3).map(topic => {
+          const sample = vocabularyEntries.find(entry => entry.topic_id === topic.id && entry.entry_type !== "word");
+          return <button key={topic.id} className="rounded-xl bg-slate-50 p-4 text-left hover:bg-blue-50" onClick={() => {
+            setVocabSearch("");
+            setVocabEntryFilter("全部");
+            setVocabTopicSlug(topic.slug);
+            setVocabTab("topics");
+            setPage("vocabularyStudio");
+          }}>
+            <span className="text-xs text-blue-700">{topic.name_zh} →</span>
+            <strong className="my-1 block text-sm">{sample?.term}</strong>
+            <span className="text-xs text-slate-600">{sample?.meaning_zh}</span>
+          </button>;
+        })}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <Button onClick={() => startVocabularyPractice("zh-choice", "daily")}>速练 10 题</Button>
+        <Button variant="secondary" onClick={() => startVocabularyPractice("zh-spell", "daily")}>拼写训练</Button>
+        <Button variant="secondary" disabled={!vocabWrongIds.length} onClick={() => startVocabularyPractice("zh-choice", "wrong")}>复习错词（{vocabWrongIds.length}）</Button>
+        <Button variant="secondary" disabled={!vocabSavedIds.length} onClick={() => startVocabularyPractice("zh-choice", "saved")}>练习收藏（{vocabSavedIds.length}）</Button>
+      </div>
+    </Card>}
     <ReviewHistory compact />
     <Card className="mt-5">
       <div className="flex items-center justify-between"><h2 className="font-semibold">最近保存的作文</h2><Button variant="secondary" onClick={() => setPage("myEssays")}>查看全部</Button></div>
@@ -2106,7 +2152,7 @@ export const WriteWiseInteractiveMVP = () => {
                   const hasCambridgeQuestion = catalogQuestions.some(q => q.source_kind === "cambridge" && (q.topic || "").toLowerCase() === topicName.toLowerCase());
                   const hasOriginalQuestion = catalogQuestions.some(q => q.source_kind === "writewise_original" && (q.topic || "").toLowerCase() === topicName.toLowerCase());
                   setPage(hasCambridgeQuestion ? "library" : hasOriginalQuestion ? "writewiseBank" : "library");
-                }}>查看相关题目</Button><Button onClick={() => startVocabularyPractice("zh-choice")}>练习这个主题</Button></div></div>
+                }}>查看相关题目</Button><Button onClick={() => startVocabularyPractice("zh-choice", "topic")}>练习这个主题</Button></div></div>
           <div className="mb-4 grid gap-2 sm:grid-cols-[1fr_180px]"><input value={vocabSearch} onChange={e => setVocabSearch(e.target.value)} placeholder="搜索英文、中文或子主题…" className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-400" /><select value={vocabEntryFilter} onChange={e => setVocabEntryFilter(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="全部">全部内容</option><option value="word">核心单词</option><option value="phrase">词组搭配</option><option value="sentence">高分句子</option></select></div>
           <div className="space-y-3">{filteredVocabularyEntries.map(entry => <div key={entry.id} className="rounded-2xl border border-slate-200 bg-white p-4"><div className="flex flex-wrap items-center justify-between gap-2"><div className="flex flex-wrap items-center gap-2"><Pill tone={entry.entry_type === "word" ? "blue" : entry.entry_type === "phrase" ? "green" : "amber"}>{typeLabel(entry.entry_type)}</Pill>{entry.subtopic && <span className="text-xs text-slate-400">{entry.subtopic}</span>}</div><Button variant="ghost" onClick={() => toggleSavedVocabulary(entry.id)}>{vocabSavedIds.includes(entry.id) ? "★ 已收藏" : "☆ 收藏"}</Button></div><h3 className="mt-3 text-lg font-semibold text-slate-900">{entry.term}</h3><p className="mt-1 text-sm font-medium text-blue-700">{entry.meaning_zh}</p><div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-400">{entry.part_of_speech && <span>{entry.part_of_speech}</span>}{entry.ipa && <span>{entry.ipa}</span>}{entry.target_band && <span>Band {entry.target_band}</span>}</div>{entry.definition_en && <p className="mt-3 text-sm leading-6 text-slate-600">{entry.definition_en}</p>}{entry.usage_notes_zh && <p className="mt-2 rounded-lg bg-blue-50 p-3 text-xs leading-5 text-blue-800">用法：{entry.usage_notes_zh}</p>}{entry.collocations?.length > 0 && <p className="mt-2 text-xs text-slate-500">常见搭配：{entry.collocations.join(" · ")}</p>}{entry.example_sentence && <div className="mt-3 rounded-xl bg-slate-50 p-3"><p className="text-sm leading-6 text-slate-800">{entry.example_sentence}</p>{entry.example_translation_zh && <p className="mt-1 text-xs leading-5 text-slate-500">{entry.example_translation_zh}</p>}</div>}<div className="mt-3 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => copyStudyText(entry.term)}>复制表达</Button><Button variant="secondary" onClick={() => {
                     setDictionaryDirection("en-zh");
@@ -2135,17 +2181,18 @@ export const WriteWiseInteractiveMVP = () => {
                 id: "zh-spell",
                 title: "中文 → 英文拼写",
                 desc: "看到中文，独立拼写英文单词或短语。"
-              }].map(mode => <button key={mode.id} onClick={() => setPracticeMode(mode.id as "zh-choice" | "en-zh" | "zh-spell")} className={"w-full rounded-xl border p-3 text-left " + (practiceMode === mode.id ? "border-blue-300 bg-blue-50" : "border-slate-200")}><b className="text-sm text-slate-800">{mode.title}</b><p className="mt-1 text-xs leading-5 text-slate-500">{mode.desc}</p></button>)}</div><div className="mt-4"><label className="mb-1 block text-xs text-slate-500">练习内容</label><select value={practiceEntryType} onChange={e => setPracticeEntryType(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="word">只练核心单词</option><option value="phrase">只练词组搭配</option><option value="sentence">只练高分句子</option><option value="全部">混合练习</option></select></div><div className="mt-4 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-500">当前范围：{selectedVocabTopic?.name_zh || "全部主题"} · {practiceEntryType === "全部" ? "全部类型" : typeLabel(practiceEntryType)}</div><Button className="mt-4 w-full" onClick={() => startVocabularyPractice(practiceMode)}>开始练习</Button></Card>
+              }].map(mode => <button key={mode.id} onClick={() => { if (mode.id !== practiceMode) { setPracticeIds([]); setPracticeCompleted(false); setPracticeMode(mode.id as "zh-choice" | "en-zh" | "zh-spell"); } }} className={"w-full rounded-xl border p-3 text-left " + (practiceMode === mode.id ? "border-blue-300 bg-blue-50" : "border-slate-200")}><b className="text-sm text-slate-800">{mode.title}</b><p className="mt-1 text-xs leading-5 text-slate-500">{mode.desc}</p></button>)}</div><div className="mt-4"><label className="mb-1 block text-xs text-slate-500">练习内容</label><select value={practiceEntryType} onChange={e => setPracticeEntryType(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="word">只练核心单词</option><option value="phrase">只练词组搭配</option><option value="sentence">只练高分句子</option><option value="全部">混合练习</option></select></div><div className="mt-4 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-500">当前范围：{selectedVocabTopic?.name_zh || "全部主题"} · {practiceEntryType === "全部" ? "全部类型" : typeLabel(practiceEntryType)}</div><Button className="mt-4 w-full" onClick={() => startVocabularyPractice(practiceMode)}>开始练习</Button></Card>
         <Card><div className="flex items-center justify-between gap-2"><h2 className="font-semibold text-slate-900">今日词汇训练</h2>{practiceIds.length > 0 && <Pill tone="blue">{Math.min(practiceIndex + 1, practiceIds.length)} / {practiceIds.length}</Pill>}</div>{practiceIds.length === 0 || practiceCompleted ? <div className="py-10 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl">Aa</div><h3 className="mt-4 font-semibold text-slate-900">{practiceCompleted ? "本轮练习完成！" : "准备好开始了吗？"}</h3><p className="mt-2 text-sm text-slate-500">{practiceCompleted ? "本轮自动判定正确 " + practiceScore + " / " + practiceIds.length + " 题。英文转中文模式请结合自我评价记录。" : "选择左侧模式后，系统会从当前主题抽取词汇。答错的内容会进入待复习列表。"}</p>{practiceCompleted && <Button className="mt-4" onClick={() => startVocabularyPractice(practiceMode)}>再练一轮</Button>}</div> : currentPracticeEntry ? <><div className="mt-4 rounded-xl bg-slate-50 p-5 text-center"><Pill>{typeLabel(currentPracticeEntry.entry_type)}</Pill><h3 className="mt-3 text-2xl font-bold text-slate-900">{practiceMode === "en-zh" ? currentPracticeEntry.term : currentPracticeEntry.meaning_zh}</h3><p className="mt-2 text-xs text-slate-400">{practiceMode === "en-zh" ? "请写出中文意思" : practiceMode === "zh-choice" ? "请选择对应英文表达" : "请拼写对应的英文表达"}</p></div>{practiceMode === "zh-choice" ? <div className="mt-4 grid gap-2">{practiceOptions.map(option => <button key={option.id} onClick={() => {
+                  if (practiceReveal) return;
                   setPracticeAnswer(option.id);
                   setPracticeReveal(false);
                   setPracticeFeedback(null);
-                }} className={"rounded-xl border p-3 text-left text-sm font-medium " + (practiceAnswer === option.id ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-700")}>{option.term}</button>)}</div> : <textarea value={practiceAnswer} onChange={e => {
+                }} className={"rounded-xl border p-3 text-left text-sm font-medium " + (practiceAnswer === option.id ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-700")}>{option.term}</button>)}</div> : <textarea readOnly={practiceReveal} value={practiceAnswer} onChange={e => {
                 setPracticeAnswer(e.target.value);
                 setPracticeReveal(false);
                 setPracticeFeedback(null);
               }} rows={3} placeholder={practiceMode === "en-zh" ? "请输入中文意思…" : "Type the English word or phrase…"} className="mt-4 w-full rounded-xl border border-slate-200 p-3 text-sm outline-none focus:border-blue-400" />}
-          {practiceReveal && <div className={"mt-4 rounded-xl p-4 " + (practiceFeedback === "correct" ? "bg-emerald-50" : "bg-amber-50")}><b className="text-sm">{practiceMode === "en-zh" ? "参考中文意思：" : "正确答案：" + currentPracticeEntry.term}</b><p className="mt-1 text-sm leading-6">{practiceMode === "en-zh" ? currentPracticeEntry.meaning_zh : practiceFeedback === "correct" ? "回答正确！" : practiceFeedback === "incorrect" ? "再记一次，下一轮会优先复习。" : currentPracticeEntry.meaning_zh}</p>{currentPracticeEntry.example_sentence && <p className="mt-2 text-xs leading-5 text-slate-600">{currentPracticeEntry.example_sentence}</p>}</div>}
+          {practiceReveal && <div className={"mt-4 rounded-xl p-4 " + (practiceFeedback === "correct" ? "bg-emerald-50" : "bg-amber-50")}><b className="text-sm">{practiceMode === "en-zh" ? "参考中文意思：" : "正确答案：" + currentPracticeEntry.term}</b><p className="mt-1 text-sm leading-6">{practiceMode === "en-zh" ? currentPracticeEntry.meaning_zh : practiceFeedback === "correct" ? "回答正确！" : practiceFeedback === "incorrect" ? "再记一次，下一轮会优先复习。" : currentPracticeEntry.meaning_zh}</p>{currentPracticeEntry.example_sentence && <p className="mt-2 text-xs leading-5 text-slate-600">{currentPracticeEntry.example_sentence}</p>}{currentPracticeEntry.example_translation_zh && <p className="mt-1 text-xs">{currentPracticeEntry.example_translation_zh}</p>}{currentPracticeEntry.usage_notes_zh && <p className="mt-2 text-xs">{currentPracticeEntry.usage_notes_zh}</p>}</div>}
           <div className="mt-4 flex flex-wrap gap-2">{!practiceReveal ? <Button disabled={!practiceAnswer.trim()} onClick={checkVocabularyAnswer}>{practiceMode === "en-zh" ? "显示参考答案" : "检查答案"}</Button> : practiceMode === "en-zh" ? <><Button onClick={() => rateChineseMeaning(true)}>我答对了</Button><Button variant="secondary" onClick={() => rateChineseMeaning(false)}>需要复习</Button></> : <Button onClick={nextVocabularyPractice}>下一题 →</Button>}</div></> : <p className="py-8 text-center text-sm text-slate-400">当前没有可练习的词汇。</p>}</Card></div>}
       {vocabTab === "myWords" && <Card><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="font-semibold text-slate-900">我的词汇本</h2><p className="mt-1 text-xs text-slate-500">收藏和练习记录仅保存在当前浏览器。</p></div><Pill tone="blue">{savedEntries.length} 条收藏</Pill></div>{savedEntries.length ? <div className="mt-4 space-y-3">{savedEntries.map(entry => <div key={entry.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 p-4"><div><b className="text-sm text-slate-900">{entry.term}</b><p className="mt-1 text-xs text-slate-500">{entry.meaning_zh}</p><p className="mt-1 text-[11px] text-slate-400">{vocabularyTopics.find(topic => topic.id === entry.topic_id)?.name_zh}</p></div><div className="flex gap-2"><Pill tone={vocabMasteredIds.includes(entry.id) ? "green" : vocabWrongIds.includes(entry.id) ? "amber" : "slate"}>{vocabMasteredIds.includes(entry.id) ? "已掌握" : vocabWrongIds.includes(entry.id) ? "待复习" : "未测试"}</Pill><Button variant="ghost" onClick={() => toggleSavedVocabulary(entry.id)}>取消收藏</Button></div></div>)}</div> : <p className="py-10 text-center text-sm text-slate-400">还没有收藏内容。可以在主题词库或词典中点击收藏。</p>}</Card>}
       </>}

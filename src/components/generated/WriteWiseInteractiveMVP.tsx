@@ -548,6 +548,7 @@ function Pill({
   return <span className={"inline-flex rounded-full px-2.5 py-1 text-xs font-medium " + styles[tone]}>{children}</span>;
 }
 type CambridgeFigure = {
+  bars?: boolean;
   title: string;
   description: string;
   table?: string[][];
@@ -607,6 +608,85 @@ const cambridgeFigures: Record<string, CambridgeFigure> = {
       ["Denmark", "1.8", "2", "2", "0.9"], ["Belgium", "1", "1.7", "0.6", "4"],
       ["Sweden", "0.8", "1", "1.8", "1"]
     ]
+  },
+  "9-3": {
+    title: "也门与意大利人口年龄结构",
+    description: "Compare the age profiles of Yemen and Italy in 2000 with the forecasts for 2050.",
+    pies: {
+      categories: ["Aged 0–14", "Aged 15–59", "Aged 60+"],
+      series: [
+        { label: "Yemen · 2000", values: [50.1, 46.3, 3.6] },
+        { label: "Yemen · 2050 forecast", values: [37, 57.3, 5.7] },
+        { label: "Italy · 2000", values: [14.3, 61.6, 24.1] },
+        { label: "Italy · 2050 forecast", values: [11.5, 46.2, 42.3] }
+      ]
+    }
+  },
+  "11-1": {
+    title: "六个地区的用水分布",
+    description: "Compare the shares of water consumed by industry, farming and households across the six regions shown.",
+    pies: {
+      categories: ["Industry", "Agriculture", "Households"],
+      series: [
+        { label: "North America", values: [48, 39, 13] },
+        { label: "South America", values: [10, 71, 19] },
+        { label: "Europe", values: [53, 32, 15] },
+        { label: "Africa", values: [7, 84, 9] },
+        { label: "Central Asia", values: [5, 88, 7] },
+        { label: "South East Asia", values: [12, 81, 7] }
+      ]
+    }
+  },
+  "11-4": {
+    title: "博物馆翻新前后的客流与满意度",
+    description: "Compare attendance at Ashdown Museum and the responses to its visitor surveys in the years immediately before and after the renovation.",
+    table: [["Period", "Visitors"], ["Year before", "74,000"], ["Year after", "92,000"]],
+    pies: {
+      categories: ["Very satisfied", "Satisfied", "Dissatisfied", "Very dissatisfied", "No response"],
+      series: [
+        { label: "Year before", values: [15, 30, 40, 10, 5] },
+        { label: "Year after", values: [35, 40, 15, 5, 5] }
+      ]
+    }
+  },
+  "13-3": {
+    title: "十国发电量与用电量",
+    description: "Compare electricity generation and consumption in the ten leading countries shown for 2014. Figures are in billions of kilowatt-hours.",
+    bars: true,
+    table: [
+      ["Country", "Production", "Consumption"],
+      ["China", "5398", "5322"], ["United States", "4099", "3866"],
+      ["Russia", "1057", "1038"], ["Japan", "936.2", "856.7"],
+      ["India", "871", "698.8"], ["Canada", "618.9", "499.9"],
+      ["France", "561.2", "462.9"], ["Brazil", "530.7", "455.8"],
+      ["Germany", "526.6", "582.5"], ["South Korea", "485.1", "449.5"]
+    ]
+  },
+  "14-1": {
+    title: "美国各餐次的营养摄入占比",
+    description: "The charts break down average US intake of three nutrients by meal and snack consumption. Excessive amounts of these nutrients can be unhealthy.",
+    pies: {
+      categories: ["Breakfast", "Lunch", "Dinner", "Snacks"],
+      series: [
+        { label: "Sodium", values: [14, 29, 43, 14] },
+        { label: "Saturated fat", values: [16, 26, 37, 21] },
+        { label: "Added sugar", values: [16, 19, 23, 42] }
+      ]
+    }
+  },
+  "15-4": {
+    title: "人类学毕业去向与工作五年后的收入",
+    description: "The chart records the destinations of anthropology graduates from one university. The table shows the salary distribution by employment sector after five years of work.",
+    table: [
+      ["Sector", "$25,000–49,999", "$50,000–74,999", "$75,000–99,999", "$100,000+"],
+      ["Freelance consultancy", "5%", "15%", "40%", "40%"],
+      ["Government", "5%", "15%", "30%", "50%"],
+      ["Private companies", "10%", "35%", "25%", "30%"]
+    ],
+    pies: {
+      categories: ["Full-time job", "Part-time job", "Part-time work and postgraduate study", "Full-time postgraduate study", "Unemployed", "Unknown"],
+      series: [{ label: "After graduation", values: [52, 15, 5, 8, 12, 8] }]
+    }
   },
   "17-2": {
     title: "英国某地区警务资金来源与支出",
@@ -696,7 +776,25 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
     </table>
   </div> : null;
   let visual = dataTable;
-  if (figure?.pies) {
+  if (figure?.bars && table) {
+    const maximum = Math.max(...table.rows.flatMap(row => row.slice(1).map(Number)));
+    visual = <figure className="space-y-3 text-xs">
+      <figcaption className="flex flex-wrap gap-3 font-semibold">
+        <span className="text-blue-800">■ Production</span>
+        <span className="text-teal-800">■ Consumption</span>
+        <span>Billion kWh · 2014</span>
+      </figcaption>
+      {table.rows.map(([country, ...values]) => <div key={country}>
+        <b>{country}</b>
+        {values.map((value, i) => <div key={i} className="flex items-center gap-2">
+          <div className="flex-1 border-l border-slate-400 py-0.5">
+            <div className={i === 0 ? "h-2 bg-blue-800" : "h-2 bg-teal-800"} style={{width: Number(value) / maximum * 100 + "%"}} />
+          </div>
+          <span className="w-12 text-right tabular-nums"><span className="sr-only">{table.headers[i + 1]} </span>{value}</span>
+        </div>)}
+      </div>)}
+    </figure>;
+  } else if (figure?.pies) {
     visual = <div className="space-y-4">{dataTable}<Pies {...figure.pies} /></div>;
   } else if (chartType && table) {
     const years = table.headers.slice(1);

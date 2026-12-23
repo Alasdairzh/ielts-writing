@@ -173,7 +173,15 @@ export function TaskOneVisual({
     case "Process Diagram":
       {
         const steps = ["Collect and sort used paper", "Remove unsuitable materials", "Mix with water to form pulp", "Screen out staples and small objects", "Clean pulp and remove ink", "Press and dry into sheets", "Cut and package for distribution"];
-        content = <ol className="grid gap-2">{steps.map((step, index) => <li key={step} className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><b className="text-blue-700">{index + 1}</b>{step}</li>)}</ol>;
+        content = <figure className="rounded-lg border border-slate-300 bg-white p-3">
+          <figcaption className="mb-3 text-center font-semibold">Paper recycling</figcaption>
+          <ol className="flex flex-col items-center text-center text-sm">
+            {steps.map((step, index) => <li key={step} className="w-full max-w-sm">
+              {index > 0 && <div aria-hidden="true" className="mx-auto h-6 w-5 bg-slate-600" style={{ clipPath: "polygon(38% 0,62% 0,62% 55%,95% 55%,50% 100%,5% 55%,38% 55%)" }} />}
+              <div className="rounded border border-slate-600 bg-slate-50 p-2">{step}</div>
+            </li>)}
+          </ol>
+        </figure>;
         break;
       }
   }

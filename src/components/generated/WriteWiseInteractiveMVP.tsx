@@ -1,5 +1,5 @@
 import { taskOneMaterials } from "./taskOneMaterials";
-import { TaskOneVisual } from "./TaskOneVisual";
+import { TaskOneVisual, Plot, Pies } from "./TaskOneVisual";
 import { useEffect, useMemo, useRef, useState } from "react";
 type GradingReport = {
   assessedAt?: string;
@@ -582,7 +582,8 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
   const small = task === "Task 1";
   const parts = normalized.split(/\n\n+/);
   const table = small && !material ? readExamTable(normalized) : null;
-  const visual = table ? <div className="overflow-x-auto">
+  const chartType = table?.text.match(/^\[(Line Graph|Bar Chart|Pie Chart) %\]\n/);
+  const dataTable = table ? <div className="overflow-x-auto">
     <table className="w-full border-collapse text-center text-sm tabular-nums">
       <thead><tr>{table.headers.map((cell, index) =>
         <th key={index} scope="col" className="border border-slate-500 bg-slate-100 p-2">{cell}</th>)}</tr></thead>
@@ -591,13 +592,27 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
         {values.map((value, column) => <td key={column} className="border border-slate-500 p-2">{value}</td>)}
       </tr>)}</tbody>
     </table>
-  </div> : material ? <TaskOneVisual prompt={material.prompt} /> :
+  </div> : null;
+  let visual = dataTable;
+  if (chartType && table) {
+    const years = table.headers.slice(1);
+    const series = table.rows.map(([label, ...values]) => ({ label, values: values.map(Number) }));
+    const pies = years.map((label, index) => ({ label, values: series.map(row => row.values[index]) }));
+    visual = <>
+      {chartType[1] === "Pie Chart"
+        ? <Pies categories={series.map(row => row.label)} series={pies} />
+        : <Plot title={chartType[1]} unit="%" labels={years} series={series} bars={chartType[1] === "Bar Chart"} />}
+      <details className="mt-3 text-sm"><summary className="cursor-pointer">查看精确数据</summary>{dataTable}</details>
+    </>;
+  } else if (!table) {
+    visual = material ? <TaskOneVisual prompt={material.prompt} /> :
     url ? <img className="mx-auto h-auto w-full" src={url} alt="本地原题图片" /> : null;
+  }
   return <section className="mt-3 min-w-0 bg-white p-1 sm:p-3 text-slate-950">
     <h3 className="font-bold tracking-wide">WRITING {task.toUpperCase()}</h3>
     <p className="my-3 text-sm">You should spend about {small ? 20 : 40} minutes on this task.</p>
     <div className="whitespace-pre-line border border-slate-800 p-4 font-serif text-base font-semibold leading-7">
-      {material ? parts[0] + "\n\n" + parts[parts.length - 1] : table?.text ?? prompt}
+      {material ? parts[0] + "\n\n" + parts[parts.length - 1] : table?.text.slice(chartType?.[0].length ?? 0) ?? prompt}
     </div>
     <p className="my-3 text-sm">Write at least {small ? 150 : 250} words.</p>
     {indexed && <label className="block text-sm">打开自己的原题图片（仅本次练习可见，AI 无法读取图片）
@@ -727,7 +742,7 @@ function ModelEssayGenerator({
   }
   return <details className="mt-4 rounded-xl border border-slate-200 p-4">
     <summary className="cursor-pointer text-sm font-semibold">按 Band 生成 AI 范文</summary>
-    <p className="mt-2 text-xs leading-5 text-slate-600">目标分档供学习参考。出题与范文每日共 2 次，已生成版本可直接重看。</p>
+    <p className="mt-2 text-xs leading-5 text-slate-600">目标分档供学习参考。出题与范文每日共 10 次，已生成版本可直接重看。</p>
     <div className="mt-3 flex flex-wrap items-end gap-3">
       <label className="grid gap-1 text-sm">目标分档<select className="rounded-lg border p-2" value={band} disabled={loading} onChange={event => {
           setBand(Number(event.target.value));
@@ -1696,7 +1711,7 @@ export const WriteWiseInteractiveMVP = () => {
         </button>)}</div> : <p className="mt-3 text-sm text-slate-500">还没有保存的作文。</p>}
     </Card>
   </>;
-  const generationTypes = task === "Task 2" ? essayQuestionTypes : [exam === "Academic" ? "Table" : "Letter"];
+  const generationTypes = task === "Task 2" ? essayQuestionTypes : exam === "Academic" ? ["Table", "Line Graph", "Bar Chart", "Pie Chart"] : ["Letter"];
   const selectedGenerationType = generationTypes.includes(generationType) ? generationType : generationTypes[0];
   const generateQuestion = async () => {
     if (generationLock.current) return;
@@ -1791,7 +1806,7 @@ export const WriteWiseInteractiveMVP = () => {
       </div>}</Card>
     <Card className="mt-5">
       <h2 className="font-semibold text-slate-900">AI 生成练习题</h2>
-      <p className="mt-1 text-xs text-slate-500">{exam} · {task} · 出题与范文共用每日 2 次额度</p>
+      <p className="mt-1 text-xs text-slate-500">{exam} · {task} · 出题与范文共用每日 10 次额度</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <label className="grid gap-1 text-sm">题型<select className="rounded-lg border p-2" value={selectedGenerationType} onChange={e => setGenerationType(e.target.value)}>{generationTypes.map(kind => <option key={kind}>{kind}</option>)}</select></label>
         <label className="grid gap-1 text-sm">主题<input className="rounded-lg border p-2" value={generationTopic} maxLength={80} onChange={e => setGenerationTopic(e.target.value)} /></label>

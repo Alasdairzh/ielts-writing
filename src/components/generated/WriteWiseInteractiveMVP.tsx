@@ -609,7 +609,83 @@ function ProcessSheet({steps}:{steps:string[][]}) {
  </li>)}</ol>
 }
 
+type MapPair={site:string; dates:[string,string]; notes:string};
+function MapViews({pair}:{pair:MapPair}){
+ const {site,dates}=pair;
+ const water="#cce9f5", green="#e2efdb",tan="#fff0cb",grey="#5c7080";
+ const path=(d:string,w=2,c=grey,fill="none",dash?:string)=><path d={d} stroke={c} strokeWidth={w} fill={fill} strokeDasharray={dash}/>;
+ const text=(x:number,y:number,v:string,size=14)=><text x={x} y={y} fontSize={size} textAnchor="middle" paintOrder="stroke" stroke="#fff" strokeWidth="3" strokeLinejoin="round">{v.split("/").map((l,i)=><tspan key={i} x={x} dy={i?16:0}>{l}</tspan>)}</text>;
+ const box=(x:number,y:number,w:number,h:number,l="",f=tan,r=4)=><g><rect x={x} y={y} width={w} height={h} rx={r} fill={f} stroke={grey}/>{l&&text(x+w/2,y+h/2+5-(l.split("/").length-1)*8,l)}</g>;
+ const road=(d:string)=><>{path(d,15,grey)}{path(d,12,"#fff")}</>;
+ const ring=(x:number,y:number,r:number)=><circle cx={x} cy={y} r={r} stroke={grey} strokeWidth={9} fill={green}/>;
+ const palm=(x:number,y:number)=><g transform={"translate("+x+" "+y+")"}>{path("M0 10Q4 2 0-5",3,"#80643a")}{path("M-12 0Q-7-10 0-5Q6-12 12 0M-6-12L0-5L8 3",3,"#28765a")}</g>;
+ function draw(now:boolean){
+ switch(site){
+ case "hospital":return <>
+ {road("M290 150V311M60 277H548M164 39H416V150H164ZM372 150V188"+(now?"M416 91H468M290 150L206 202V225L290 277":""))}
+ {box(202,61,176,64,"City Hospital","#cee4ff")}{text(290,44,"Ring Road")}
+ {box(338,179,128,80,now?"Staff parking":"Staff + public/parking")}
+ {now?<>{box(460,51,118,83,"Public/parking")}{box(84,181,137,64,"Bus station")}{ring(290,150,20)}{ring(290,277,20)}</>:<>{[185,217,248].map(y=><g key={y}>{[265,315].map(x=><circle key={x} cx={x} cy={y} r="6" fill="#125ab1"/>)}</g>)}{text(162,221,"● Bus stop")}</>}
+ <g transform="translate(294 214) rotate(-90)">{text(0,0,"Hospital Rd",12)}</g>{text(427,282,"City Road")}</>;
+ case "library":return <>
+ {box(35,12,530,278,"","#f9f8ef",0)}
+ {box(35,12,now?215:180,now?102:80,now?"Storytelling · Two sofas/Children’s fiction":"CDs · Videos/Computer games",green,0)}
+ {box(365,12,200,80,now?"Lecture room":"Children’s books",green,0)}
+ {box(35,204,180,86,now?"Computer room":"Reading room/Newspapers/Magazines",water,0)}
+ {box(365,204,200,86,now?"Café":"Enquiry desk/Tickets · Returns",water,0)}
+ {text(136,155,now?"All reference books":"Adult fiction")}
+ {text(459,now?118:155,now?"Adult fiction":"Adult non-fiction")}
+ {now?<>{box(399,128,124,27,"Information desk")}{[405,450,495].map(x=><g key={x}>{box(x,161,22,18)}</g>)}{text(460,195,"Self-service machines",13)}</>:<>{[115,180].map(y=><g key={y}><circle cx={290} cy={y} r={21} fill={tan} stroke={grey}/>{[0,90,180,270].map(a=><rect key={a} transform={"rotate("+a+" 290 "+y+")"} x={282} y={y-29} width={16} height={5} fill={grey}/>)}</g>)}{text(290,236,"Tables & chairs")}</>}
+ {path("M252 290H327",6,"white")}{text(290,308,"Entrance ↑")}</>;
+ case "park":return <>
+ {box(22,28,542,245,"",green,0)}{text(292,19,"Arnold Avenue")}{text(292,306,"Eldon Street")}{text(292,43,"Entrance")}{text(292,268,"Entrance")}
+ {box(57,30,113,41,"Rose garden","#f7d8df",18)}
+ {now?<>{[40,50,60,70].map(r=><path key={r} d={"M120 "+(155-r)+"a"+r+" "+r+" 0 0 0 0 "+2*r} stroke="#657585" strokeWidth="5" fill="none"/>)}{text(141,150,"Concert/amphitheatre")}
+ {box(239,110,106,82,"Rose/garden","#f7d8df")}{text(292,96,"Seats")}{text(292,215,"Seats")}{text(215,155,"Seats",12)}{text(370,155,"Seats",12)}
+ {box(360,31,76,45,"Café")}{box(446,31,110,96,"Children’s/play area")}
+ {box(403,202,143,50,"Water feature",water,24)}{text(492,287,"Underground parking ↖",13)}
+ </>:<>{box(57,228,113,43,"Rose garden","#f7d8df",18)}{box(358,30,108,43,"Rose garden","#f7d8df",18)}{box(470,39,89,80,"Pond for/water plants",water,28)}
+ {box(78,116,94,63,"Musicians’/stage")}{box(258,116,68,68,"Fountain",water,34)}{box(365,226,145,44,"Glasshouse")}
+ {[[45,92],[45,214],[206,50],[207,255],[538,168]].map(([x,y])=><g key={y}>{text(x,y,"Seats")}</g>)}</>}</>;
+ case "island":return <>
+ <rect width="600" height="320" fill={water}/>
+ {path("M90 164Q65 159 50 177L92 204Z",1,"#b29557",tan)}
+ {path("M88 162Q148 139 190 109T322 81Q430 78 470 31Q544 4 581 72Q601 120 503 186L466 215Q417 183 357 203L221 248Q131 253 87 205Z",2,"#467c62",green)}
+ {text(68,189,"Beach",12)}{text(164,57,"Sea")}{text(498,266,"Sea")}
+ {[[163,176],[187,186],[159,164],[429,85],[452,77],[472,63],[487,82],[508,76],[470,146],[483,170],[498,159]].map(([x,y])=><g key={x}>{palm(x,y)}</g>)}
+ {now&&<>{path("M84 184H122M122 184a54 34 0 1 0 108 0a54 34 0 1 0-108 0M312 144a47 30 0 1 0 94 0a47 30 0 1 0-94 0",2,"#334155","none","4 4")}
+ {path("M263 110V144M263 144a36 23 0 1 0 .1 0M263 190L328 227",5,"#88632e")}
+ {path("M328 227L343 256M312 268L380 242",6,"#995e36")}
+ {box(218,92,90,25,"Restaurant")}{text(264,172,"Reception",13)}{text(363,276,"Pier")}{text(46,145,"Swimming",12)}
+ {[[127,157],[161,140],[201,132],[127,211],[165,228],[203,221],[306,142],[321,110],[351,99],[381,99],[406,110],[416,141],[395,171],[358,183],[325,176]].map(([x,y])=><g key={x+"-"+y} transform={"translate("+x+" "+y+")"}>{box(-7,-3,14,12,"","#fff")}{path("M-10-3L0-11L10-3Z",1,grey,"#944c33")}</g>)}
+ {[265,411].map(x=><g key={x} transform={"translate("+x+" 250)"}>{path("M-13 0H13L8 6H-7ZM0-25V-3H-12Z",1,grey,"white")}</g>)}
+ {text(300,306,"⌂ Accommodation     ··· Footpath     ━ Vehicle track")}</>}</>;
+ case "norbiton":return <>
+ {path("M0 29Q80 66 302 56T600 80V0H0Z",0,grey,green)}
+ {path("M0 29Q80 66 302 56T600 80",14,"#7ab9db")}{text(127,56,"River")}{text(445,33,"Farmland")}
+ {path("M63 56V258",2,grey,"none","7 6")}{text(32,165,"Town")}
+ {road("M5 273H595M265 273V180H511"+(now?"M265 180V31M194 31H332M265 180L131 122M416 180V116":""))}{ring(265,180,35)}
+ {now?<>{ring(265,273,17)}{box(377,88,102,34,"Playground")}{box(514,139,77,83,"School")}{box(137,214,78,33,"Shops")}{box(307,227,111,30,"Medical centre")}
+ {[[200,2,130,20],[104,96,17,50],[151,94,67,20],[232,76,19,53],[337,144,61,19],[436,144,61,19],[352,198,122,17]].map(([x,y,w,h])=><g key={x}>{box(x,y,w,h,"","#ffce92")}</g>)}</>:<>{[[237,110],[165,142],[161,202],[342,141],[427,141],[342,201],[427,201],[520,169]].map(([x,y])=><g key={x+"-"+y}>{box(x,y,66,22,"","#b3bfd3")}</g>)}</>}
+ {box(30,294,24,16,"",now?"#ffce92":"#b3bfd3")}{text(100,307,now?"Housing":"Factory")}</>;
+ default:return <>
+ <rect width="600" height="320" fill={water}/>
+ {path("M0 0H461L511 105L480 119L415 37H277L243 74H166V149H248V168H166V249H248V211H412Q451 211 486 158Q531 136 551 278Q530 317 441 286Q337 250 155 319H0Z",1,grey,"#f8f6e8")}
+ {road("M24 0V318M24 107H69M24 280L382 235"+(now?"M24 215H69M323 242L470 254":"M109 269V227"))}
+ <g transform="translate(29 170) rotate(-90)">{text(0,0,"Main road")}</g>
+ {box(65,39,92,40,"Showers/toilets")}{box(66,86,90,39,"Car park")}{box(66,196,90,40,"Car park")}
+ {now&&box(66,148,90,40,"Showers/toilets")}
+ {text(207,106,now?"Fishing/boats":"Marina/yachts",13)}{text(207,204,now?"Marina/yachts":"Fishing/boats",13)}
+ {path("M360 35L403 116",23,grey)}{now&&path("M296 36L338 119",23,grey)}
+ {text(363,80,now?"Docks":"Dock")}{text(364,151,"Passenger ferries")}{text(447,22,"Public beach")}
+ {box(369,211,74,25,"Lifeboat")}{now&&box(250,211,112,25,"Cafés & shops")}
+ {box(464,221,81,57,now?"Hotel":"Disused/castle")}{text(379,298,now?"Private hotel beach":"Public beach")}</>
+ }}
+ return <div className="space-y-4">{dates.map((d,i)=><figure key={d} className="rounded-lg border border-slate-300 p-2"><figcaption className="text-center font-semibold">{d}</figcaption><div className="overflow-x-auto"><svg role="img" aria-label={d+" · "+pair.notes} viewBox="0 0 600 320" className="mx-auto w-full min-w-[460px] max-w-[740px]" fill="#18354b">{draw(i===1)}{site!=="library"&&site!=="island"&&site!=="park"&&text(575,23,"N ↑")}</svg></div></figure>)}<p className="text-xs text-slate-500">教学示意图，非等比例。小屏可横向滑动或放大查看。</p></div>
+}
+
 type CambridgeFigure = {
+  mapPair?:MapPair;
   steps?:string[][];
   panels?: ChartPanel[];
   approximate?: boolean;
@@ -621,6 +697,79 @@ type CambridgeFigure = {
 };
 
 const cambridgeFigures: Record<string, CambridgeFigure> = {
+  "9-1": {
+    "title": "海岛旅游设施开发",
+    "description": "Compare the layout of an island before and after it was developed for tourism.",
+    "mapPair": {
+      "site": "island",
+      "dates": [
+        "Before development",
+        "After development"
+      ],
+      "notes": "Initially unbuilt with western beach and palms in west and east. After: swimming at west beach, six huts west and nine east of reception on walking loops; western path to beach. Vehicle track from southern pier around reception to restaurant to north. Boats at pier. Far east and trees retained."
+    }
+  },
+  "13-1": {
+    "title": "城市医院交通改造",
+    "description": "Compare how people reached City Hospital by road in 2007 and 2010.",
+    "mapPair": {
+      "site": "hospital",
+      "dates": [
+        "City Hospital · 2007",
+        "City Hospital · 2010"
+      ],
+      "notes": "Ring Road around hospital and Hospital Road south to City Road retained. Three bus stops per side replaced by western station linked to both new roundabouts at north and south junctions. Shared car park east of Hospital Rd became staff only. New public parking east of hospital off Ring Road."
+    }
+  },
+  "14-4": {
+    "title": "格兰奇公园今昔",
+    "description": "Compare the original layout of Grange Park in 1920 with its present design.",
+    "mapPair": {
+      "site": "park",
+      "dates": [
+        "Grange Park · 1920",
+        "Grange Park · Today"
+      ],
+      "notes": "Entrances on Arnold Avenue and Eldon Street retained. Rose gardens northwest, southwest and north of park east of entrance originally; only northwest retained. Central fountain replaced by rose garden with seating on four sides instead of scattered seats. West stage replaced by concert amphitheatre. Cafe replaces northern rose bed east of entrance, playground replaces northeast pond. Southeast glasshouse replaced by water feature, new underground parking access east."
+    }
+  },
+  "17-1": {
+    "title": "诺比顿工业区规划",
+    "description": "Compare the current industrial district of Norbiton with the proposed redevelopment of this area.",
+    "mapPair": {
+      "site": "norbiton",
+      "dates": [
+        "Norbiton · Current site",
+        "Norbiton · Proposed development"
+      ],
+      "notes": "Town west, river north, farmland beyond. Eight factories around roundabout and eastern road to be replaced by housing and services. New northwest road and bridge north to housing on former farmland. School east end, playground north of east road, shops southwest and medical centre southeast of main circle. Smaller roundabout at southern junction."
+    }
+  },
+  "18-3": {
+    "title": "中央图书馆布局变化",
+    "description": "Compare the internal arrangement of Central Library today with its layout two decades earlier.",
+    "mapPair": {
+      "site": "library",
+      "dates": [
+        "Central Library · 20 years ago",
+        "Central Library · Today"
+      ],
+      "notes": "Entrance bottom centre. Central tables and chairs removed. Back left media room enlarged for children's fiction, sofas and storytelling. Back right children's books replaced by lecture room. Left adult fiction replaced by reference books; right adult non-fiction replaced by fiction, information desk and three self-service machines. Front left reading room now computer room. Front right enquiry and returns now cafe."
+    }
+  },
+  "19-2": {
+    "title": "波思港设施与岸线",
+    "description": "Compare the facilities and layout of Porth Harbour in 2000 with those shown today.",
+    "mapPair": {
+      "site": "harbour",
+      "dates": [
+        "Porth Harbour · 2000",
+        "Porth Harbour · Today"
+      ],
+      "notes": "Northwest marina and southwest fishing boats exchanged places. Second ferry dock and extra showers and toilets by southern car park. Both car parks now directly off main road, lower one formerly accessed from coastal road. Lifeboat retained, cafes and shops to west. Disused southeastern castle replaced by hotel with new access road. South beach now private for hotel, northeast beach public."
+    }
+  }
+,
  "12-4":{title:"地热发电站的工作原理",description:"The cross-section illustrates how heat from underground rocks is used to generate electricity.",steps:[["well","Cold water at the surface"],["well","Pump down 4.5 km via injection well"],["well","Water heated by rocks flows to production well"],["well","Hot water pumped up to condenser, steam goes to turbine"],["well","Turbine drives generator supplying electricity to power lines"]]},
  "15-3":{title:"方便面的生产与包装",description:"The diagram traces the industrial production of instant noodles from flour storage to packaged cups.",steps:[["silo","Flour delivered by truck to storage silos"],["mix","Mixer: flour, water and oil"],["roll","Rollers form dough sheets"],["strips","Cut into strips"],["disc","Shape into noodle discs"],["heat","Cook in oil and dry"],["cup","Fill cups with noodles, vegetables and spices"],["seal","Label and seal cups"]]},
  "16-2":{title:"甘蔗制糖过程",description:"The illustrations show the stages involved in converting sugar cane into sugar.",steps:[["cane","Grow cane for 12–18 months"],["cut","Harvest by machine or by hand"],["crush","Crush stalks to extract juice"],["filter","Purify juice through limestone filter"],["heat","Evaporator: heat juice to make syrup"],["spin","Centrifuge: separate crystals from syrup"],["sugar","Dry and cool sugar"]]},
@@ -790,6 +939,7 @@ const cambridgeFigures: Record<string, CambridgeFigure> = {
   }
 };
 
+function chartKind(fig?:CambridgeFigure){return fig?.mapPair?"地图":fig?.steps?"流程图":fig?(fig.panels?(fig.panels[0].column?"柱状图":"折线图"):fig.bars?"条形图":fig.pies?(fig.table?"混合图":"饼图"):"表格"):null;}
 function figureFor(question: CatalogQuestion) {
   if (question.source_kind !== "cambridge" || question.exam_type !== "Academic" || question.task_type !== "Task 1") return;
   const volume = question.title.match(/^Cambridge IELTS (\d+)\b/)?.[1];
@@ -801,7 +951,7 @@ function figureFor(question: CatalogQuestion) {
   const shares = figure.pies?.series.map(row => row.label + ": " +
     row.values.map((value, i) => figure.pies?.categories[i] + " " + value + "%").join(", ")).join("\n");
   const prompt = ["[Cambridge " + key + "]", figure.description,
-    "Summarise the main features of the information and make relevant comparisons.", data, shares, panels, figure.steps?.map((row,i)=>(i+1)+". "+row[1]).join("\n"), figure.approximate?"Readings are approximate. Allow reasonable rounding.":""].filter(Boolean).join("\n\n");
+    "Summarise the main features of the information and make relevant comparisons.", data, shares, panels, figure.mapPair?.notes, figure.steps?.map((row,i)=>(i+1)+". "+row[1]).join("\n"), figure.approximate?"Readings are approximate. Allow reasonable rounding.":""].filter(Boolean).join("\n\n");
   return { ...figure, prompt };
 }
 
@@ -854,7 +1004,7 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
     </table>
   </div> : null;
   let visual = dataTable;
-  if(figure?.steps){visual=<ProcessSheet steps={figure.steps}/>;}else if(figure?.panels){
+  if(figure?.mapPair){visual=<MapViews pair={figure.mapPair}/>;}else if(figure?.steps){visual=<ProcessSheet steps={figure.steps}/>;}else if(figure?.panels){
     visual=<div>{figure.approximate&&<p className="text-xs text-slate-500">按原图估读重绘，数值为近似值。写作可使用 about 或 approximately。</p>}{figure.panels.map(p=><ExamPlot key={p.name} panel={p}/>)}</div>
   } else if (figure?.bars && table) {
     const maximum = Math.max(...table.rows.flatMap(row => row.slice(1).map(Number)));
@@ -891,7 +1041,7 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
     url ? <img className="mx-auto h-auto w-full" src={url} alt="本地原题图片" /> : null;
   }
   return <section className="mt-3 min-w-0 bg-white p-1 sm:p-3 text-slate-950">
-    {figure && <p className="mb-2 text-xs text-blue-700">剑桥 {reference[1].replace("-", " · Test ")} · {figure.steps?"流程示意重绘":"数据重绘"} · 题干改写</p>}
+    {figure && <p className="mb-2 text-xs text-blue-700">剑桥 {reference[1].replace("-", " · Test ")} · {figure.mapPair?"地图重绘":figure.steps?"流程示意重绘":"数据重绘"} · 题干改写</p>}
     <h3 className="font-bold tracking-wide">WRITING {task.toUpperCase()}</h3>
     <p className="my-3 text-sm">You should spend about {small ? 20 : 40} minutes on this task.</p>
     <div className="whitespace-pre-line border border-slate-800 p-4 font-serif text-base font-semibold leading-7">
@@ -1458,6 +1608,7 @@ export const WriteWiseInteractiveMVP = () => {
   const words = useMemo(() => essay.trim() ? essay.trim().split(/\s+/).length : 0, [essay]);
   const time = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
   const bookVolumeNumbers = Array.from(new Set(catalogBooks.map(book => book.volume_no))).sort((a, b) => a - b);
+  const [chartFilter,setChartFilter]=useState("");
   const [figuresOnly, setFiguresOnly] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favoriteQuestionIds, setFavoriteQuestionIds] = useState<Set<string>>(() => {
@@ -1492,10 +1643,11 @@ export const WriteWiseInteractiveMVP = () => {
     const matchesExam = filterExam === "全部" || q.exam_type === filterExam;
     const matchesTask = filterTask === "全部" || q.task_type === filterTask;
     const matchesCategory = selectedCategorySlug === "全部" || linkedSlugs.includes(selectedCategorySlug);
+    if(page==="library" && chartFilter && chartKind(figureFor(q))!==chartFilter)return false;
     if (page === "library" && figuresOnly && !figureFor(q)) return false;
     const haystack = [figureFor(q)?.title, q.title, q.prompt, q.topic || "", q.question_type || "", q.source_name || ""].join(" ").toLowerCase();
     return (!favoritesOnly || favoriteQuestionIds.has(q.id)) && matchesBank && matchesBook && matchesExam && matchesTask && matchesCategory && haystack.includes(search.toLowerCase());
-  }), [page, catalogQuestions, catalogBooks, catalogLinks, catalogCategories, selectedBookVolume, filterExam, filterTask, selectedCategorySlug, search, figuresOnly, favoritesOnly, favoriteQuestionIds]);
+  }), [page, catalogQuestions, catalogBooks, catalogLinks, catalogCategories, selectedBookVolume, filterExam, filterTask, selectedCategorySlug, search, chartFilter, figuresOnly, favoritesOnly, favoriteQuestionIds]);
   const introCategories = catalogCategories.filter(category => category.task_type === introTask && (category.exam_type === introExam || category.exam_type === "Both") && category.slug !== "gt_letter");
   const letterStyles = catalogCategories.filter(category => category.category_group === "general_letter_style");
   const letterPurposes = catalogCategories.filter(category => category.category_group === "general_letter_purpose");
@@ -2113,7 +2265,7 @@ export const WriteWiseInteractiveMVP = () => {
     const bankTitle = isCambridgeBank ? "Cambridge · 剑桥官方题库" : isWriteWiseBank ? "WriteWise · 原创练习题库" : "Other IELTS Sources · 其他来源真题";
     const bankSubtitle = isCambridgeBank ? "按剑桥册数、Academic / General Training、Task 和题型查找。未获授权的题目仅展示索引信息。" : isWriteWiseBank ? "收录 WriteWise 独立原创的练习题与 AI 生成练习；与剑桥真题、外部回忆题完全分开。" : "收录官方样题、公开来源题目及用户提供的回忆题；每条记录保留来源名称和核验状态。";
     const clearFilters = () => {
-      setFiguresOnly(false);
+      setFiguresOnly(false);setChartFilter("");
       setFavoritesOnly(false);
       setSelectedBookVolume("全部");
       setSelectedCategorySlug("全部");
@@ -2153,11 +2305,12 @@ export const WriteWiseInteractiveMVP = () => {
           <select value={selectedCategorySlug} onChange={e => setSelectedCategorySlug(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="全部">全部题型</option>{catalogCategories.filter(c => (filterExam === "全部" || c.exam_type === filterExam || c.exam_type === "Both") && (filterTask === "全部" || c.task_type === filterTask)).map(c => <option key={c.slug} value={c.slug}>{c.name_zh}</option>)}</select>
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="搜索题目、主题、题型或来源…" className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-400" />
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-500"><span>本题库已收录：<b className="text-slate-800">{activeBankCount}</b> 道</span><span>当前筛选结果：<b className="text-slate-800">{filteredCatalogQuestions.length}</b> 道</span><label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={favoritesOnly} onChange={event => setFavoritesOnly(event.target.checked)} />只看收藏</label>{isCambridgeBank && <label className="flex items-center gap-2 text-sm text-blue-700"><input type="checkbox" checked={figuresOnly} onChange={event => setFiguresOnly(event.target.checked)} />只看有图题</label>}</div>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-500"><span>本题库已收录：<b className="text-slate-800">{activeBankCount}</b> 道</span><span>当前筛选结果：<b className="text-slate-800">{filteredCatalogQuestions.length}</b> 道</span><label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={favoritesOnly} onChange={event => setFavoritesOnly(event.target.checked)} />只看收藏</label>{isCambridgeBank&&<select aria-label="按图型筛选" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800" value={chartFilter} onChange={e=>{setChartFilter(e.target.value);if(e.target.value){setFiguresOnly(true);setFilterTask("Task 1");setFilterExam("Academic");setSelectedCategorySlug("全部");}}}><option value="">全部图型</option>{["地图","流程图","柱状图","条形图","折线图","饼图","混合图","表格"].map(v=><option key={v}>{v}</option>)}</select>}
+        {isCambridgeBank && <label className="flex items-center gap-2 text-sm text-blue-700"><input type="checkbox" checked={figuresOnly} onChange={event => {setFiguresOnly(event.target.checked);if(!event.target.checked)setChartFilter("")}} />只看有图题</label>}</div>
         {catalogLoading ? <div className="py-12 text-center text-sm text-slate-400">正在加载题库和学习资源…</div> : catalogError ? <div className="mt-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">题库暂时无法连接：{catalogError}</div> : filteredCatalogQuestions.length ? <div className="mt-5 space-y-3">{filteredCatalogQuestions.map(question => {
             const book = catalogBooks.find(item => item.id === question.book_id);
             const fig=figureFor(question);
-            const kind=fig?.steps?"流程图":fig?(fig.panels?(fig.panels[0].column?"柱状图":"折线图"):fig.bars?"条形图":fig.pies?(fig.table?"混合图":"饼图"):"表格"):null;
+            const kind=chartKind(fig);
             const count=catalogEssays.filter(e=>e.question_id===question.id).length;
             const links = catalogLinks.filter(link => link.question_id === question.id);
             const tags = links.map(link => catalogCategories.find(category => category.id === link.category_id)).filter(Boolean) as QuestionCategory[];
@@ -2165,7 +2318,7 @@ export const WriteWiseInteractiveMVP = () => {
             <div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{tags.slice(0, 2).map(tag => <Pill key={tag.id}>{tag.name_zh}</Pill>)}<span className="ml-auto text-xs text-slate-400">{book?.title || question.source_name || questionSourceLabel(question)}</span></div>
             <p className="mt-3 text-sm font-semibold leading-6 text-slate-900">{question.rights_status === "metadata_only" ? figureFor(question)?.title || "题目索引记录" : question.title}</p>
             <p className="mt-1 text-xs text-slate-500">{book ? "Test " + (question.test_number || "—") : question.topic || "写作练习"} · {kind || question.question_type || "未分类"}{count>0 && <span className="ml-2 font-semibold text-emerald-700">· {count} 篇范文</span>}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · p." + question.source_page : ""}</p>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><div className="flex flex-wrap gap-2"><Pill tone={question.rights_status === "metadata_only" ? "amber" : "green"}>{question.rights_status === "metadata_only" ? figureFor(question) ? "数据重绘" : "仅题目索引 / 请查阅原书" : question.rights_status === "licensed" ? "已授权展示" : question.rights_status === "user_supplied" ? "用户提供内容" : "原创内容"}</Pill>{!isCambridgeBank && !isWriteWiseBank && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}</div><div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => openQuestionDetail(question)}>题目详情与范文</Button><Button onClick={() => startCatalogQuestion(question)}>开始练习</Button></div></div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><div className="flex flex-wrap gap-2"><Pill tone={question.rights_status === "metadata_only" ? "amber" : "green"}>{question.rights_status === "metadata_only" ? figureFor(question)?.mapPair ? "地图重绘" : figureFor(question) ? "数据重绘" : "仅题目索引 / 请查阅原书" : question.rights_status === "licensed" ? "已授权展示" : question.rights_status === "user_supplied" ? "用户提供内容" : "原创内容"}</Pill>{!isCambridgeBank && !isWriteWiseBank && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}</div><div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => openQuestionDetail(question)}>题目详情与范文</Button><Button onClick={() => startCatalogQuestion(question)}>开始练习</Button></div></div>
             {question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}
           </div>;
           })}</div> : <div className="mt-5 rounded-2xl border border-dashed border-slate-200 px-5 py-12 text-center">
@@ -2314,8 +2467,8 @@ export const WriteWiseInteractiveMVP = () => {
     return <>
       <Heading title="题目详情与范文" subtitle={(book?.title || question.source_name || questionSourceLabel(question)) + (question.test_number ? " · Test " + question.test_number : "") + " · " + question.task_type} action={<div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => setPage(questionReturnPage)}>← 返回当前题库</Button></div>} />
       <Card><div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{question.source_kind !== "writewise_original" && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}{linked.map(category => <Pill key={category.id}>{category.name_zh}</Pill>)}</div><h2 className="mt-4 font-semibold text-slate-900">{question.title}</h2>{redraw ? <ExamPaper prompt={redraw.prompt} task={question.task_type} /> : question.rights_status === "metadata_only" ? <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-800">{question.source_kind === "official_sample" ? "这条记录保留官方样题索引和来源链接，不复制原始图示。请使用下方链接打开 IELTS 官方 PDF 查看完整图示和原题。" : "这条记录目前是题目索引，不包含可公开展示的完整题干。请根据上方册数和 Test 在正版书籍或授权来源中查看原题。"}</div> : <ExamPaper prompt={question.prompt || ""} task={question.task_type} />}<div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400"><span>来源：{book?.title || question.source_name || questionSourceLabel(question)}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · 第 " + question.source_page + " 页" : ""}</span>{question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}</div></Card>
-      <Card className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-slate-900">Model Essays · 目标分数范文</h2><p className="mt-1 text-xs text-slate-500">Band 为 WriteWise 教学目标，供练习对照。</p><p className="mt-1 text-xs text-slate-500">{relatedEssays.length ? "当前题目已关联 " + relatedEssays.length + " 篇原创教学范文。" : "当前还没有关联的已审核范文；导入后会按 Band 7–9 展示文章和中文解析。"}</p></div><Button variant="secondary" onClick={() => startIntroForQuestion(question)}>只练 Introduction</Button></div><div className="mt-4 grid grid-cols-5 gap-2">{["7.0", "7.5", "8.0", "8.5", "9.0"].map(band => <button key={band} onClick={() => setSelectedBand(band)} className={"rounded-xl border py-3 text-sm font-semibold " + (selectedBand === band ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-600 hover:border-slate-300")}>{band}</button>)}</div>
-        {selectedQuestionModelEssay ? <div className="mt-5"><h3 className="text-lg font-semibold text-slate-900">Band {selectedBand} · {selectedQuestionModelEssay.title}</h3><div className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-5 text-sm leading-7 text-slate-800">{selectedQuestionModelEssay.essay_text}</div>{selectedQuestionModelEssay.chinese_translation && <details className="mt-4 rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-700">展开中文翻译</summary><p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">{selectedQuestionModelEssay.chinese_translation}</p></details>}{selectedQuestionModelEssay.introduction_analysis_zh && <div className="mt-4 rounded-xl bg-blue-50 p-4"><b className="text-sm text-blue-900">Introduction 分析</b><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-blue-800">{selectedQuestionModelEssay.introduction_analysis_zh}</p></div>}{paragraphAnalysisItems.length > 0 ? <div className="mt-4 rounded-xl border border-slate-200 p-4"><b className="text-sm text-slate-800">段落结构分析</b><div className="mt-3 grid gap-2">{paragraphAnalysisItems.map((item, index) => <div key={item.section || index} className="rounded-lg bg-slate-50 p-3"><p className="text-xs font-semibold text-slate-800">{item.section || "段落 " + (index + 1)}</p><p className="mt-1 text-xs leading-5 text-slate-600">{item.purpose || ""}</p></div>)}</div></div> : null}{selectedQuestionModelEssay.grammar_notes_zh && <p className="mt-4 text-sm leading-6 text-slate-600">{selectedQuestionModelEssay.grammar_notes_zh}</p>}{selectedQuestionModelEssay.score_rationale_zh && <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-800">目标分数说明：{selectedQuestionModelEssay.score_rationale_zh}</div>}</div> : <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-8 text-center"><b className="text-sm text-slate-800">Band {selectedBand} 范文尚未发布</b><p className="mt-2 text-xs leading-5 text-slate-500">这道题目前没有对应分数段的已审核范文。你仍然可以使用下方的题型框架和主题词汇准备自己的答案。</p></div>}
+      <Card className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-slate-900">Model Essays · 目标分数范文</h2><p className="mt-1 text-xs text-slate-500">Band 为 WriteWise 教学目标，供练习对照。</p><p className="mt-1 text-xs text-slate-500">{relatedEssays.length ? "当前题目已关联 " + relatedEssays.length + " 篇原创教学范文。" : "当前还没有关联的已审核范文；导入后会按 Band 7–9 展示文章和中文解析。"}</p></div><Button variant="secondary" onClick={() => startIntroForQuestion(question)}>只练 Introduction</Button></div><div className="mt-4 grid grid-cols-5 gap-2">{["7.0", "7.5", "8.0", "8.5", "9.0"].map(band => <button key={band} disabled={!relatedEssays.some(e=>Number(e.target_band)===Number(band))} onClick={() => setSelectedBand(band)} className={"rounded-xl border py-3 text-sm font-semibold " + (selectedBand === band ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-600 hover:border-slate-300")}>{band}<span className="block text-[11px] font-normal">{relatedEssays.some(e=>Number(e.target_band)===Number(band))?"可阅读":"待补充"}</span></button>)}</div>
+        {selectedQuestionModelEssay ? <div className="mt-5"><h3 className="text-lg font-semibold text-slate-900">Band {selectedBand} · {selectedQuestionModelEssay.title}</h3><div className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-5 text-sm leading-7 text-slate-800">{selectedQuestionModelEssay.essay_text}</div>{relatedEssays.length>1&&<details key={selectedQuestionModelEssay.id} className="mt-4 rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer text-sm font-semibold text-blue-800">同题对照 · 查看其他分档的开头与概览</summary>{relatedEssays.filter(e=>e.id!==selectedQuestionModelEssay.id).map(e=><div key={e.id} className="mt-4 text-sm leading-7"><b>Band {e.target_band}</b><p className="whitespace-pre-line">{e.essay_text.split(/\n\s*\n/).slice(0,question.task_type==="Task 1"?2:1).join("\n\n")}</p></div>)}</details>}{selectedQuestionModelEssay.chinese_translation && <details className="mt-4 rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-700">展开中文翻译</summary><p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">{selectedQuestionModelEssay.chinese_translation}</p></details>}{selectedQuestionModelEssay.introduction_analysis_zh && <div className="mt-4 rounded-xl bg-blue-50 p-4"><b className="text-sm text-blue-900">Introduction 分析</b><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-blue-800">{selectedQuestionModelEssay.introduction_analysis_zh}</p></div>}{paragraphAnalysisItems.length > 0 ? <div className="mt-4 rounded-xl border border-slate-200 p-4"><b className="text-sm text-slate-800">段落结构分析</b><div className="mt-3 grid gap-2">{paragraphAnalysisItems.map((item, index) => <div key={item.section || index} className="rounded-lg bg-slate-50 p-3"><p className="text-xs font-semibold text-slate-800">{item.section || "段落 " + (index + 1)}</p><p className="mt-1 text-xs leading-5 text-slate-600">{item.purpose || ""}</p></div>)}</div></div> : null}{selectedQuestionModelEssay.grammar_notes_zh && <p className="mt-4 text-sm leading-6 text-slate-600">{selectedQuestionModelEssay.grammar_notes_zh}</p>}{selectedQuestionModelEssay.score_rationale_zh && <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-800">目标分数说明：{selectedQuestionModelEssay.score_rationale_zh}</div>}</div> : <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-8 text-center"><b className="text-sm text-slate-800">Band {selectedBand} 范文尚未发布</b><p className="mt-2 text-xs leading-5 text-slate-500">这道题目前没有对应分数段的已审核范文。你仍然可以使用下方的题型框架和主题词汇准备自己的答案。</p></div>}
         {question.rights_status !== "metadata_only" && question.prompt && <ModelEssayGenerator key={question.id} questionId={question.id} task={question.task_type === "Task 1" ? "task1" : "task2"} />}
         <div className="mt-5 flex flex-wrap gap-2"><Button onClick={() => startCatalogQuestion(question)}>用这道题进行全文练习</Button><Button variant="secondary" onClick={() => startIntroForQuestion(question)}>只练开头</Button></div>
       </Card>

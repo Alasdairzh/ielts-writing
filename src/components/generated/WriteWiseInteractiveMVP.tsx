@@ -940,6 +940,10 @@ const cambridgeFigures: Record<string, CambridgeFigure> = {
 };
 
 function chartKind(fig?:CambridgeFigure){return fig?.mapPair?"地图":fig?.steps?"流程图":fig?(fig.panels?(fig.panels[0].column?"柱状图":"折线图"):fig.bars?"条形图":fig.pies?(fig.table?"混合图":"饼图"):"表格"):null;}
+function redrawCategory(question:CatalogQuestion){
+  const kinds:Record<string,string>={"地图":"academic_maps","流程图":"academic_process","条形图":"academic_bar_chart","柱状图":"academic_bar_chart","折线图":"academic_line_graph","饼图":"academic_pie_chart","混合图":"academic_mixed_charts","表格":"academic_table"};
+  return kinds[chartKind(figureFor(question)) || ""] || "";
+}
 function figureFor(question: CatalogQuestion) {
   if (question.source_kind !== "cambridge" || question.exam_type !== "Academic" || question.task_type !== "Task 1") return;
   const volume = question.title.match(/^Cambridge IELTS (\d+)\b/)?.[1];
@@ -1652,7 +1656,7 @@ export const WriteWiseInteractiveMVP = () => {
   const letterStyles = catalogCategories.filter(category => category.category_group === "general_letter_style");
   const letterPurposes = catalogCategories.filter(category => category.category_group === "general_letter_purpose");
   const currentIntroCategory = introTask === "Task 1" && introExam === "General Training" ? letterStyles.find(category => category.slug === introLetterStyleSlug) || letterStyles[0] : introCategories.find(category => category.slug === introCategorySlug) || introCategories[0];
-  const introQuestions = catalogQuestions.filter(question => question.exam_type === introExam && question.task_type === introTask && question.rights_status !== "metadata_only" && question.prompt && catalogLinks.some(link => link.question_id === question.id && link.category_id === currentIntroCategory?.id));
+  const introQuestions = catalogQuestions.filter(question => question.exam_type === introExam && question.task_type === introTask && (redrawCategory(question) ? redrawCategory(question) === currentIntroCategory?.slug : question.rights_status !== "metadata_only" && question.prompt && catalogLinks.some(link => link.question_id === question.id && link.category_id === currentIntroCategory?.id)));
   const introQuestion = introQuestions.find(question => question.id === introQuestionId);
   const introKey = introQuestion?.id || "free";
   const introDraft = introDrafts[introKey] || "";
@@ -1833,7 +1837,8 @@ export const WriteWiseInteractiveMVP = () => {
   const startIntroForQuestion = (question: CatalogQuestion) => {
     setIntroQuestionId(question.id);
     const link = catalogLinks.find(item => item.question_id === question.id && item.is_primary) || catalogLinks.find(item => item.question_id === question.id);
-    const category = catalogCategories.find(item => item.id === link?.category_id);
+    const drawnSlug=redrawCategory(question);
+    const category = catalogCategories.find(item => drawnSlug ? item.slug===drawnSlug : item.id === link?.category_id);
     setIntroExam(question.exam_type);
     setIntroTask(question.task_type);
     if (category?.category_group === "general_letter_style") setIntroLetterStyleSlug(category.slug);else if (category?.category_group === "general_letter_purpose") setIntroLetterPurposeSlug(category.slug);else if (category) setIntroCategorySlug(category.slug);
@@ -2371,12 +2376,12 @@ export const WriteWiseInteractiveMVP = () => {
           {isGeneralLetter ? <div className="mt-4 grid gap-3"><div><label className="mb-1 block text-xs text-slate-500">书信语气</label><select value={letterStyles.some(c => c.slug === introLetterStyleSlug) ? introLetterStyleSlug : letterStyles[0]?.slug || ""} onChange={e => setIntroLetterStyleSlug(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">{letterStyles.map(c => <option key={c.slug} value={c.slug}>{c.name_zh}</option>)}</select></div><div><label className="mb-1 block text-xs text-slate-500">写信目的</label><select value={introLetterPurposeSlug} onChange={e => setIntroLetterPurposeSlug(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">{letterPurposes.map(c => <option key={c.slug} value={c.slug}>{c.name_zh}</option>)}</select></div></div> : <div className="mt-4"><label className="mb-1 block text-xs text-slate-500">题型分类</label><select value={currentIntroCategory?.slug || ""} onChange={e => setIntroCategorySlug(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">{introCategories.map(c => <option key={c.slug} value={c.slug}>{c.name_zh} · {c.name_en}</option>)}</select></div>}
           {introQuestions.length > 0 && <label className="mt-4 grid gap-1 text-sm">练习题目
             <select className="rounded-xl border border-slate-200 bg-white p-2" value={introQuestion?.id || ""} onChange={event => setIntroQuestionId(event.target.value || null)}>
-              <option value="">自由练习</option>{introQuestions.map(question => <option key={question.id} value={question.id}>{question.title}</option>)}
+              <option value="">自由练习</option>{introQuestions.map(question => <option key={question.id} value={question.id}>{question.title}{figureFor(question) ? " · "+figureFor(question)?.title : ""}</option>)}
             </select>
           </label>}
           {introQuestion && <div className="mt-4">
             <h3 className="text-sm font-semibold">{introQuestion.title}</h3>
-            <ExamPaper key={introQuestion.id} prompt={introQuestion.prompt || ""} task={introQuestion.task_type} />
+            <ExamPaper key={introQuestion.id} prompt={figureFor(introQuestion)?.prompt || introQuestion.prompt || ""} task={introQuestion.task_type} />
           </div>}
           <div className="mt-5 rounded-xl bg-blue-50 p-4"><b className="text-sm text-blue-900">本次训练目标</b><p className="mt-1 text-xs leading-5 text-blue-800">{isGeneralLetter ? "先判断收信人关系和正式程度，再根据投诉、请求、道歉等目的写出开头。" : introTask === "Task 1" ? "用一句话准确改写图表/流程/地图的题目背景，不要提前写数据结论。" : "改写题目背景，并清晰回应题目指令；Opinion / Discussion 等题型需要明确立场。"}</p></div>
         </Card>

@@ -2498,7 +2498,7 @@ export const WriteWiseInteractiveMVP = () => {
               void saveEssay(false);
             }} disabled={savingEssay || grading}>保存草稿</Button><Button onClick={() => {
               void submit();
-            }} disabled={essay.trim().length < 25 || savingEssay || grading}>{grading ? "AI 批改中…" : "提交 AI 批改 →"}</Button></div></div><p className="mt-3 text-[11px] text-slate-400">草稿自动保存在本机。提交时会将题目和正文发送给 DeepSeek。每日可批改 3 次。</p>{gradingError && <p role="alert" className="mt-2 text-sm text-rose-700">{gradingError}</p>}</Card></div>
+            }} disabled={essay.trim().length < 25 || savingEssay || grading}>{grading ? "AI 批改中…" : "提交 AI 批改 →"}</Button></div></div><p className="mt-3 text-[11px] text-slate-400">草稿自动保存在本机。提交时会将题目和正文发送给 DeepSeek。每个浏览器每日可批改 10 次，出题与生成范文另共用 10 次。北京时间零点重置，受全站额度限制。</p>{gradingError && <p role="alert" className="mt-2 text-sm text-rose-700">{gradingError}</p>}</Card></div>
   </>;
   const Report = () => {
     const report = activeReport;

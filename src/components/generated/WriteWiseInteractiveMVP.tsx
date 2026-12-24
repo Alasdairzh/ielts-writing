@@ -547,7 +547,29 @@ function Pill({
   };
   return <span className={"inline-flex rounded-full px-2.5 py-1 text-xs font-medium " + styles[tone]}>{children}</span>;
 }
+type ChartPanel = {name:string; unit:string; max:number; labels:string[]; rows:[string,...number[]][]; column?:boolean};
+function ExamPlot({panel:p}:{panel:ChartPanel}) {
+  const colors=["#174680","#087669","#b45309","#774bad"];
+  const dx=544/(p.column?p.labels.length:p.labels.length-1);
+  const x=(i:number)=>58+dx*(i+(p.column?0.5:0));
+  const y=(n:number)=>254-224*n/p.max;
+  const w=dx*.72/p.rows.length;
+  return <figure className="my-4 rounded-lg border border-slate-300 p-3">
+    <figcaption className="text-center text-sm font-bold">{p.name} ({p.unit})</figcaption>
+    <div className="overflow-x-auto"><svg viewBox="0 0 640 290" className="w-full min-w-[440px]" role="img" aria-label={p.name} fontSize={14}>
+    {Array.from({length:6},(_,i)=>p.max*i/5).map(n=><g key={n}><path d={"M58 "+y(n)+"h544"} stroke="#cbd5e1"/><text x={50} y={y(n)+5} textAnchor="end">{n}</text></g>)}
+    {p.labels.map((l,i)=><text key={l} x={x(i)} y={277} textAnchor="middle">{l}</text>)}
+    {p.rows.map(([label,...v],j)=><g key={label} fill={colors[j]}>
+    {!p.column&&<polyline fill="none" stroke={colors[j]} strokeWidth={3} points={v.map((n,i)=>x(i)+","+y(n)).join(" ")}/>}
+    {v.map((n,i)=>p.column?<rect key={i} x={x(i)+w*(j-p.rows.length/2)} y={y(n)} height={254-y(n)} width={w-2}><title>{label+" "+n}</title></rect>:<circle key={i} cx={x(i)} cy={y(n)} r={4}><title>{label+" "+n}</title></circle>)}</g>)}
+    </svg></div>
+    <div className="flex flex-wrap justify-center gap-3 text-xs font-medium">{p.rows.map(([l],i)=><span key={l} style={{color:colors[i]}}>■ {l}</span>)}</div>
+    <details className="mt-3 text-xs"><summary className="cursor-pointer">展开读数对照 · {p.unit}</summary><div className="overflow-x-auto"><table className="w-full text-center tabular-nums"><thead><tr><th>Group</th>{p.labels.map(l=><th className="p-2" key={l}>{l}</th>)}</tr></thead><tbody>{p.rows.map(([l,...v])=><tr key={l}><th>{l}</th>{v.map((n,i)=><td className="p-2" key={i}>{n}</td>)}</tr>)}</tbody></table></div></details>
+  </figure>
+}
 type CambridgeFigure = {
+  panels?: ChartPanel[];
+  approximate?: boolean;
   bars?: boolean;
   title: string;
   description: string;
@@ -556,6 +578,13 @@ type CambridgeFigure = {
 };
 
 const cambridgeFigures: Record<string, CambridgeFigure> = {
+  "12-1":{title:"澳大利亚各年龄段的运动参与率",description:"Compare the proportions of Australian men and women in six age groups who took regular physical exercise in 2010.",panels:[{name:"Regular physical activity in Australia, 2010",column:true,unit:"%",max:60,labels:["15–24","25–34","35–44","45–54","55–64","65+"],rows:[["Men",52.8,42.2,39.5,43.1,45.1,46.7],["Women",47.7,48.9,52.5,53.3,53,47.1]]}]},
+  "15-1":{title:"澳大利亚五城咖啡与茶饮习惯",approximate:true,description:"A survey in five Australian cities asked residents about buying coffee and visiting cafés for tea or coffee during the previous four weeks. Compare the results.",panels:[{name:"Coffee purchases and café visits over four weeks",column:true,unit:"%",max:70,labels:["Sydney","Melbourne","Brisbane","Adelaide","Hobart"],rows:[["Fresh coffee",44,42,34,35,39],["Instant coffee",46,48,53,50,54],["Café visit",61,64,56,49,63]]}]},
+  "15-2":{title:"加勒比海岛游客及住宿方式",description:"Compare annual visitor numbers for a Caribbean island between 2010 and 2017, including the breakdown by where visitors stayed.",panels:[{name:"Visitors to a Caribbean island",unit:"thousands",max:3500,labels:"2010 2011 2012 2013 2014 2015 2016 2017".split(" "),rows:[["On cruise ships",250,500,250,500,1000,1250,1500,2000],["On the island",750,750,1250,1500,1500,1500,1250,1500],["Total",1000,1250,1500,2000,2500,2750,2750,3500]]}]},
+  "16-1":{title:"家电普及与每周家务时间",approximate:true,description:"Compare changes in appliance ownership and weekly household time spent washing clothes, preparing meals and cleaning in one country from 1920 to 2019.",panels:[{name:"Households owning appliances",unit:"%",max:100,labels:"1920 1940 1960 1980 2000 2019".split(" "),rows:[["Washing machine",40,60,70,65,70,75],["Refrigerator",0,55,90,100,100,100],["Vacuum cleaner",30,50,70,90,100,100]]},{name:"Weekly housework per household",unit:"hours",max:50,labels:"1920 1940 1960 1980 2000 2019".split(" "),rows:[["Housework",50,35,20,15,15,10]]}]},
+  "17-4":{title:"商店开业与停业数量",approximate:true,description:"Compare the numbers of shops opening and closing each year in one country from 2011 to 2018.",panels:[{name:"Shop openings and closures",unit:"shops",max:10000,labels:"2011 2012 2013 2014 2015 2016 2017 2018".split(" "),rows:[["Closures",6400,5900,7200,6500,700,5200,5000,5200],["Openings",8500,3900,5000,6100,4000,4000,4200,3000]]}]},
+  "18-1":{title:"亚洲四国城市人口比例及预测",approximate:true,description:"Compare urban population shares in four Asian countries between 1970 and 2020 and the projections for 2030 and 2040.",panels:[{name:"Population living in cities · 2030 and 2040 projected",unit:"%",max:100,labels:"1970 1980 1990 2000 2010 2020 2030 2040".split(" "),rows:[["Philippines",32,34,49,46,43,46,51,56],["Malaysia",30,40,45,60,71,76,81,83],["Thailand",18,23,30,30,32,33,41,50],["Indonesia",14,17,25,30,43,52,61,64]]}]},
+
   "5-4": {
     title: "六座城市的地铁系统",
     description: "Compare six underground networks in terms of when they opened, their route lengths and annual passenger numbers.",
@@ -719,11 +748,12 @@ function figureFor(question: CatalogQuestion) {
   const key = volume + "-" + question.test_number;
   const figure = cambridgeFigures[key];
   if (!figure) return;
+  const panels = figure.panels?.map(p=>[p.name+" ("+p.unit+")",p.labels.join(", "),...p.rows.map(r=>r.join(", "))].join("\n")).join("\n\n");
   const data = figure.table?.map(row => row.join(" | ")).join("\n");
   const shares = figure.pies?.series.map(row => row.label + ": " +
     row.values.map((value, i) => figure.pies?.categories[i] + " " + value + "%").join(", ")).join("\n");
   const prompt = ["[Cambridge " + key + "]", figure.description,
-    "Summarise the main features of the information and make relevant comparisons.", data, shares].filter(Boolean).join("\n\n");
+    "Summarise the main features of the information and make relevant comparisons.", data, shares, panels, figure.approximate?"Readings are approximate. Allow reasonable rounding.":""].filter(Boolean).join("\n\n");
   return { ...figure, prompt };
 }
 
@@ -776,7 +806,9 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
     </table>
   </div> : null;
   let visual = dataTable;
-  if (figure?.bars && table) {
+  if(figure?.panels) {
+    visual=<div>{figure.approximate&&<p className="text-xs text-slate-500">按原图估读重绘，数值为近似值。写作可使用 about 或 approximately。</p>}{figure.panels.map(p=><ExamPlot key={p.name} panel={p}/>)}</div>
+  } else if (figure?.bars && table) {
     const maximum = Math.max(...table.rows.flatMap(row => row.slice(1).map(Number)));
     visual = <figure className="space-y-3 text-xs">
       <figcaption className="flex flex-wrap gap-3 font-semibold">
@@ -2072,12 +2104,15 @@ export const WriteWiseInteractiveMVP = () => {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-500"><span>本题库已收录：<b className="text-slate-800">{activeBankCount}</b> 道</span><span>当前筛选结果：<b className="text-slate-800">{filteredCatalogQuestions.length}</b> 道</span><label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={favoritesOnly} onChange={event => setFavoritesOnly(event.target.checked)} />只看收藏</label>{isCambridgeBank && <label className="flex items-center gap-2 text-sm text-blue-700"><input type="checkbox" checked={figuresOnly} onChange={event => setFiguresOnly(event.target.checked)} />只看有图题</label>}</div>
         {catalogLoading ? <div className="py-12 text-center text-sm text-slate-400">正在加载题库和学习资源…</div> : catalogError ? <div className="mt-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">题库暂时无法连接：{catalogError}</div> : filteredCatalogQuestions.length ? <div className="mt-5 space-y-3">{filteredCatalogQuestions.map(question => {
             const book = catalogBooks.find(item => item.id === question.book_id);
+            const fig=figureFor(question);
+            const kind=fig?(fig.panels?(fig.panels[0].column?"柱状图":"折线图"):fig.bars?"条形图":fig.pies?(fig.table?"混合图":"饼图"):"表格"):null;
+            const count=catalogEssays.filter(e=>e.question_id===question.id).length;
             const links = catalogLinks.filter(link => link.question_id === question.id);
             const tags = links.map(link => catalogCategories.find(category => category.id === link.category_id)).filter(Boolean) as QuestionCategory[];
             return <div key={question.id} className="rounded-xl border border-slate-200 p-4 transition hover:border-blue-200">
             <div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{tags.slice(0, 2).map(tag => <Pill key={tag.id}>{tag.name_zh}</Pill>)}<span className="ml-auto text-xs text-slate-400">{book?.title || question.source_name || questionSourceLabel(question)}</span></div>
             <p className="mt-3 text-sm font-semibold leading-6 text-slate-900">{question.rights_status === "metadata_only" ? figureFor(question)?.title || "题目索引记录" : question.title}</p>
-            <p className="mt-1 text-xs text-slate-500">{book ? "Test " + (question.test_number || "—") : question.topic || "写作练习"} · {question.question_type || "未分类"}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · p." + question.source_page : ""}</p>
+            <p className="mt-1 text-xs text-slate-500">{book ? "Test " + (question.test_number || "—") : question.topic || "写作练习"} · {kind || question.question_type || "未分类"}{count>0 && <span className="ml-2 font-semibold text-emerald-700">· {count} 篇范文</span>}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · p." + question.source_page : ""}</p>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><div className="flex flex-wrap gap-2"><Pill tone={question.rights_status === "metadata_only" ? "amber" : "green"}>{question.rights_status === "metadata_only" ? figureFor(question) ? "数据重绘" : "仅题目索引 / 请查阅原书" : question.rights_status === "licensed" ? "已授权展示" : question.rights_status === "user_supplied" ? "用户提供内容" : "原创内容"}</Pill>{!isCambridgeBank && !isWriteWiseBank && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}</div><div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => openQuestionDetail(question)}>题目详情与范文</Button><Button onClick={() => startCatalogQuestion(question)}>开始练习</Button></div></div>
             {question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}
           </div>;
@@ -2227,7 +2262,7 @@ export const WriteWiseInteractiveMVP = () => {
     return <>
       <Heading title="题目详情与范文" subtitle={(book?.title || question.source_name || questionSourceLabel(question)) + (question.test_number ? " · Test " + question.test_number : "") + " · " + question.task_type} action={<div className="flex flex-wrap gap-2">{renderQuestionFavorite(question.id)}<Button variant="secondary" onClick={() => setPage(questionReturnPage)}>← 返回当前题库</Button></div>} />
       <Card><div className="flex flex-wrap items-center gap-2"><Pill tone="blue">{question.exam_type}</Pill><Pill>{question.task_type}</Pill><Pill>{questionSourceLabel(question)}</Pill>{question.source_kind !== "writewise_original" && <Pill tone={question.verification_status === "officially_verified" ? "green" : question.verification_status === "source_checked" ? "blue" : "amber"}>{verificationStatusLabel(question)}</Pill>}{linked.map(category => <Pill key={category.id}>{category.name_zh}</Pill>)}</div><h2 className="mt-4 font-semibold text-slate-900">{question.title}</h2>{redraw ? <ExamPaper prompt={redraw.prompt} task={question.task_type} /> : question.rights_status === "metadata_only" ? <div className="mt-3 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-800">{question.source_kind === "official_sample" ? "这条记录保留官方样题索引和来源链接，不复制原始图示。请使用下方链接打开 IELTS 官方 PDF 查看完整图示和原题。" : "这条记录目前是题目索引，不包含可公开展示的完整题干。请根据上方册数和 Test 在正版书籍或授权来源中查看原题。"}</div> : <ExamPaper prompt={question.prompt || ""} task={question.task_type} />}<div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400"><span>来源：{book?.title || question.source_name || questionSourceLabel(question)}{question.source_edition ? " · " + question.source_edition : ""}{question.source_page ? " · 第 " + question.source_page + " 页" : ""}</span>{question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}</div></Card>
-      <Card className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-slate-900">Model Essays · 目标分数范文</h2><p className="mt-1 text-xs text-slate-500">Band 为 WriteWise 教学目标，供练习对照。</p><p className="mt-1 text-xs text-slate-500">{relatedEssays.length ? "当前题目已关联 " + relatedEssays.length + " 篇通过审核的原创范文。" : "当前还没有关联的已审核范文；导入后会按 Band 7–9 展示文章和中文解析。"}</p></div><Button variant="secondary" onClick={() => startIntroForQuestion(question)}>只练 Introduction</Button></div><div className="mt-4 grid grid-cols-5 gap-2">{["7.0", "7.5", "8.0", "8.5", "9.0"].map(band => <button key={band} onClick={() => setSelectedBand(band)} className={"rounded-xl border py-3 text-sm font-semibold " + (selectedBand === band ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-600 hover:border-slate-300")}>{band}</button>)}</div>
+      <Card className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-slate-900">Model Essays · 目标分数范文</h2><p className="mt-1 text-xs text-slate-500">Band 为 WriteWise 教学目标，供练习对照。</p><p className="mt-1 text-xs text-slate-500">{relatedEssays.length ? "当前题目已关联 " + relatedEssays.length + " 篇原创教学范文。" : "当前还没有关联的已审核范文；导入后会按 Band 7–9 展示文章和中文解析。"}</p></div><Button variant="secondary" onClick={() => startIntroForQuestion(question)}>只练 Introduction</Button></div><div className="mt-4 grid grid-cols-5 gap-2">{["7.0", "7.5", "8.0", "8.5", "9.0"].map(band => <button key={band} onClick={() => setSelectedBand(band)} className={"rounded-xl border py-3 text-sm font-semibold " + (selectedBand === band ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 text-slate-600 hover:border-slate-300")}>{band}</button>)}</div>
         {selectedQuestionModelEssay ? <div className="mt-5"><h3 className="text-lg font-semibold text-slate-900">Band {selectedBand} · {selectedQuestionModelEssay.title}</h3><div className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-5 text-sm leading-7 text-slate-800">{selectedQuestionModelEssay.essay_text}</div>{selectedQuestionModelEssay.chinese_translation && <details className="mt-4 rounded-xl border border-slate-200 p-4"><summary className="cursor-pointer text-sm font-semibold text-slate-700">展开中文翻译</summary><p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-600">{selectedQuestionModelEssay.chinese_translation}</p></details>}{selectedQuestionModelEssay.introduction_analysis_zh && <div className="mt-4 rounded-xl bg-blue-50 p-4"><b className="text-sm text-blue-900">Introduction 分析</b><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-blue-800">{selectedQuestionModelEssay.introduction_analysis_zh}</p></div>}{paragraphAnalysisItems.length > 0 ? <div className="mt-4 rounded-xl border border-slate-200 p-4"><b className="text-sm text-slate-800">段落结构分析</b><div className="mt-3 grid gap-2">{paragraphAnalysisItems.map((item, index) => <div key={item.section || index} className="rounded-lg bg-slate-50 p-3"><p className="text-xs font-semibold text-slate-800">{item.section || "段落 " + (index + 1)}</p><p className="mt-1 text-xs leading-5 text-slate-600">{item.purpose || ""}</p></div>)}</div></div> : null}{selectedQuestionModelEssay.grammar_notes_zh && <p className="mt-4 text-sm leading-6 text-slate-600">{selectedQuestionModelEssay.grammar_notes_zh}</p>}{selectedQuestionModelEssay.score_rationale_zh && <div className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-800">目标分数说明：{selectedQuestionModelEssay.score_rationale_zh}</div>}</div> : <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-8 text-center"><b className="text-sm text-slate-800">Band {selectedBand} 范文尚未发布</b><p className="mt-2 text-xs leading-5 text-slate-500">这道题目前没有对应分数段的已审核范文。你仍然可以使用下方的题型框架和主题词汇准备自己的答案。</p></div>}
         {question.rights_status !== "metadata_only" && question.prompt && <ModelEssayGenerator key={question.id} questionId={question.id} task={question.task_type === "Task 1" ? "task1" : "task2"} />}
         <div className="mt-5 flex flex-wrap gap-2"><Button onClick={() => startCatalogQuestion(question)}>用这道题进行全文练习</Button><Button variant="secondary" onClick={() => startIntroForQuestion(question)}>只练开头</Button></div>

@@ -567,7 +567,50 @@ function ExamPlot({panel:p}:{panel:ChartPanel}) {
     <details className="mt-3 text-xs"><summary className="cursor-pointer">展开读数对照 · {p.unit}</summary><div className="overflow-x-auto"><table className="w-full text-center tabular-nums"><thead><tr><th>Group</th>{p.labels.map(l=><th className="p-2" key={l}>{l}</th>)}</tr></thead><tbody>{p.rows.map(([l,...v])=><tr key={l}><th>{l}</th>{v.map((n,i)=><td className="p-2" key={i}>{n}</td>)}</tr>)}</tbody></table></div></details>
   </figure>
 }
+const stepArt: Record<string,string> = {
+ cane:"M10 55H90M30 55L26 10M47 55V6M65 55L70 12M20 24L34 23M40 23H54M60 26L75 28M40 40H54M60 42L74 44M26 18Q12 4 5 10M47 16Q57 0 64 6M69 18Q78 4 89 9",
+ cut:"M6 48H42L34 19H17ZM15 29H37M16 50a6 6 0 1 0 12 0a6 6 0 1 0-12 0M42 43L53 34M44 47L56 40M75 55L62 22Q84 7 92 20L65 28M58 6V55",
+ crush:"M10 10H90L72 32H28ZM36 31a12 12 0 1 0 .1 0M64 31a12 12 0 1 0 .1 0M32 43H40M36 39V47M60 43H68M64 39V47M46 59H54",
+ filter:"M15 8H85L57 38V52H43V38ZM29 22H71M37 28H63M43 34H57M50 54V59",
+ heat:"M18 22H82L74 46H26ZM25 31H75M31 55H69M35 17Q27 11 35 5M50 17Q42 11 50 5M65 17Q57 11 65 5",
+ spin:"M24 13Q50 2 76 13V46Q50 59 24 46ZM24 13Q50 26 76 13M12 30Q50 48 88 30L80 28M88 30L82 37",
+ sugar:"M10 51L39 23L53 35L65 21L91 51ZM32 40L38 36M55 44L60 39M67 32L71 36M32 11H72L67 6M72 11L67 16",
+ bin:"M23 20H77L72 55H28ZM18 20H82M39 15V4H49V15M39 42L49 28L60 44H44M55 45L61 44L60 37",
+ truck:"M5 10H60V44H5ZM60 23H76L91 35V44H60M22 44a7 7 0 1 0 .1 0M72 44a7 7 0 1 0 .1 0M21 32L32 16L45 32Z",
+ sort:"M8 32H92M13 38H42V55H13ZM58 38H87V55H58ZM14 17L24 25L40 7M65 8L81 24M81 8L65 24",
+ block:"M20 20L48 7L80 19V44L50 57L20 43ZM20 20L50 33L80 19M50 33V57M34 14L64 26V50M35 50V26L63 13",
+ wash:"M12 12V52H88V12M13 27Q23 19 33 27T53 27T73 27T88 27M30 38L39 42M56 36L64 41M42 9L46 15M62 7L58 16",
+ pellet:"M10 12H55V35H10ZM55 20H70V28H55M66 39h4M76 33h4M81 44h4M60 46h4M70 52h4M45 54H93",
+ raw:"M18 12H41L37 22Q57 55 42 55H12Q3 55 22 22ZM20 21H39M52 55L70 32L92 55ZM65 49H67M73 44H75M79 51H81",
+ goods:"M6 53V25L12 18V10H20V18L26 25V53ZM35 19L45 12Q50 22 55 12L66 19L61 29L59 27V53H41V27L38 29ZM73 34H94L91 53H76ZM70 33H96",
+ silo:"M12 51V15L29 5L46 15V51ZM54 51V15L71 5L88 15V51ZM12 19H46M54 19H88M24 51V58M76 51V58",
+ mix:"M12 23H88Q82 55 50 55T12 23M50 5V39M38 31Q50 46 62 31M27 8L31 16M74 8L70 16",
+ roll:"M32 6a12 12 0 1 0 .1 0M32 32a12 12 0 1 0 .1 0M6 31H51L88 43H54L36 36",
+ strips:"M12 9L71 42M17 16L76 49M23 23L82 56M27 8L86 41M45 9L92 34",
+ disc:"M12 29a38 18 0 1 0 76 0a38 18 0 1 0-76 0M12 29V38Q50 70 88 38V29M23 26Q33 18 43 26T63 26T78 26M22 34Q32 26 42 34T62 34T77 34",
+ cup:"M25 21H75L68 55H32ZM30 34H70M36 4L40 13M56 9L62 5M48 13H52",
+ seal:"M25 16H75L68 55H32ZM20 11H80V16H20ZM39 26H61V43H39ZM44 32H56M44 37H56"
+};
+function ProcessSheet({steps}:{steps:string[][]}) {
+ if(steps[0][0]==="well") return <div className="overflow-x-auto"><svg role="img" aria-label="Geothermal power plant" viewBox="0 0 720 380" className="min-w-[590px] w-full" fontSize="16" fill="#163555">
+ <rect y="163" width="720" height="217" fill="#f3ede4"/><path d="M0 163H720" stroke="#766550" strokeWidth="3"/>
+ <path d="M35 80V145H145V80M36 91H144V144H36Z" fill="#bae6fd" stroke="#165899" strokeWidth="2"/>
+ <path d="M100 145V305H232" stroke="#1668aa" strokeWidth="12" fill="none"/><path d="M88 226H112L100 248Z" fill="#1668aa"/>
+ <path d="M232 305H340V134" stroke="#bc492a" strokeWidth="12" fill="none"/><path d="M328 245H352L340 223Z" fill="#bc492a"/>
+ {[0,1,2,3,4,5].map(i=><path key={i} d={i%2?"M0 0l17 11 20-8-10-19-20 1Z":"M0 0l20 7 17-11-18-13Z"} transform={"translate("+(110+i*37)+" 306)"} fill="#dd9c65" stroke="#904825"/>)}
+ <g fill="#e1eaf2" stroke="#234160" strokeWidth="2"><rect x="295" y="58" width="90" height="85" rx="20"/><circle cx="488" cy="99" r="36"/><rect x="562" y="76" width="76" height="46" rx="7"/></g>
+ <path d="M385 99H452L441 93M452 99L441 105M524 99H562M488 99L469 80M488 99L509 80M488 99V126M638 99H680L666 91M680 99L666 107" stroke="#234160" strokeWidth="4" fill="none"/>
+ <text x="25" y="61">1 · Cold water</text><text x="120" y="200">2 · Injection well</text><text x="24" y="251">4.5 km</text><text x="107" y="351">3 · Geothermal zone (hot rocks)</text><text x="358" y="248">Production well · hot water</text><text x="268" y="40">4 · Condenser</text><text x="391" y="85">Steam</text><text x="454" y="152">Turbine</text><text x="538" y="51">5 · Generator</text><text x="624" y="148">Electricity</text>
+ </svg></div>;
+ return <ol className="grid grid-cols-2 gap-y-4 sm:grid-cols-3">{steps.map(([icon,label],i)=><li className="relative pr-5 text-center" key={label}>
+ <svg viewBox="0 0 100 62" className="mx-auto h-20 w-full" fill="#e8f4fa" stroke="#16456a" strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={stepArt[icon]}/></svg>
+ <div className="text-sm leading-5"><b>{i+1}.</b> {label}</div>
+ {i<steps.length-1&&<span className="absolute right-0 top-6 text-xl text-teal-700" aria-hidden="true"><span className="sm:hidden">{i%2?"↵":"→"}</span><span className="hidden sm:inline">{i%3===2?"↵":"→"}</span></span>}
+ </li>)}</ol>
+}
+
 type CambridgeFigure = {
+  steps?:string[][];
   panels?: ChartPanel[];
   approximate?: boolean;
   bars?: boolean;
@@ -578,6 +621,11 @@ type CambridgeFigure = {
 };
 
 const cambridgeFigures: Record<string, CambridgeFigure> = {
+ "12-4":{title:"地热发电站的工作原理",description:"The cross-section illustrates how heat from underground rocks is used to generate electricity.",steps:[["well","Cold water at the surface"],["well","Pump down 4.5 km via injection well"],["well","Water heated by rocks flows to production well"],["well","Hot water pumped up to condenser, steam goes to turbine"],["well","Turbine drives generator supplying electricity to power lines"]]},
+ "15-3":{title:"方便面的生产与包装",description:"The diagram traces the industrial production of instant noodles from flour storage to packaged cups.",steps:[["silo","Flour delivered by truck to storage silos"],["mix","Mixer: flour, water and oil"],["roll","Rollers form dough sheets"],["strips","Cut into strips"],["disc","Shape into noodle discs"],["heat","Cook in oil and dry"],["cup","Fill cups with noodles, vegetables and spices"],["seal","Label and seal cups"]]},
+ "16-2":{title:"甘蔗制糖过程",description:"The illustrations show the stages involved in converting sugar cane into sugar.",steps:[["cane","Grow cane for 12–18 months"],["cut","Harvest by machine or by hand"],["crush","Crush stalks to extract juice"],["filter","Purify juice through limestone filter"],["heat","Evaporator: heat juice to make syrup"],["spin","Centrifuge: separate crystals from syrup"],["sugar","Dry and cool sugar"]]},
+ "16-4":{title:"废塑料瓶回收再利用",description:"The illustrations trace discarded plastic bottles through a recycling facility to the manufacture of new goods.",steps:[["bin","Deposit bottles in recycling bins"],["truck","Collect by truck"],["sort","Sort at recycling centre: accept or reject"],["block","Compress into blocks"],["wash","Crush, then wash fragments"],["pellet","Produce plastic pellets"],["heat","Heat pellets to form raw material"],["block","Prepare raw material for manufacturing"],["goods","Bottles, clothing, bags, containers and pencils · bottles can return to step 1"]]},
+
   "12-1":{title:"澳大利亚各年龄段的运动参与率",description:"Compare the proportions of Australian men and women in six age groups who took regular physical exercise in 2010.",panels:[{name:"Regular physical activity in Australia, 2010",column:true,unit:"%",max:60,labels:["15–24","25–34","35–44","45–54","55–64","65+"],rows:[["Men",52.8,42.2,39.5,43.1,45.1,46.7],["Women",47.7,48.9,52.5,53.3,53,47.1]]}]},
   "15-1":{title:"澳大利亚五城咖啡与茶饮习惯",approximate:true,description:"A survey in five Australian cities asked residents about buying coffee and visiting cafés for tea or coffee during the previous four weeks. Compare the results.",panels:[{name:"Coffee purchases and café visits over four weeks",column:true,unit:"%",max:70,labels:["Sydney","Melbourne","Brisbane","Adelaide","Hobart"],rows:[["Fresh coffee",44,42,34,35,39],["Instant coffee",46,48,53,50,54],["Café visit",61,64,56,49,63]]}]},
   "15-2":{title:"加勒比海岛游客及住宿方式",description:"Compare annual visitor numbers for a Caribbean island between 2010 and 2017, including the breakdown by where visitors stayed.",panels:[{name:"Visitors to a Caribbean island",unit:"thousands",max:3500,labels:"2010 2011 2012 2013 2014 2015 2016 2017".split(" "),rows:[["On cruise ships",250,500,250,500,1000,1250,1500,2000],["On the island",750,750,1250,1500,1500,1500,1250,1500],["Total",1000,1250,1500,2000,2500,2750,2750,3500]]}]},
@@ -753,7 +801,7 @@ function figureFor(question: CatalogQuestion) {
   const shares = figure.pies?.series.map(row => row.label + ": " +
     row.values.map((value, i) => figure.pies?.categories[i] + " " + value + "%").join(", ")).join("\n");
   const prompt = ["[Cambridge " + key + "]", figure.description,
-    "Summarise the main features of the information and make relevant comparisons.", data, shares, panels, figure.approximate?"Readings are approximate. Allow reasonable rounding.":""].filter(Boolean).join("\n\n");
+    "Summarise the main features of the information and make relevant comparisons.", data, shares, panels, figure.steps?.map((row,i)=>(i+1)+". "+row[1]).join("\n"), figure.approximate?"Readings are approximate. Allow reasonable rounding.":""].filter(Boolean).join("\n\n");
   return { ...figure, prompt };
 }
 
@@ -806,7 +854,7 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
     </table>
   </div> : null;
   let visual = dataTable;
-  if(figure?.panels) {
+  if(figure?.steps){visual=<ProcessSheet steps={figure.steps}/>;}else if(figure?.panels){
     visual=<div>{figure.approximate&&<p className="text-xs text-slate-500">按原图估读重绘，数值为近似值。写作可使用 about 或 approximately。</p>}{figure.panels.map(p=><ExamPlot key={p.name} panel={p}/>)}</div>
   } else if (figure?.bars && table) {
     const maximum = Math.max(...table.rows.flatMap(row => row.slice(1).map(Number)));
@@ -843,7 +891,7 @@ function ExamPaper({ prompt, task }: { prompt: string; task: string }) {
     url ? <img className="mx-auto h-auto w-full" src={url} alt="本地原题图片" /> : null;
   }
   return <section className="mt-3 min-w-0 bg-white p-1 sm:p-3 text-slate-950">
-    {figure && <p className="mb-2 text-xs text-blue-700">剑桥 {reference[1].replace("-", " · Test ")} · 数据重绘 · 题干改写</p>}
+    {figure && <p className="mb-2 text-xs text-blue-700">剑桥 {reference[1].replace("-", " · Test ")} · {figure.steps?"流程示意重绘":"数据重绘"} · 题干改写</p>}
     <h3 className="font-bold tracking-wide">WRITING {task.toUpperCase()}</h3>
     <p className="my-3 text-sm">You should spend about {small ? 20 : 40} minutes on this task.</p>
     <div className="whitespace-pre-line border border-slate-800 p-4 font-serif text-base font-semibold leading-7">
@@ -1491,9 +1539,10 @@ export const WriteWiseInteractiveMVP = () => {
   const currentPracticeEntry = practiceIds.length ? vocabularyEntries.find(entry => entry.id === practiceIds[practiceIndex]) : undefined;
   const practiceOptions = useMemo(() => {
     if (!currentPracticeEntry) return [];
-    const distractors = vocabularyEntries.filter(entry => entry.id !== currentPracticeEntry.id && entry.entry_type === currentPracticeEntry.entry_type && entry.topic_id === currentPracticeEntry.topic_id).slice(0, 3);
-    const fallback = vocabularyEntries.filter(entry => entry.id !== currentPracticeEntry.id && entry.entry_type === currentPracticeEntry.entry_type && !distractors.some(item => item.id === entry.id)).slice(0, 3 - distractors.length);
-    return [currentPracticeEntry, ...distractors, ...fallback].sort((a, b) => a.term.localeCompare(b.term));
+    const shuffle = (items:VocabularyEntry[])=>items.map(item=>({item,n:Math.random()})).sort((a,b)=>a.n-b.n).map(v=>v.item);
+    const pool=shuffle(vocabularyEntries.filter(v=>v.entry_type===currentPracticeEntry.entry_type && v.term!==currentPracticeEntry.term && v.meaning_zh!==currentPracticeEntry.meaning_zh));
+    const same=(v:VocabularyEntry)=>v.topic_id===currentPracticeEntry.topic_id;
+    return shuffle([currentPracticeEntry,...[...pool.filter(same),...pool.filter(v=>!same(v))].slice(0,3)]);
   }, [currentPracticeEntry, vocabularyEntries]);
   const copyStudyText = async (value: string) => {
     try {
@@ -1504,11 +1553,13 @@ export const WriteWiseInteractiveMVP = () => {
     }
   };
   const toggleSavedVocabulary = (id: string) => setVocabSavedIds(old => old.includes(id) ? old.filter(item => item !== id) : [...old, id]);
+  const advancedRound = useRef(false);
   const startVocabularyPractice = (
     mode: "zh-choice" | "en-zh" | "zh-spell",
-    scope: "filtered" | "topic" | "wrong" | "saved" | "daily" = "filtered"
+    scope: "filtered" | "topic" | "wrong" | "saved" | "daily" | "advanced" = "filtered"
   ) => {
     const pool = vocabularyEntries.filter(entry => {
+      if(scope==="advanced") return entry.subtopic==="写作进阶 01";
       if (scope === "wrong") return vocabWrongIds.includes(entry.id);
       if (scope === "saved") return vocabSavedIds.includes(entry.id);
       if (scope === "daily") return entry.entry_type !== "sentence";
@@ -1527,6 +1578,7 @@ export const WriteWiseInteractiveMVP = () => {
     if (scope !== "filtered" && scope !== "topic") setVocabTopicSlug("全部");
     setPage("vocabularyStudio");
     setPracticeMode(mode);
+    advancedRound.current=scope==="advanced";
     setPracticeIds(shuffled.map(entry => entry.id));
     setPracticeIndex(0);
     setPracticeAnswer("");
@@ -2105,7 +2157,7 @@ export const WriteWiseInteractiveMVP = () => {
         {catalogLoading ? <div className="py-12 text-center text-sm text-slate-400">正在加载题库和学习资源…</div> : catalogError ? <div className="mt-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">题库暂时无法连接：{catalogError}</div> : filteredCatalogQuestions.length ? <div className="mt-5 space-y-3">{filteredCatalogQuestions.map(question => {
             const book = catalogBooks.find(item => item.id === question.book_id);
             const fig=figureFor(question);
-            const kind=fig?(fig.panels?(fig.panels[0].column?"柱状图":"折线图"):fig.bars?"条形图":fig.pies?(fig.table?"混合图":"饼图"):"表格"):null;
+            const kind=fig?.steps?"流程图":fig?(fig.panels?(fig.panels[0].column?"柱状图":"折线图"):fig.bars?"条形图":fig.pies?(fig.table?"混合图":"饼图"):"表格"):null;
             const count=catalogEssays.filter(e=>e.question_id===question.id).length;
             const links = catalogLinks.filter(link => link.question_id === question.id);
             const tags = links.map(link => catalogCategories.find(category => category.id === link.category_id)).filter(Boolean) as QuestionCategory[];
@@ -2391,6 +2443,11 @@ export const WriteWiseInteractiveMVP = () => {
         }] as const).map(tab => <button key={tab.id} onClick={() => setVocabTab(tab.id)} className={"rounded-xl px-4 py-2.5 text-sm font-semibold " + (vocabTab === tab.id ? "bg-blue-600 text-white" : "border border-slate-200 bg-white text-slate-600")}>{tab.label}</button>)}</div>
       {catalogLoading ? <Card><p className="py-8 text-center text-sm text-slate-400">正在加载主题词库…</p></Card> : catalogError ? <Card><p className="text-sm text-rose-600">词库加载失败：{catalogError}</p></Card> : <>
       {vocabTab === "topics" && <>
+        {vocabTopicSlug==="全部"&&vocabularyEntries.some(e=>e.subtopic==="写作进阶 01")&&<div className="mb-5 rounded-2xl border border-teal-200 bg-teal-50 p-5">
+          <h2 className="font-semibold text-teal-950">写作进阶 01 · {vocabularyEntries.filter(e=>e.subtopic==="写作进阶 01").length} 条新词与句型</h2>
+          <p className="mt-1 text-sm text-teal-900">每轮 10 题，优先复习错词。先认词，再试着独立写出来。</p>
+          <div className="mt-3 flex flex-wrap gap-2">{(["zh-choice","en-zh","zh-spell"] as const).map((mode,i)=><Button key={mode} variant={i===0?"primary":"secondary"} onClick={()=>startVocabularyPractice(mode,"advanced")}>{["看中文选英文","看英文写中文","看中文拼英文"][i]}</Button>)}</div>
+        </div>}
         {vocabTopicSlug === "全部" ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{vocabularyTopics.map(topic => {
               const count = vocabularyEntries.filter(entry => entry.topic_id === topic.id).length;
               return <button key={topic.id} onClick={() => {
@@ -2439,7 +2496,7 @@ export const WriteWiseInteractiveMVP = () => {
                 title: "中文 → 英文拼写",
                 desc: "看到中文，独立拼写英文单词或短语。"
               }].map(mode => <button key={mode.id} onClick={() => { if (mode.id !== practiceMode) { setPracticeIds([]); setPracticeCompleted(false); setPracticeMode(mode.id as "zh-choice" | "en-zh" | "zh-spell"); } }} className={"w-full rounded-xl border p-3 text-left " + (practiceMode === mode.id ? "border-blue-300 bg-blue-50" : "border-slate-200")}><b className="text-sm text-slate-800">{mode.title}</b><p className="mt-1 text-xs leading-5 text-slate-500">{mode.desc}</p></button>)}</div><div className="mt-4"><label className="mb-1 block text-xs text-slate-500">练习内容</label><select value={practiceEntryType} onChange={e => setPracticeEntryType(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="word">只练核心单词</option><option value="phrase">只练词组搭配</option><option value="sentence">只练高分句子</option><option value="全部">混合练习</option></select></div><div className="mt-4 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-500">当前范围：{selectedVocabTopic?.name_zh || "全部主题"} · {practiceEntryType === "全部" ? "全部类型" : typeLabel(practiceEntryType)}</div><Button className="mt-4 w-full" onClick={() => startVocabularyPractice(practiceMode)}>开始练习</Button></Card>
-        <Card><div className="flex items-center justify-between gap-2"><h2 className="font-semibold text-slate-900">今日词汇训练</h2>{practiceIds.length > 0 && <Pill tone="blue">{Math.min(practiceIndex + 1, practiceIds.length)} / {practiceIds.length}</Pill>}</div>{practiceIds.length === 0 || practiceCompleted ? <div className="py-10 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl">Aa</div><h3 className="mt-4 font-semibold text-slate-900">{practiceCompleted ? "本轮练习完成！" : "准备好开始了吗？"}</h3><p className="mt-2 text-sm text-slate-500">{practiceCompleted ? "本轮自动判定正确 " + practiceScore + " / " + practiceIds.length + " 题。英文转中文模式请结合自我评价记录。" : "选择左侧模式后，系统会从当前主题抽取词汇。答错的内容会进入待复习列表。"}</p>{practiceCompleted && <Button className="mt-4" onClick={() => startVocabularyPractice(practiceMode)}>再练一轮</Button>}</div> : currentPracticeEntry ? <><div className="mt-4 rounded-xl bg-slate-50 p-5 text-center"><Pill>{typeLabel(currentPracticeEntry.entry_type)}</Pill><h3 className="mt-3 text-2xl font-bold text-slate-900">{practiceMode === "en-zh" ? currentPracticeEntry.term : currentPracticeEntry.meaning_zh}</h3><p className="mt-2 text-xs text-slate-400">{practiceMode === "en-zh" ? "请写出中文意思" : practiceMode === "zh-choice" ? "请选择对应英文表达" : "请拼写对应的英文表达"}</p></div>{practiceMode === "zh-choice" ? <div className="mt-4 grid gap-2">{practiceOptions.map(option => <button key={option.id} onClick={() => {
+        <Card><div className="flex items-center justify-between gap-2"><h2 className="font-semibold text-slate-900">今日词汇训练</h2>{practiceIds.length > 0 && <Pill tone="blue">{Math.min(practiceIndex + 1, practiceIds.length)} / {practiceIds.length}</Pill>}</div>{practiceIds.length === 0 || practiceCompleted ? <div className="py-10 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl">Aa</div><h3 className="mt-4 font-semibold text-slate-900">{practiceCompleted ? "本轮练习完成！" : "准备好开始了吗？"}</h3><p className="mt-2 text-sm text-slate-500">{practiceCompleted ? "本轮自动判定正确 " + practiceScore + " / " + practiceIds.length + " 题。英文转中文模式请结合自我评价记录。" : "选择左侧模式后，系统会从当前主题抽取词汇。答错的内容会进入待复习列表。"}</p>{practiceCompleted && <Button className="mt-4" onClick={() => startVocabularyPractice(practiceMode,advancedRound.current?"advanced":"filtered")}>再练一轮</Button>}</div> : currentPracticeEntry ? <><div className="mt-4 rounded-xl bg-slate-50 p-5 text-center"><Pill>{typeLabel(currentPracticeEntry.entry_type)}</Pill><h3 className="mt-3 text-2xl font-bold text-slate-900">{practiceMode === "en-zh" ? currentPracticeEntry.term : currentPracticeEntry.meaning_zh}</h3><p className="mt-2 text-xs text-slate-400">{practiceMode === "en-zh" ? "请写出中文意思" : practiceMode === "zh-choice" ? "请选择对应英文表达" : "请拼写对应的英文表达"}</p></div>{practiceMode === "zh-choice" ? <div className="mt-4 grid gap-2">{practiceOptions.map(option => <button key={option.id} onClick={() => {
                   if (practiceReveal) return;
                   setPracticeAnswer(option.id);
                   setPracticeReveal(false);

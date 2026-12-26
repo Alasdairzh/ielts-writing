@@ -1,3 +1,4 @@
+import {Study,loadPlan} from "./Study"
 import {expand,fragile,type Definition,type Pair} from "./wordPack"
 function norm(s:string){return s.trim().toLowerCase().replace(/\s+/g," ").replace(/’/g,"'")}
 function membership(ids:string[],id:string,on:boolean){return on?[...new Set([...ids,id])]:ids.filter(s=>s!==id)}
@@ -1257,7 +1258,7 @@ function ModelEssayGenerator({
   </details>;
 }
 export const WriteWiseInteractiveMVP = () => {
-  const [page, setPage] = useState<Page>(()=>["#vocabulary","#training"].includes(location.hash)?"vocabularyStudio":location.hash==="#cambridge" ? "library":"dashboard");
+  const [page, setPage] = useState<Page>(()=>location.hash==="#plan"?"plan":["#vocabulary","#training"].includes(location.hash)?"vocabularyStudio":location.hash==="#cambridge" ? "library":"dashboard");
   const [exam, setExam] = useState<Exam>("Academic");
   const [task, setTask] = useState<Task>("Task 2");
   const [mode, setMode] = useState<"exam" | "practice">("exam");
@@ -1267,9 +1268,10 @@ export const WriteWiseInteractiveMVP = () => {
   const [search, setSearch] = useState("");
   const [filterExam, setFilterExam] = useState("全部");
   const [filterTask, setFilterTask] = useState("全部");
-  const [checked, setChecked] = useState<string[]>([]);
+  const [attempts,setAttempts]=useState<{word:string,ok:boolean}[]>(()=>{const a=readLocal("ww-attempts-27");return Array.isArray(a)?a:[]})
   const [toast, setToast] = useState("");
-  const [targetBand, setTargetBand] = useState("7.5");
+  const [targetBand, setTargetBand] = useState(()=>String(readLocal("ww-goal-27").band??loadPlan()?.goal??7.5));
+  useEffect(()=>remember("ww-goal-27",{band:targetBand}),[targetBand])
   const [selectedQuestion, setSelectedQuestion] = useState(questions[2]);
   const [generationType, setGenerationType] = useState("");
   const [generationTopic, setGenerationTopic] = useState("Education");
@@ -1838,6 +1840,8 @@ export const WriteWiseInteractiveMVP = () => {
   function submitWord(value:string,ok:boolean){
     if(grade!==null||!current||!value.trim())return
     const id=current.id
+    const log=[{word:current.term,ok},...attempts].slice(0,30)
+    setAttempts(log);remember("ww-attempts-27",log)
     setAnswer(value);setGrade(ok)
     setVocabWrongIds(old=>membership(old,id,!ok));setVocabMasteredIds(old=>membership(old,id,ok))
     if(!ok){
@@ -2204,8 +2208,29 @@ export const WriteWiseInteractiveMVP = () => {
         </button>)}</div> : <p className="mt-3 text-sm text-slate-500">完成一次 AI 批改后，这里会显示练习估分。</p>}
     </Card>;
   };
+  const Plan = (home=false) => <Study key={home?"summary":"plan"} home={home} goal={targetBand} exam={exam}
+   reports={gradedEssays.slice(0,5).map(x=>x.report)} attempts={attempts} saveGoal={setTargetBand}
+   wrong={vocabWrongIds.map(id=>vocabularyEntries.find(e=>e.id===id)?.term||"").filter(Boolean)}
+   ask={async data=>{
+    const response=await fetch(SUPABASE_URL+"/functions/v1/writewise-plan",{method:"POST",headers:{apikey:SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"},body:JSON.stringify({...data,browserId:getAiBrowserId()}),signal:AbortSignal.timeout(52000)})
+    const result=await response.json()
+    if(!response.ok)throw Error(result.message?"提示 · "+result.message:"")
+    return result.phases
+   }}
+   go={(to,type)=>{
+    const ex=type==="A"?"Academic":"General Training"
+    if(to==="plan")setPage("plan")
+    else if(to==="wrong"){setPage("vocabularyStudio");showBook("我的错词")}
+    else if(to==="words"||to==="retry"){const retry=to==="retry"&&vocabWrongIds.length>0;setup(retry?"我的错词":"全部词汇");setAmount(String(Math.min(5,retry?vocabWrongIds.length:vocabularyEntries.length)||5))}
+    else if(to==="one"||to==="two"){setTask(to==="one"?"Task 1":"Task 2");setExam(ex);setMode("exam");setPage("practice")}
+    else if(to.startsWith("intro")){setIntroExam(ex);setIntroTask(to==="intro1"?"Task 1":"Task 2");setPage("introLab")}
+    else if(to==="review")setPage(savedEssays.length?"myEssays":"library")
+    else{setExam(ex);setPage(to==="small"?"task1Learning":"task2Learning")}
+    window.scrollTo(0,0)
+   }}/>
   const Dashboard = () => <>
     <Heading title="欢迎使用 WriteWise" subtitle="无需注册，打开就能练习。作文和成绩保存在当前浏览器。" action={<Button onClick={() => setPage("practice")}>＋ 开始新练习</Button>} />
+    {Plan(true)}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[["最近估算成绩", gradedEssays[0]?.report.overall.toFixed(1) ?? "—", "AI 练习估分"], ["累计作文", String(savedEssays.length), "保存在当前浏览器"], ["本周已提交", String(weekEssays.length), "周一至今"], ["本周计时练习", weekMinutes + " 分钟", "按已提交的作文统计"]].map(([label, value, detail]) => <Card key={label}><p className="text-sm text-slate-500">{label}</p><p className="mt-3 text-3xl font-bold">{value}</p><p className="mt-2 text-xs text-slate-500">{detail}</p></Card>)}</div>
     {vocabularyEntries.length > 0 && <Card className="mt-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -2934,13 +2959,6 @@ searchDict(entry.term);
     </div></Card>
     <ReviewHistory />
   </>;
-  const Plan = () => <>
-    <Heading title="我的学习计划" subtitle="根据目标分数安排练习，并记录每项任务的完成情况。" action={<Button variant="secondary" onClick={() => setToast("AI 个性化学习计划将在 AI 服务接入后启用。")}>✧ 生成新计划</Button>} />
-    <Card><div className="flex items-center justify-between"><div><p className="text-sm text-slate-500">当前目标分数</p><p className="mt-1 text-3xl font-bold text-slate-900">Band {targetBand}</p></div><div><label className="mb-1 block text-xs text-slate-500">调整目标</label><select value={targetBand} onChange={e => setTargetBand(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option></select></div></div><div className="mt-6"><div className="flex justify-between text-xs text-slate-500"><span>本周完成进度</span><span>{checked.length} / 5</span></div><div className="mt-2 h-2 rounded-full bg-slate-100"><div className="h-full rounded-full bg-blue-600" style={{
-            width: Math.min(100, checked.length / 5 * 100) + "%"
-          }} /></div></div></Card>
-    <Card className="mt-5"><h2 className="font-semibold text-slate-900">本周学习任务</h2><div className="mt-4 space-y-3">{["完成一篇 Academic Task 1", "完成一篇 Task 2 限时写作", "复习 10 个词汇搭配", "针对主谓一致完成语法练习", "复盘最近三篇作文的主要错误"].map(t => <label key={t} className="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-100 p-4 text-sm hover:bg-slate-50"><input type="checkbox" checked={checked.includes(t)} onChange={e => setChecked(old => e.target.checked ? [...old, t] : old.filter(x => x !== t))} className="accent-blue-600" /><span className={checked.includes(t) ? "text-slate-400 line-through" : "text-slate-700"}>{t}</span><span className="ml-auto text-xs text-slate-400">{checked.includes(t) ? "已完成" : "待完成"}</span></label>)}</div></Card>
-  </>;
   const Landing = () => <div className="min-h-screen bg-white"><header className="flex items-center justify-between border-b border-slate-100 px-6 py-5 md:px-12"><button onClick={() => setPage("dashboard")} className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 font-bold text-white">W</span><b className="text-lg text-slate-900">WriteWise</b></button><Pill tone="blue">无需注册 · 免费使用</Pill></header><main className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2"><div><Pill tone="blue">FREE IELTS WRITING LEARNING PLATFORM</Pill><h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl">让每一次写作，<br /><span className="text-blue-600">都成为进步。</span></h1><p className="mt-6 max-w-xl text-base leading-8 text-slate-500">免费的雅思写作练习平台。无需注册或登录，直接开始练习，作文自动保存在当前设备。</p><div className="mt-8 flex flex-wrap gap-3"><Button onClick={() => setPage("practice")}>立即开始练习 →</Button><Button variant="secondary" onClick={() => setPage("myEssays")}>查看我的作文</Button></div><div className="mt-8 flex flex-wrap gap-5 text-xs text-slate-400"><span>✓ Academic + General</span><span>✓ Task 1 + Task 2</span><span>✓ 永久免费</span></div></div><div className="rounded-3xl border border-slate-200 bg-slate-50 p-5"><Card><div className="flex justify-between"><b className="text-slate-900">开始写作</b><Pill tone="green">免注册</Pill></div><p className="mt-4 text-sm leading-6 text-slate-500">选择题型、开始计时、写下你的作文。你可以随时回来继续编辑。</p><Button className="mt-5 w-full" onClick={() => setPage("practice")}>开始免费练习</Button></Card></div></main><footer className="border-t border-slate-100 px-6 py-6 text-center text-xs text-slate-400">WriteWise · 免费雅思写作学习平台</footer></div>;
   const AdminPanel = () => {
     const selectedRow = adminRows.find(row => row.id === adminSelectedRowId) || null;
@@ -3193,7 +3211,7 @@ searchDict(entry.term);
       <h2 className="font-semibold text-slate-900">使用方式</h2>
       <div className="mt-4 rounded-xl bg-blue-50 p-4"><p className="text-sm font-semibold text-blue-900">游客模式 · 无需注册</p><p className="mt-1 text-xs leading-5 text-blue-800">你的作文自动保存在当前浏览器，不需要邮箱或密码。换设备不会自动同步；清除浏览器数据可能会删除作文，请记得保留备份。</p></div>
       <h2 className="mt-6 font-semibold text-slate-900">学习偏好</h2>
-      <div className="mt-4 space-y-4"><div><label className="mb-1 block text-xs text-slate-500">目标写作分数</label><select value={targetBand} onChange={e => setTargetBand(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option></select></div><div><label className="mb-1 block text-xs text-slate-500">默认考试类型</label><select value={exam} onChange={e => setExam(e.target.value as Exam)} className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"><option>Academic</option><option>General Training</option></select></div></div>
+      <div className="mt-4 space-y-4"><div><label className="mb-1 block text-xs text-slate-500">目标写作分数</label><select value={targetBand} onChange={e => setTargetBand(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">{Array.from({length:11},(_,i)=>4+i/2).map(b=><option key={b} value={b}>{b.toFixed(1)}</option>)}</select></div><div><label className="mb-1 block text-xs text-slate-500">默认考试类型</label><select value={exam} onChange={e => setExam(e.target.value as Exam)} className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"><option>Academic</option><option>General Training</option></select></div></div>
       <div className="mt-6 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => {
           const data = JSON.stringify(savedEssays, null, 2);
           const blob = new Blob([data], {

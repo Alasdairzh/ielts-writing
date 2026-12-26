@@ -1,0 +1,41 @@
+.wwStudy,.wwNotice,.wwStart{font-size:15px;line-height:1.6;color:#152842;overflow-wrap:anywhere}
+.wwStudy button,.wwStart,.wwNotice button{cursor:pointer;color:#1759ca;font-weight:600}
+.wwStudy button:disabled{opacity:.42;cursor:default}
+.wwStudy small,.wwNotice small,.wwStudy p,.wwNotice p{color:#53657b;font-size:14px}
+.wwHead,.wwRow,.wwStart,.wwNotice{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wwHead{margin-bottom:20px}
+.wwHead h1,.wwNotice h2,.wwStudy aside h2{letter-spacing:-.03em;font-size:clamp(23px,3vw,34px);font-weight:750}
+.wwStudy h2{font-size:21px;font-weight:700}
+.wwStudy .wwNotice h2{font-size:30px}
+.wwSheet{background:white;border:1px solid #e1e7ef;padding:clamp(16px,3vw,38px);border-radius:16px}
+.wwForm{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;align-items:center}
+.wwForm aside{background:#edf4ff;padding:clamp(18px,2.4vw,36px);border-radius:12px}
+.wwStudy p{margin:12px 0}
+.wwStudy legend,.wwStudy h3{font-weight:700;font-size:17px}
+.wwStudy h3{margin-top:24px}
+.wwPick,.wwCadence{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.wwPick label{font-size:14px;color:#425574}
+.wwStudy select,.wwPick input,.wwCadence button,.wwStudy aside button{border:1px solid #cbd6e5;border-radius:8px;padding:10px;background:white;color:#1b3355;max-width:100%}
+.wwPick select,.wwPick input,.wwStudy aside button{display:block;width:100%;margin-top:6px;font-size:16px}
+.wwStudy aside button{margin:14px 0;color:#1559ce}
+.wwStudy .wwCadence [aria-pressed=true],.wwStudy aside .wwPrimary{background:#155dfc;border-color:#155dfc;color:white}
+.wwStudy [role=alert]{color:#a62339}
+.wwStart,.wwNotice{margin:0 0 20px;width:100%;padding:20px clamp(14px,2.6vw,32px);border:1px solid #ccdcf8;border-radius:14px;text-align:left;background:#eff6ff}
+.wwNotice>div:first-child{flex:1}
+.wwNotice button,.wwRow button{white-space:nowrap}
+.wwRing{width:88px;position:relative;display:grid;place-items:center}
+.wwRing svg{fill:none;stroke-width:8;width:100%}
+.wwRing b{position:absolute;font-size:18px}
+.wwSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:14px;padding-bottom:24px;border-bottom:1px solid #dde4ee;margin-bottom:20px}
+.wwSummary b{display:block;font-size:24px;margin:6px 0}
+.wwStudy details{margin-bottom:22px;cursor:pointer}
+.wwPath{display:flex;justify-content:space-between;gap:2px;margin:0 0 20px}
+.wwPath button{flex:1;border-bottom:3px solid #eef2f7;padding:8px 0;font-size:18px}
+.wwPath button[aria-pressed=true]{border-color:#155dfc;background:#f1f6ff}
+.wwPath small{display:block;font-size:12px}
+.wwStudy .wwTip{padding:14px 16px;background:#f1f6ff;color:#254574;border-radius:8px}
+.wwRow{padding:14px 0;border-bottom:1px solid #eef2f7}
+.wwRow label{flex:1;display:flex;align-items:center;gap:12px;cursor:pointer}
+.wwRow input{width:19px;height:19px;accent-color:#078359;flex:none}
+.wwRow :checked+span{text-decoration:line-through;color:#64748b}
+@media(max-width:850px){.wwForm,.wwSummary{grid-template-columns:1fr;gap:18px}.wwSummary b{font-size:20px}.wwNotice,.wwStart{flex-wrap:wrap;gap:8px}.wwNotice>button{width:100%;text-align:left}.wwRing{width:68px}.wwRing b{font-size:15px}.wwRow{font-size:14px;gap:7px;flex-wrap:wrap}.wwRow small{font-size:12px}.wwPick{grid-template-columns:1fr}.wwPath small{font-size:10px}.wwHead h1{font-size:21px}.wwStudy .wwNotice h2{font-size:24px}}

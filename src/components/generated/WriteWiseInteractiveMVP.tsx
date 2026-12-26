@@ -1,3 +1,69 @@
+import "./lab.css"
+const slotPattern=/\[([^\[\]]+)\]/g
+const hints:[RegExp,string][]=[
+ [/paraphrase|^issue$|^topic$/,"改写争议主题"],[/second topic sentence/,"第二个中心句"],[/topic sentence|main point|central claim/,"段落中心句"],
+ [/question (one|1)/,"回应第一问"],[/question (two|2)/,"回应第二问"],[/view a/,"观点一"],[/view b/,"观点二"],[/position|preferred view|judgement/,"写明你的立场"],
+ [/start year/,"起始年份"],[/end year/,"结束年份"],[/year/,"年份"],[/place\/time/,"地点和时间"],[/place|location/,"地点或对象"],[/group|categor|subject/,"比较对象"],[/trend|pattern/,"主要趋势"],[/contrast|exception/,"显著差异或例外"],[/stage|step/,"具体步骤"],[/process/,"生产流程"],[/feature|change/,"主要特征或变化"],[/purpose/,"说明写信目的"],[/name/,"姓名"],[/measure/,"指标或措施"],[/advantage.*disadvantage/,"利或弊"],[/disadvantage|drawback|cost|risk/,"代价或风险"],[/benefit|advantage|gain/,"具体好处"],[/example|illustrat/,"具体例子"],[/reason|cause|driver/,"说明原因"],[/condition|limitation/,"适用条件"],[/effect|impact|outcome|result|consequence/,"具体影响"],[/explain|mechanism/,"解释原因或过程"],[/link|connect/,"扣回题目"],[/problem/,"具体问题"],[/claim|point|view/,"具体观点"],[/context/,"背景信息"],[/number/,"数量"],[/direction/,"变化方向"],[/^end$/,"终点"],[/beginning/,"起点"]]
+function Pattern({value}:{value:string}){
+ return <div className="labPattern">{value.split(slotPattern).map((part,i)=>i%2?<span key={i} title={part}>{hints.find(([r])=>r.test(part.toLowerCase()))?.[1]||"　　　　"}</span>:part)}</div>
+}
+type PickState={source:string;volume:string;test:string;query:string;id:string;category:string}
+const emptyPick=(source="cambridge"):PickState=>({source,volume:"",test:"",query:"",id:"",category:""})
+function bankSource(q:CatalogQuestion){return ["cambridge","writewise_original"].includes(q.source_kind)?q.source_kind:"other"}
+function pickFor(q:CatalogQuestion){return {...emptyPick(bankSource(q)),id:q.id,volume:String(volumeOf(q)||""),test:testOf(q)}}
+function paperText(q:CatalogQuestion){
+ return q.adapted?q.prompt:figureFor(q)?.prompt||(q.rights_status==="metadata_only"?"":q.prompt)
+}
+function BankPicker({rows,books,state,update,select,free,loading,failed,links,cats}:{
+ rows:CatalogQuestion[];books:number[];state:PickState;update:(x:PickState)=>void;select:(q:CatalogQuestion)=>void;free?:boolean;loading:boolean;failed:string;links:CategoryLink[];cats:QuestionCategory[]
+}){
+ const {source,volume,test,query,id,category}=state
+ const choices=rows.filter(q=>bankSource(q)===source&&(!volume||String(volumeOf(q))===volume))
+ const ids=new Set(choices.map(q=>q.id)),available=new Set(links.filter(l=>ids.has(l.question_id)).map(l=>l.category_id));const tests=[...new Set(choices.map(testOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
+ const found=choices.filter(q=>(!test||testOf(q)===test)&&(!category||links.some(l=>l.question_id===q.id&&l.category_id===category))&&[...names(q),q.title,q.prompt,q.question_type,q.primaryType].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
+ const change=(x:Partial<PickState>)=>update({...state,id:"",...x})
+ return <div className="labPick">
+ <div className="labNav">{[...(free?[["free","自由练习"]]:[]),["cambridge","剑桥题库"],["writewise_original","WriteWise 原创"],["other","其他来源真题"]].map(([key,title])=><button key={key} aria-pressed={key===source} onClick={()=>update(emptyPick(key))}>{title}</button>)}</div>
+ {source!=="free"&&<>{source==="cambridge"&&<div className="labBooks">{["",...books.map(String)].map(n=><button key={n} aria-pressed={n===volume} onClick={()=>change({volume:n,test:"",category:"",query:""})}>{n?"剑 "+n:"全部"}</button>)}</div>}
+ <div className="labFilters">{source==="cambridge"&&<select aria-label="试卷" value={test} onChange={e=>change({test:e.target.value})}><option value="">全部 Test</option>{tests.map(t=><option key={t} value={t}>Test {t}</option>)}</select>}
+ <select aria-label="筛选题型" value={category} onChange={e=>change({category:e.target.value})}><option value="">全部题型</option>{cats.filter(c=>available.has(c.id)).map(c=><option key={c.id} value={c.id}>{c.name_zh}</option>)}</select>
+ <input aria-label="搜索题目" placeholder="搜索中文或英文" value={query} onChange={e=>change({query:e.target.value})}/></div>
+ {loading||failed?<p>{loading?"正在加载题库…":"暂时无法连接题库，请刷新页面。"}</p>:<label>练习题目 · {found.length} 道<select aria-label="练习题目" value={id} onChange={e=>{const q=found.find(x=>x.id===e.target.value);if(q)select(q);else change({})}}>
+ <option value="">{found.length?"请选择一道题":"当前组合无题，请换册数或考试类型"}</option>{found.map(q=><option key={q.id} value={q.id}>{source==="cambridge"?"剑 "+volumeOf(q)+" · Test "+testOf(q)+" · ":""}{names(q).join(" / ")}</option>)}</select></label>}
+ </>}
+ </div>
+}
+type IntroReport={status:string;summary:string;checks:{name:string;note:string;level:string}[];rewrite:string;why:string}
+function IntroReview({draft,prompt,exam,task,kind,goal,setGoal}:{draft:string;prompt:string;exam:Exam;task:Task;kind:string;goal:number;setGoal:(g:number)=>void}){
+ const [busy,wait]=useState(false),[error,fail]=useState("")
+ const [last,save]=useState<{key:string;data:IntroReport}|null>(null)
+ const key=JSON.stringify([goal,exam,task,kind,prompt,draft])
+ const report=key===last?.key?last.data:null
+ const lock=useRef(false)
+ async function review(){
+  if(lock.current)return
+  fail("")
+  if(prompt.trim().length<8)return fail("请先选择一道题，或补充英文题干。")
+  if((draft.match(/[a-z]+/gi)||[]).length<4||draft.trim().split(/\s+/).length>160)return fail("请只写英文开头，长度为 4 至 160 词。")
+  lock.current=true;wait(true)
+  try{
+   const res=await fetch(SUPABASE_URL+"/functions/v1/writewise-intro",{method:"POST",headers:{apikey:SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"},body:JSON.stringify({browserId:getAiBrowserId(),goal,exam,task,kind,prompt:prompt.slice(0,3200),draft}),signal:AbortSignal.timeout(55000)})
+   const data=await res.json()
+   if(!res.ok||!Array.isArray(data.checks))return fail(data.message||"暂时无法点评，请稍后重试。")
+   save({key,data})
+  }catch{fail("连接超时或网络异常，请重试。")}finally{wait(false);lock.current=false}
+ }
+ return <div className="labReview">
+ <div className="labLine"><label>目标档 <select value={goal} onChange={e=>setGoal(+e.target.value)}>{Array.from({length:11},(_,i)=>4+i/2).map(n=><option key={n} value={n}>{n.toFixed(1)}</option>)}</select></label>
+ <Button disabled={busy} onClick={review}>{busy?"正在点评…":report?"重新点评":"DeepSeek 点评开头 →"}</Button></div>
+ <small>按题自动存草稿。提交时将题干和开头发送给 DeepSeek，仅评估开头，不推算全文分数。</small>
+ {error&&<p role="alert" className="text-red-700">{error}</p>}
+ {report&&<section aria-live="polite"><h3>目标 Band {goal.toFixed(1)}　{report.status}</h3><p>{report.summary}</p>
+ {report.checks.map((c,i)=><div className="labCheck" key={i}><b>{c.name}</b><strong data-level={c.level}>{c.level}</strong><p>{c.note}</p></div>)}
+ {report.rewrite&&<><h4>{report.rewrite.trim()===draft.trim()?"建议保留原句":"建议改写"}</h4><div className="labPattern">{report.rewrite}</div></>}<p>{report.why}</p></section>}
+ </div>
+}
+
 import {titles} from "./titles"
 import "./bank.css"
 function testOf(q:CatalogQuestion){return q.title.match(/Test (\d+|[A-Z])\b/i)?.[1]||String(q.test_number||"")}
@@ -39,7 +105,7 @@ type GradingReport = {
   nextStepZh: string;
 };
 type GeneratedQuestion = {
-  id: string;
+ exam?:Exam;  id: string;
   task: "task1" | "task2";
   topic: string;
   difficulty: string;
@@ -1281,7 +1347,7 @@ export const WriteWiseInteractiveMVP = () => {
   const [seconds, setSeconds] = useState(2400);
   const [running, setRunning] = useState(false);
   const [search, setSearch] = useState("");
-  const [showGenerated,setShowGenerated]=useState(false);
+
   const [testFilter,setTestFilter]=useState("全部");
   const [filterExam, setFilterExam] = useState("全部");
   const [filterTask, setFilterTask] = useState("全部");
@@ -1344,7 +1410,8 @@ export const WriteWiseInteractiveMVP = () => {
   const [introCategorySlug, setIntroCategorySlug] = useState("task2_opinion");
   const [introLetterStyleSlug, setIntroLetterStyleSlug] = useState("gt_formal_letter");
   const [introLetterPurposeSlug, setIntroLetterPurposeSlug] = useState("gt_letter_complaint");
-  const [introQuestionId, setIntroQuestionId] = useState<string | null>(null);
+const [ip,setIp]=useState(()=>emptyPick("free")), [wp,setWp]=useState(()=>emptyPick()),[introGoal,setIntroGoal]=useState(7),[generatedId,setGeneratedId]=useState(""), [topicChoice,setTopicChoice]=useState("Education")
+useEffect(()=>{if(generatedId&&page==="practice")document.getElementById("generatedResult")?.scrollIntoView({block:"start"})},[generatedId,page])
   const [introDrafts, setIntroDrafts] = useState<Record<string, string>>(() => {
     try {
       const previous = JSON.parse(window.localStorage.getItem("writewise-intro-by-question") || "{}");
@@ -1754,7 +1821,7 @@ export const WriteWiseInteractiveMVP = () => {
   };
   const [readingOnly,setReadingOnly]=useState(false);
   const bilingualIds=useMemo(()=>new Set(catalogEssays.filter(e=>e.parallel||e.chinese_translation?.trim()).map(e=>e.question_id)),[catalogEssays]);
-  const resetSelection=()=>{setShowGenerated(false);setTestFilter("全部");setFilterExam("全部");setFilterTask("全部");setSelectedCategorySlug("全部");setFiguresOnly(false);setSelectedBookVolume("全部");setSearch("");setReadingOnly(false);setFavoritesOnly(false)};
+  const resetSelection=()=>{setTestFilter("全部");setFilterExam("全部");setFilterTask("全部");setSelectedCategorySlug("全部");setFiguresOnly(false);setSelectedBookVolume("全部");setSearch("");setReadingOnly(false);setFavoritesOnly(false)};
   const filteredCatalogQuestions = useMemo(() => catalogQuestions.filter(q => {
     const volume = catalogBooks.find(book => book.id === q.book_id)?.volume_no;
     if(page==="library"&&testFilter!=="全部"&&testOf(q)!==testFilter)return false;
@@ -1772,23 +1839,29 @@ export const WriteWiseInteractiveMVP = () => {
   const letterStyles = catalogCategories.filter(category => category.category_group === "general_letter_style");
   const letterPurposes = catalogCategories.filter(category => category.category_group === "general_letter_purpose");
   const currentIntroCategory = introTask === "Task 1" && introExam === "General Training" ? letterStyles.find(category => category.slug === introLetterStyleSlug) || letterStyles[0] : introCategories.find(category => category.slug === introCategorySlug) || introCategories[0];
-  const introQuestions = catalogQuestions.filter(question => question.exam_type === introExam && question.task_type === introTask && (redrawCategory(question) ? redrawCategory(question) === currentIntroCategory?.slug : (question.adapted || question.rights_status !== "metadata_only") && question.prompt && catalogLinks.some(link => link.question_id === question.id && link.category_id === currentIntroCategory?.id)));
-  const introQuestion = introQuestions.find(question => question.id === introQuestionId);
-  const introKey = introQuestion?.id || "free";
-  const introDraft = introDrafts[introKey] || "";
-  const setIntroDraft = (value: string) => {
+const introQuestions=catalogQuestions.filter(q=>q.exam_type===introExam&&q.task_type===introTask)
+const writingRows=catalogQuestions.filter(q=>q.exam_type===exam&&q.task_type===task)
+const pickedPaper=writingRows.find(q=>q.id===wp.id)
+const pickProps={books:bookVolumeNumbers,loading:catalogLoading,failed:catalogError,links:catalogLinks,cats:catalogCategories}
+  const introQuestion = introQuestions.find(question => question.id === ip.id);
+const introKey=introQuestion?.id||("free:"+introExam+introTask+currentIntroCategory?.slug+(introExam==="General Training"&&introTask==="Task 1"?introLetterPurposeSlug:""))
+const typedPrompt=introDrafts["prompt:"+introKey]||""
+const introPrompt=(introQuestion&&paperText(introQuestion))||typedPrompt
+const manual=pickedPaper?introDrafts["prompt:"+pickedPaper.id]||"":""
+  const introDraft = introDrafts[introKey] ?? (introKey==="free:AcademicTask 2task2_opinion"?introDrafts.free||"":"");
+  const setIntroDraft = (value: string,key=introKey) => {
     const next = {
       ...introDrafts,
-      [introKey]: value
+      [key]: value
     };
     setIntroDrafts(next);
     try {
       window.localStorage.setItem("writewise-intro-by-question", JSON.stringify(next));
-    } catch {}
+}catch{setToast("本机存储不足，草稿未保存。")}
   };
   const introExamples = introQuestion ? catalogEssays.filter(item => item.question_id === introQuestion.id).sort((a, b) => Number(a.target_band) - Number(b.target_band)) : [];
   const currentIntroTemplate = writingTemplates.find(template => template.task_type === introTask && (template.exam_type === introExam || template.exam_type === "Both") && template.category_id === currentIntroCategory?.id && template.section_type === "introduction");
-  const currentOverviewTemplate = writingTemplates.find(template => template.task_type === "Task 1" && template.exam_type === "Academic" && template.category_id === currentIntroCategory?.id && template.section_type === "overview");
+  const currentOverviewTemplate = introTask==="Task 1"&&introExam==="Academic"&&writingTemplates.find(template => template.task_type === "Task 1" && template.exam_type === "Academic" && template.category_id === currentIntroCategory?.id && template.section_type === "overview");
   const selectedTask2Category = catalogCategories.find(category => category.slug === templateTask2CategorySlug);
   const selectedTask2Framework = essayFrameworks.find(framework => framework.category_id === selectedTask2Category?.id && Number(framework.target_band) === Number(templateBand));
   const task1TemplateCategories = catalogCategories.filter(category => templateExam === "Academic" ? category.category_group === "academic_task1" : category.category_group === "general_letter_style");
@@ -1805,7 +1878,7 @@ export const WriteWiseInteractiveMVP = () => {
   }), [vocabularyEntries, vocabTopicSlug, selectedVocabTopic, vocabEntryFilter, vocabSearch]);
   const copyStudyText = async (value: string) => {
     try {
-      await navigator.clipboard.writeText(value);
+      await navigator.clipboard.writeText(value.replace(slotPattern,'________'));
       setToast("已复制到剪贴板。");
     } catch {
       setToast("当前浏览器不允许自动复制，请手动选择文字复制。");
@@ -1940,46 +2013,50 @@ export const WriteWiseInteractiveMVP = () => {
     setPage(hasCambridgeQuestion ? "library" : hasOriginalQuestion ? "writewiseBank" : "library");
   };
   const startIntroForCategory = (category: QuestionCategory) => {
-    setIntroQuestionId(null);
+setIp(emptyPick("free"));
     setIntroExam(category.exam_type === "Both" ? "Academic" : category.exam_type);
     setIntroTask(category.task_type);
     if (category.category_group === "general_letter_style") setIntroLetterStyleSlug(category.slug);else if (category.category_group === "general_letter_purpose") setIntroLetterPurposeSlug(category.slug);else setIntroCategorySlug(category.slug);
     setPage("introLab");
   };
   const startIntroForQuestion = (question: CatalogQuestion) => {
-    setIntroQuestionId(question.id);
+setIp(pickFor(question));
     const link = catalogLinks.find(item => item.question_id === question.id && item.is_primary) || catalogLinks.find(item => item.question_id === question.id);
     const drawnSlug=redrawCategory(question);
     const category = catalogCategories.find(item => drawnSlug ? item.slug===drawnSlug : item.id === link?.category_id);
     setIntroExam(question.exam_type);
     setIntroTask(question.task_type);
     if (category?.category_group === "general_letter_style") setIntroLetterStyleSlug(category.slug);else if (category?.category_group === "general_letter_purpose") setIntroLetterPurposeSlug(category.slug);else if (category) setIntroCategorySlug(category.slug);
+for(const c of catalogCategories.filter(c=>catalogLinks.some(x=>x.question_id===question.id&&x.category_id===c.id))){
+ if(c.category_group==="general_letter_style")setIntroLetterStyleSlug(c.slug)
+ if(c.category_group==="general_letter_purpose")setIntroLetterPurposeSlug(c.slug)
+}
     setPage("introLab");
   };
-  const saveIntroDraft = () => {
-    if (!introDraft.trim()) {
-      setToast("先写下你的 Introduction，再保存。");
-      return;
-    }
-    try {
-      const raw = window.localStorage.getItem("writewise-intro-drafts");
-      const previous = raw ? JSON.parse(raw) : [];
-      const record = {
-        id: typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : "intro-" + Date.now(),
-        exam_type: introExam,
-        task_type: introTask,
-        category_slug: currentIntroCategory?.slug || (introTask === "Task 1" && introExam === "General Training" ? introLetterStyleSlug : ""),
-        letter_purpose_slug: introTask === "Task 1" && introExam === "General Training" ? introLetterPurposeSlug : null,
-        question_id: introQuestion?.id || null,
-        content: introDraft,
-        created_at: new Date().toISOString()
-      };
-      window.localStorage.setItem("writewise-intro-drafts", JSON.stringify([record, ...(Array.isArray(previous) ? previous : [])].slice(0, 100)));
-      setToast("开头练习已保存在这台设备上。");
-    } catch {
-      setToast("保存失败，请检查浏览器存储空间。");
-    }
-  };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   const saveEssay = async (silent = false, status: "draft" | "submitted" = "draft"): Promise<string | false> => {
     if (!essay.trim()) {
       if (!silent) setToast("请先写一些内容，再保存作文。");
@@ -2029,23 +2106,23 @@ export const WriteWiseInteractiveMVP = () => {
     }, 900);
     return () => window.clearTimeout(timer);
   }, [essay, page, exam, task, mode, selectedQuestion.title]);
-  const [practiceTask1QuestionId, setPracticeTask1QuestionId] = useState("");
-  const practiceTask1Questions = catalogQuestions.filter(item => item.exam_type === "Academic" && item.task_type === "Task 1" && item.source_kind === "writewise_original" && item.rights_status === "original" && Boolean(item.prompt?.trim()));
-  const practiceTask1Question = practiceTask1Questions.find(item => item.id === practiceTask1QuestionId) ?? practiceTask1Questions.find(item => item.question_type === "Line Graph") ?? practiceTask1Questions[0];
-  const needsAcademicTask1 = exam === "Academic" && task === "Task 1";
-  const begin = (q?: typeof questions[number]) => {
-    if (!q && needsAcademicTask1) {
-      if (practiceTask1Question) startCatalogQuestion(practiceTask1Question);else setToast("完整题目暂未加载，请稍后重试。");
-      return;
-    }
-    if (q) {
+
+
+
+
+const begin=(q:typeof questions[number])=>{
+
+
+
+
+
       setSelectedQuestion(q);
       setExam(q.exam as Exam);
       setTask(q.task as Task);
-    } else {
-      const match = questions.find(item => item.exam === exam && item.task === task);
-      if (match) setSelectedQuestion(match);
-    }
+
+
+
+
     setCurrentEssayId(null);
     setEssay("");
     setLastSavedAt(null);
@@ -2240,8 +2317,8 @@ export const WriteWiseInteractiveMVP = () => {
     if(to==="plan")setPage("plan")
     else if(to==="wrong"){setPage("vocabularyStudio");showBook("我的错词")}
     else if(to==="words"||to==="retry"){const retry=to==="retry"&&vocabWrongIds.length>0;setup(retry?"我的错词":"全部词汇");setAmount(String(Math.min(5,retry?vocabWrongIds.length:vocabularyEntries.length)||5))}
-    else if(to==="one"||to==="two"){setTask(to==="one"?"Task 1":"Task 2");setExam(ex);setMode("exam");setPage("practice")}
-    else if(to.startsWith("intro")){setIntroExam(ex);setIntroTask(to==="intro1"?"Task 1":"Task 2");setPage("introLab")}
+    else if(to==="one"||to==="two"){setWp(emptyPick());setTask(to==="one"?"Task 1":"Task 2");setExam(ex);setMode("exam");setPage("practice")}
+    else if(to.startsWith("intro")){setIp(emptyPick("free"));setIntroExam(ex);setIntroTask(to==="intro1"?"Task 1":"Task 2");setPage("introLab")}
     else if(to==="review")setPage(savedEssays.length?"myEssays":"library")
     else{setExam(ex);setPage(to==="small"?"task1Learning":"task2Learning")}
     window.scrollTo(0,0)
@@ -2291,7 +2368,9 @@ export const WriteWiseInteractiveMVP = () => {
           <Pill tone={item.status === "submitted" ? "green" : "blue"}>{item.status === "submitted" ? "已提交" : "草稿"}</Pill>
         </button>)}</div> : <p className="mt-3 text-sm text-slate-500">还没有保存的作文。</p>}
     </Card>
-  </div>;
+<details className="labHistory"><summary>我的 AI 练习题 · {generatedQuestions.length}</summary>
+{!generatedQuestions.length&&<p>在全文计时写作生成的题目会保存在这里，最多保留最近 100 道。</p>}
+{generatedQuestions.map(item=><button key={item.id} onClick={()=>{setGeneratedId(item.id);setExam(item.exam||(item.questionType==="Letter"?"General Training":"Academic"));setTask(item.task==="task1"?"Task 1":"Task 2");setPage("practice")}}><span>{item.task==="task1"?"Task 1":"Task 2"} · {item.questionType}</span>{item.title} →</button>)}</details>  </div>;
   const generationTypes = task === "Task 2" ? essayQuestionTypes : exam === "Academic" ? ["Table", "Line Graph", "Bar Chart", "Pie Chart"] : ["Letter"];
   const selectedGenerationType = generationTypes.includes(generationType) ? generationType : generationTypes[0];
   const generateQuestion = async () => {
@@ -2324,15 +2403,15 @@ export const WriteWiseInteractiveMVP = () => {
         setGenerationError(result.message || "AI 出题暂时不可用，请稍后再试。");
         return;
       }
-      const question = result.question as GeneratedQuestion;
+const question={...result.question,exam} as GeneratedQuestion;
       const next = [question, ...generatedQuestions.filter(item => item.id !== question.id)].slice(0, 100);
-      setGeneratedQuestions(next);resetSelection();setShowGenerated(true);
+setGeneratedQuestions(next);
       try {
         window.localStorage.setItem("writewise-generated-questions", JSON.stringify(next));
       } catch {
         setToast("本机存储空间不足，生成题可在本次会话使用。");
       }
-      setPage("writewiseBank");
+setGeneratedId(question.id);
     } catch {
       setGenerationError("AI 出题连接暂时不可用，请稍后再试。");
     } finally {
@@ -2341,19 +2420,19 @@ export const WriteWiseInteractiveMVP = () => {
     }
   };
   const GeneratedQuestions = () => <Card className="mb-4">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 className="font-semibold">我的 AI 练习题</h2>
-      <Button variant="secondary" onClick={() => setPage("practice")}>生成练习题</Button>
-    </div>
-    {generatedQuestions.length === 0 && <p className="mt-2 text-sm text-slate-500">生成的题目会保存在当前浏览器。</p>}
+<h2 className="font-semibold">个人练习题</h2><p className="text-sm text-slate-500">已在本页生成，可从学习总览回看。</p>
+
+
+
+
     <div className="mt-3 space-y-3">
-      {generatedQuestions.filter(item => (filterTask === "全部" || filterTask === (item.task === "task1" ? "Task 1" : "Task 2")) && (filterExam === "全部" || item.task === "task2" || filterExam === (item.questionType === "Letter" ? "General Training" : "Academic"))).map(item => <article key={item.id} className="rounded-xl border border-slate-200 p-4">
+{generatedQuestions.filter(item=>item.id===generatedId).map(item => <article key={item.id} className="rounded-xl border border-slate-200 p-4">
           <div className="flex flex-wrap gap-2"><Pill tone="blue">AI 生成</Pill><Pill>{item.task === "task1" ? "Task 1" : "Task 2"}</Pill><Pill>{questionDifficultyLabels[item.difficulty]}</Pill></div>
           <h3 className="mt-2 font-semibold">{item.title}</h3>
           <p className="mt-1 text-xs text-slate-500">{item.questionType} · {item.topic}</p>
           <ExamPaper prompt={item.prompt} task={item.task === "task1" ? "Task 1" : "Task 2"} />
           <div className="mt-3"><Button onClick={() => begin({
-            exam: item.questionType === "Letter" ? "General Training" : "Academic",
+exam:item.exam||(item.questionType==="Letter"?"General Training":"Academic"),
             task: item.task === "task1" ? "Task 1" : "Task 2",
             topic: item.topic,
             type: item.questionType,
@@ -2368,8 +2447,8 @@ export const WriteWiseInteractiveMVP = () => {
   </Card>;
   const Practice = () => <>
     <Heading title="写作练习中心" subtitle="选择考试类型、写作任务和练习模式，开始下一篇作文。" />
-    <div className="grid gap-4 md:grid-cols-2">{(["Academic", "General Training"] as Exam[]).map(e => <button key={e} onClick={() => setExam(e)} className={"rounded-2xl border p-5 text-left " + (exam === e ? "border-blue-300 bg-blue-50/70 ring-2 ring-blue-100" : "border-slate-200 bg-white hover:border-slate-300")}><div className="flex justify-between"><b className="text-lg text-slate-900">{e}</b><span className="text-blue-600">{exam === e ? "●" : "○"}</span></div><p className="mt-2 text-sm text-slate-500">{e === "Academic" ? "学术类：图表、地图、流程图与议论文。" : "培训类：书信与议论文。"}</p><div className="mt-4 flex gap-2"><Pill tone="blue">Task 1</Pill><Pill tone="blue">Task 2</Pill></div></button>)}</div>
-    <div className="mt-6"><h2 className="mb-3 font-semibold text-slate-900">选择写作任务</h2><div className="grid gap-3 md:grid-cols-2">{(["Task 1", "Task 2"] as Task[]).map(t => <button key={t} onClick={() => setTask(t)} className={"rounded-2xl border p-5 text-left " + (task === t ? "border-blue-300 bg-blue-50/60" : "border-slate-200 bg-white hover:border-slate-300")}><b className="text-lg text-slate-900">{t}</b><p className="mt-1 text-sm text-slate-500">{t === "Task 1" ? exam === "Academic" ? "图表、地图、流程图 · 建议 20 分钟 · 至少 150 词" : "书信写作 · 建议 20 分钟 · 至少 150 词" : "议论文 · 建议 40 分钟 · 至少 250 词"}</p></button>)}</div></div>
+    <div className="grid gap-4 md:grid-cols-2">{(["Academic", "General Training"] as Exam[]).map(e => <button key={e} onClick={() => {setWp(emptyPick());setGeneratedId("");setExam(e)}} className={"rounded-2xl border p-5 text-left " + (exam === e ? "border-blue-300 bg-blue-50/70 ring-2 ring-blue-100" : "border-slate-200 bg-white hover:border-slate-300")}><div className="flex justify-between"><b className="text-lg text-slate-900">{e}</b><span className="text-blue-600">{exam === e ? "●" : "○"}</span></div><p className="mt-2 text-sm text-slate-500">{e === "Academic" ? "学术类：图表、地图、流程图与议论文。" : "培训类：书信与议论文。"}</p><div className="mt-4 flex gap-2"><Pill tone="blue">Task 1</Pill><Pill tone="blue">Task 2</Pill></div></button>)}</div>
+    <div className="mt-6"><h2 className="mb-3 font-semibold text-slate-900">选择写作任务</h2><div className="grid gap-3 md:grid-cols-2">{(["Task 1", "Task 2"] as Task[]).map(t => <button key={t} onClick={() => {setWp(emptyPick());setGeneratedId("");setTask(t)}} className={"rounded-2xl border p-5 text-left " + (task === t ? "border-blue-300 bg-blue-50/60" : "border-slate-200 bg-white hover:border-slate-300")}><b className="text-lg text-slate-900">{t}</b><p className="mt-1 text-sm text-slate-500">{t === "Task 1" ? exam === "Academic" ? "图表、地图、流程图 · 建议 20 分钟 · 至少 150 词" : "书信写作 · 建议 20 分钟 · 至少 150 词" : "议论文 · 建议 40 分钟 · 至少 250 词"}</p></button>)}</div></div>
     <Card className="mt-6"><h2 className="font-semibold text-slate-900">选择练习模式</h2><div className="mt-4 grid gap-3 md:grid-cols-2">{[{
           id: "exam",
           title: "考试模式 Exam Mode",
@@ -2378,25 +2457,31 @@ export const WriteWiseInteractiveMVP = () => {
           id: "practice",
           title: "自由练习 Practice Mode",
           desc: "自由安排时间，适合学习结构和尝试表达。"
-        }].map(m => <button key={m.id} onClick={() => setMode(m.id as "exam" | "practice")} className={"rounded-xl border p-4 text-left " + (mode === m.id ? "border-blue-300 bg-blue-50" : "border-slate-200")}><b className="text-slate-800">{m.title}</b><p className="mt-1 text-xs leading-5 text-slate-500">{m.desc}</p></button>)}</div><div className="mt-5 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-slate-400">{exam} · {task} · {mode === "exam" ? "考试模式" : "自由练习"}</p><Button onClick={() => begin()} disabled={needsAcademicTask1 && !practiceTask1Question}>进入写作编辑器 →</Button></div>{needsAcademicTask1 && <div className="mt-4">
-        {practiceTask1Question ? <label className="grid gap-1 text-sm">选择 Task 1 题目
-          <select className="rounded-lg border p-2" value={practiceTask1Question.id} onChange={event => setPracticeTask1QuestionId(event.target.value)}>
-            {practiceTask1Questions.map(item => <option key={item.id} value={item.id}>{item.question_type} · {item.title}</option>)}
-          </select>
-        </label> : <p className="text-sm text-slate-500">完整题目暂未加载，请稍后重试。</p>}
-      </div>}</Card>
+        }].map(m => <button key={m.id} onClick={() => setMode(m.id as "exam" | "practice")} className={"rounded-xl border p-4 text-left " + (mode === m.id ? "border-blue-300 bg-blue-50" : "border-slate-200")}><b className="text-slate-800">{m.title}</b><p className="mt-1 text-xs leading-5 text-slate-500">{m.desc}</p></button>)}</div></Card>
+<Card className="mt-5"><h2 className="font-semibold">选择写作题目</h2>
+<BankPicker {...pickProps} state={wp} rows={writingRows} update={setWp} select={q=>setWp({...wp,id:q.id})}/>
+{pickedPaper&&<div className="mt-4"><TitlePair q={pickedPaper}/>{paperText(pickedPaper)?<ExamPaper key={pickedPaper.id} prompt={paperText(pickedPaper)!} task={task}/>:<><a className="text-blue-700" href={pickedPaper.source_url||undefined} target="_blank" rel="noreferrer">查看题目来源 ↗</a><textarea className="labManual" value={manual} placeholder="请根据来源补充英文题干" onChange={e=>setIntroDraft(e.target.value,"prompt:"+pickedPaper.id)}/></>}
+<Button disabled={!paperText(pickedPaper)&&manual.trim().length<8} onClick={()=>startCatalogQuestion(paperText(pickedPaper)?pickedPaper:{...pickedPaper,adapted:true,prompt:manual})}>进入写作编辑器 →</Button></div>}</Card>
+
+
+
+
+
+
     <Card className="mt-5">
       <h2 className="font-semibold text-slate-900">AI 生成练习题</h2>
       <p className="mt-1 text-xs text-slate-500">{exam} · {task} · 生成后自动保存在本机</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <label className="grid gap-1 text-sm">题型<select className="rounded-lg border p-2" value={selectedGenerationType} onChange={e => setGenerationType(e.target.value)}>{generationTypes.map(kind => <option key={kind}>{kind}</option>)}</select></label>
-        <label className="grid gap-1 text-sm">主题<input className="rounded-lg border p-2" value={generationTopic} maxLength={80} onChange={e => setGenerationTopic(e.target.value)} /></label>
+<label className="grid gap-1 text-sm">主题<select className="rounded-lg border p-2" value={topicChoice} onChange={e=>{setTopicChoice(e.target.value);setGenerationTopic(e.target.value)}}>
+{["Education 教育","Environment 环境","Technology 科技","Health 健康","Crime 犯罪与法律","Economy 经济","Employment 工作","Family 家庭","Government 政府政策","Globalisation 全球化","Media 媒体广告","Culture 文化艺术","Transport 交通","Cities 城市","Housing 住房","Travel 旅行","Energy 能源","Population 人口","Sports 体育","Food 饮食","Science 科学","Consumption 消费","Services 服务","Community 社区","Accommodation 住宿","Shopping 购物"].map(t=><option key={t} value={t.split(" ")[0]}>{t}</option>)}<option value="">其他 · 自定义</option></select>
+{!topicChoice&&<input className="rounded-lg border p-2" placeholder="输入自定义主题" value={generationTopic} maxLength={80} onChange={e=>setGenerationTopic(e.target.value)}/>}</label>
         <label className="grid gap-1 text-sm">难度<select className="rounded-lg border p-2" value={generationDifficulty} onChange={e => setGenerationDifficulty(e.target.value)}>{Object.entries(questionDifficultyLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       </div>
       <label className="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" checked={generationSample} onChange={e => setGenerationSample(e.target.checked)} /> 同时生成参考答案</label>
       <div className="mt-4"><Button disabled={generatingQuestion || generationTopic.trim().length < 2} onClick={() => void generateQuestion()}>{generatingQuestion ? "正在生成…" : "生成新题目"}</Button></div>
       {generationError && <p role="alert" className="mt-2 text-sm text-rose-700">{generationError}</p>}
-    </Card>
+    </Card>{generatedId&&<div className="mt-4 scroll-mt-24" id="generatedResult">{GeneratedQuestions()}</div>}
   </>;
   const Library = () => {
     const isCambridgeBank = page === "library";
@@ -2407,8 +2492,8 @@ export const WriteWiseInteractiveMVP = () => {
     const englishTypes = [...new Set(bankRows.filter(q=>availableIds.has(q.id)).map(q=>q.primaryType).filter((value):value is string=>!!value))].sort();
     const availableTypes = new Set(catalogLinks.filter(l=>availableIds.has(l.question_id)).map(l=>l.category_id));
     const bankTitle = isCambridgeBank ? "剑桥题库" : isWriteWiseBank ? "WriteWise 原创题" : "其他来源真题";
-    const bankSubtitle = isCambridgeBank ? "按册数、Test 和写作任务排列。题面与图示为教学改写，原题请参阅对应书册。" : isWriteWiseBank ? "按考试类型和题型选题，也可以展开个人题单。" : "官方样题提供原题链接，另附公开练习入口。";
-    const clearFilters = () => {setTestFilter("全部");setShowGenerated(false);
+    const bankSubtitle = isCambridgeBank ? "按册数、Test 和写作任务排列。题面与图示为教学改写，原题请参阅对应书册。" : isWriteWiseBank ? "精选原创题。个人 AI 练习题可在学习总览回看。" : "官方样题提供原题链接，另附公开练习入口。";
+    const clearFilters = () => {setTestFilter("全部");
       setReadingOnly(false);
       setFiguresOnly(false);
       setFavoritesOnly(false);
@@ -2434,7 +2519,7 @@ export const WriteWiseInteractiveMVP = () => {
           setPage("otherBank");
         }} className={"rounded-xl px-4 py-2.5 text-sm font-semibold " + (!isCambridgeBank && !isWriteWiseBank ? "bg-blue-600 text-white" : "border border-slate-200 bg-white text-slate-600")}>其他来源</button>
       </div>
-      {isWriteWiseBank && <details className="wwPersonal" open={showGenerated} onToggle={e=>setShowGenerated(e.currentTarget.open)}><summary>我的 AI 练习题 · {generatedQuestions.length}</summary>{GeneratedQuestions()}</details>}
+
       {page==="otherBank"&&<div className="wwQuick"><b>British Council 公开练习</b>{["academic","general-training"].map((kind,i)=><a key={kind} href={"https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/"+kind+"/writing?language=en"} target="_blank" rel="noreferrer">{i?"培训类":"学术类"} ↗</a>)}</div>}
       <Card className="wwBank">
         <div className="wwLine">{isCambridgeBank&&<select className="rounded-lg border border-slate-200 px-3 py-2 text-sm" aria-label="试卷" value={testFilter} onChange={e=>setTestFilter(e.target.value)}><option value="全部">全部 Test</option>{[...new Set(bankRows.filter(q=>selectedBookVolume==="全部"||String(volumeOf(q))===selectedBookVolume).map(testOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true})).map(t=><option key={t} value={t}>Test {t}</option>)}</select>}<b>{isCambridgeBank?"选择册数":"筛选题目"}</b><button onClick={clearFilters}>清除筛选</button></div>
@@ -2507,7 +2592,7 @@ export const WriteWiseInteractiveMVP = () => {
     return <>
       <Heading title="Task 2 · 大作文专题" subtitle="七类常见题型分别学习审题、立场、Introduction、主体段逻辑和结论。" action={<Button variant="secondary" onClick={() => {
         setIntroExam("Academic");
-        setIntroTask("Task 2");
+setIp(emptyPick("free"));        setIntroTask("Task 2");
         setPage("introLab");
       }}>练习大作文开头 →</Button>} />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{types.map(category => <Card key={category.id} className="flex h-full flex-col"><div className="flex items-start justify-between gap-2"><div><p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{category.name_en}</p><h3 className="mt-1 text-lg font-semibold text-slate-900">{category.name_zh}</h3></div><Pill tone="blue">Task 2</Pill></div><p className="mt-3 flex-1 text-sm leading-6 text-slate-500">{category.description_zh}</p><div className="mt-4 flex flex-wrap gap-2"><Button variant="secondary" onClick={() => openCategoryInLibrary(category)}>查看该类题目</Button><Button onClick={() => startIntroForCategory(category)}>练习开头</Button></div></Card>)}</div>
@@ -2516,32 +2601,34 @@ export const WriteWiseInteractiveMVP = () => {
   };
   const IntroLab = () => {
     const isGeneralLetter = introExam === "General Training" && introTask === "Task 1";
-    return <>
+    return <div className="labPage">
       <Heading title="Introduction Lab · 开头专项训练" subtitle="可以只练作文开头，不必每次都完成整篇作文。" />
-      <div className="grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
-        <Card><h2 className="font-semibold text-slate-900">选择训练类型</h2><div className="mt-4 grid gap-3 sm:grid-cols-2"><div><label className="mb-1 block text-xs text-slate-500">考试类型</label><select value={introExam} onChange={e => setIntroExam(e.target.value as Exam)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option>Academic</option><option>General Training</option></select></div><div><label className="mb-1 block text-xs text-slate-500">写作任务</label><select value={introTask} onChange={e => setIntroTask(e.target.value as Task)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option>Task 1</option><option>Task 2</option></select></div></div>
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <Card><h2 className="font-semibold text-slate-900">选择训练类型</h2><div className="mt-4 grid gap-3 sm:grid-cols-2"><div><label className="mb-1 block text-xs text-slate-500">考试类型</label><select value={introExam} onChange={e => {setIp(emptyPick(ip.source));setIntroExam(e.target.value as Exam)}} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option>Academic</option><option>General Training</option></select></div><div><label className="mb-1 block text-xs text-slate-500">写作任务</label><select value={introTask} onChange={e => {setIp(emptyPick(ip.source));setIntroTask(e.target.value as Task)}} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option>Task 1</option><option>Task 2</option></select></div></div>
           {isGeneralLetter ? <div className="mt-4 grid gap-3"><div><label className="mb-1 block text-xs text-slate-500">书信语气</label><select value={letterStyles.some(c => c.slug === introLetterStyleSlug) ? introLetterStyleSlug : letterStyles[0]?.slug || ""} onChange={e => setIntroLetterStyleSlug(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">{letterStyles.map(c => <option key={c.slug} value={c.slug}>{c.name_zh}</option>)}</select></div><div><label className="mb-1 block text-xs text-slate-500">写信目的</label><select value={introLetterPurposeSlug} onChange={e => setIntroLetterPurposeSlug(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">{letterPurposes.map(c => <option key={c.slug} value={c.slug}>{c.name_zh}</option>)}</select></div></div> : <div className="mt-4"><label className="mb-1 block text-xs text-slate-500">题型分类</label><select value={currentIntroCategory?.slug || ""} onChange={e => setIntroCategorySlug(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">{introCategories.map(c => <option key={c.slug} value={c.slug}>{c.name_zh} · {c.name_en}</option>)}</select></div>}
-          {introQuestions.length > 0 && <label className="mt-4 grid gap-1 text-sm">练习题目
-            <select className="rounded-xl border border-slate-200 bg-white p-2" value={introQuestion?.id || ""} onChange={event => setIntroQuestionId(event.target.value || null)}>
-              <option value="">自由练习</option>{introQuestions.map(question => <option key={question.id} value={question.id}>{question.title}{figureFor(question) ? " · "+figureFor(question)?.title : ""}</option>)}
-            </select>
-          </label>}
-          {introQuestion && <div className="mt-4">
-            <h3 className="text-sm font-semibold">{introQuestion.title}</h3>
-            <ExamPaper key={introQuestion.id} prompt={figureFor(introQuestion)?.prompt || introQuestion.prompt || ""} task={introQuestion.task_type} />
-          </div>}
+<BankPicker free {...pickProps} state={ip} rows={introQuestions} update={setIp} select={q=>{startIntroForQuestion(q);setIp({...ip,id:q.id})}}/>
+{introQuestion&&<div className="mt-4"><TitlePair q={introQuestion}/>{paperText(introQuestion)?<ExamPaper key={introQuestion.id} prompt={introPrompt} task={introTask}/>:<a className="text-blue-700" href={introQuestion.source_url||undefined} target="_blank" rel="noreferrer">查看题目来源 ↗</a>}</div>}
+{(ip.source==="free"||introQuestion&&!paperText(introQuestion))&&<textarea value={typedPrompt} className="labManual" placeholder="在这里粘贴英文题干，供点评时核对" onChange={e=>setIntroDraft(e.target.value,"prompt:"+introKey)}/>}
+
+
+
+
+
+
+
+
           <div className="mt-5 rounded-xl bg-blue-50 p-4"><b className="text-sm text-blue-900">本次训练目标</b><p className="mt-1 text-xs leading-5 text-blue-800">{isGeneralLetter ? "先判断收信人关系和正式程度，再根据投诉、请求、道歉等目的写出开头。" : introTask === "Task 1" ? "用一句话准确改写图表/流程/地图的题目背景，不要提前写数据结论。" : "改写题目背景，并清晰回应题目指令；Opinion / Discussion 等题型需要明确立场。"}</p></div>
         </Card>
         <div className="space-y-4">
           <Card><div className="flex items-center justify-between gap-2"><h2 className="font-semibold text-slate-900">参考模板</h2><Pill tone="green">{currentIntroTemplate ? "已从题库加载" : "模板准备中"}</Pill></div>
-            {currentIntroTemplate ? <><h3 className="mt-4 text-sm font-semibold text-slate-800">{currentIntroTemplate.title}</h3><pre className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-4 font-sans text-sm leading-7 text-slate-800">{currentIntroTemplate.template_text}</pre>{currentIntroTemplate.translation_zh && <p className="mt-3 text-sm leading-6 text-slate-600">{currentIntroTemplate.translation_zh}</p>}{currentIntroTemplate.usage_notes_zh && <p className="mt-3 rounded-lg bg-blue-50 p-3 text-xs leading-5 text-blue-800">使用提醒：{currentIntroTemplate.usage_notes_zh}</p>}</> : <p className="mt-3 text-sm text-slate-500">该类型的模板正在整理，稍后会在这里显示。</p>}
+            {currentIntroTemplate ? <><h3 className="mt-4 text-sm font-semibold text-slate-800">{currentIntroTemplate.title}</h3><Pattern value={currentIntroTemplate.template_text}/>{currentIntroTemplate.translation_zh && <p className="mt-3 text-sm leading-6 text-slate-600">{currentIntroTemplate.translation_zh}</p>}{currentIntroTemplate.usage_notes_zh && <p className="mt-3 rounded-lg bg-blue-50 p-3 text-xs leading-5 text-blue-800">使用提醒：{currentIntroTemplate.usage_notes_zh}</p>}</> : <p className="mt-3 text-sm text-slate-500">该类型的模板正在整理，稍后会在这里显示。</p>}
             {currentIntroTemplate?.example_text && <details className="mt-3 text-sm"><summary className="cursor-pointer font-medium">查看模板例句</summary><p className="mt-2 leading-6">{currentIntroTemplate.example_text}</p></details>}
-            {currentOverviewTemplate && <div className="mt-4 border-t border-slate-100 pt-4"><b className="text-sm text-slate-800">Overview 模板</b><p className="mt-2 rounded-xl bg-slate-50 p-3 text-sm leading-6 text-slate-700">{currentOverviewTemplate.template_text}</p><p className="mt-2 text-xs text-slate-500">{currentOverviewTemplate.usage_notes_zh}</p></div>}
+            {currentOverviewTemplate && <div className="mt-4 border-t border-slate-100 pt-4"><b className="text-sm text-slate-800">Overview 模板</b><Pattern value={currentOverviewTemplate.template_text}/><p className="mt-2 text-xs text-slate-500">{currentOverviewTemplate.usage_notes_zh}</p></div>}
           </Card>
-          <Card><div className="flex items-center justify-between"><h2 className="font-semibold text-slate-900">自己写一个 Introduction</h2><span className="text-xs text-slate-400">{introDraft.trim() ? introDraft.trim().split(/\s+/).length : 0} words</span></div><textarea value={introDraft} onChange={e => setIntroDraft(e.target.value)} placeholder="Write your introduction here..." className="mt-4 min-h-[180px] w-full rounded-xl border border-slate-200 p-4 text-sm leading-7 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><div className="mt-3 flex flex-wrap gap-2"><Button onClick={saveIntroDraft}>保存这次开头</Button><Button variant="secondary" onClick={() => setIntroDraft("")}>清空</Button></div><p className="mt-3 text-xs text-slate-500">开头草稿按题保存在当前浏览器。</p>
+{ip.source!=="free"&&!introQuestion?<Card>选定题目后，在这里写开头并获取点评。</Card>:<>          <Card><div className="flex items-center justify-between"><h2 className="font-semibold text-slate-900">自己写一个 Introduction</h2><span className="text-xs text-slate-400">{introDraft.trim() ? introDraft.trim().split(/\s+/).length : 0} words</span></div><textarea value={introDraft} onChange={e => setIntroDraft(e.target.value)} placeholder="Write your introduction here..." className="mt-4 min-h-[180px] w-full rounded-xl border border-slate-200 p-4 text-sm leading-7 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100" /><IntroReview key={introKey} draft={introDraft} prompt={introPrompt} goal={introGoal} setGoal={setIntroGoal} kind={currentIntroCategory?.name_en||""} exam={introExam} task={introTask}/>
             {introQuestion && <details key={introQuestion.id} className="mt-4 rounded-lg border border-slate-200 p-3">
               <summary className="cursor-pointer text-sm font-semibold">对照同题参考开头</summary>
-              <p className="mt-2 text-xs leading-5 text-slate-600">{introTask === "Task 1" ? "核对图表类型、对象、时间和单位，再检查开头有没有提前写结论。" : "核对是否改写了核心话题、回应了题目指令，以及立场是否与后文一致。"}</p>
+              <p className="mt-2 text-xs leading-5 text-slate-600">{isGeneralLetter?"核对称呼、语气和写信目的。":introTask === "Task 1" ? "核对图表类型、对象、时间和单位，再检查开头有没有提前写结论。" : "核对是否改写了核心话题、回应了题目指令，以及立场是否与后文一致。"}</p>
               {introExamples.length ? <div className="mt-3 space-y-3">{introExamples.map(example => {
                   const paragraphs = example.essay_text.trim().split(/\n\s*\n/);
                   const opening = /^Dear\b/i.test(paragraphs[0]) ? paragraphs.slice(0, 2).join("\n\n") : paragraphs[0];
@@ -2551,10 +2638,10 @@ export const WriteWiseInteractiveMVP = () => {
                   {example.introduction_analysis_zh && <p className="mt-2 text-xs leading-5 text-slate-600">{example.introduction_analysis_zh}</p>}
                 </div>;
                 })}</div> : <p className="mt-2 text-sm text-slate-500">这道题暂时没有同题参考开头，可先使用上面的题型模板自查。</p>}
-            </details>}</Card>
+            </details>}</Card></>}
         </div>
       </div>
-    </>;
+</div>;
   };
   const QuestionDetail = () => {
     if (!selectedCatalogQuestion) return <Card><p className="text-sm text-slate-500">请先从题库选择一道题目。</p><Button className="mt-4" onClick={() => setPage(questionReturnPage)}>返回题库</Button></Card>;
@@ -2673,7 +2760,7 @@ export const WriteWiseInteractiveMVP = () => {
       </>}
     </>;
   };
-  const TemplateCenter = () => <>
+  const TemplateCenter = () => <div className="labPage">
     <Heading title="Template Center · 写作模板中心" subtitle="按题型和目标分数学习整篇文章框架，也可以复制单段模板进行专项练习。" />
     <div className="mb-5 flex flex-wrap gap-2">
       <button onClick={() => setTemplateTab("Task 2")} className={"rounded-xl px-4 py-2.5 text-sm font-semibold " + (templateTab === "Task 2" ? "bg-blue-600 text-white" : "border border-slate-200 bg-white text-slate-600")}>Task 2 大作文框架</button>
@@ -2687,7 +2774,7 @@ export const WriteWiseInteractiveMVP = () => {
       {selectedTask2Framework ? <>
         <Card className="mt-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><Pill tone="green">已发布学习框架</Pill><h2 className="mt-3 text-xl font-bold text-slate-900">{selectedTask2Framework.title}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">{selectedTask2Framework.overview_zh}</p></div><Button variant="secondary" onClick={() => copyStudyText(selectedTask2Framework.sections.map(s => s.section + "\n" + s.template).join("\n\n"))}>复制整篇框架</Button></div>
           <div className="mt-5 rounded-xl bg-slate-50 p-4"><b className="text-xs uppercase tracking-wide text-slate-500">Example Question · 示例题目</b><p className="mt-2 text-sm leading-6 text-slate-800">{selectedTask2Framework.example_prompt}</p></div></Card>
-        <div className="mt-5 grid gap-4 xl:grid-cols-2">{selectedTask2Framework.sections.map((section, index) => <Card key={section.section}><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">{index + 1}</span><h3 className="font-semibold text-slate-900">{section.section}</h3></div><Button variant="ghost" onClick={() => copyStudyText(section.template)}>复制</Button></div><p className="mt-3 text-xs font-medium text-blue-700">{section.purpose_zh}</p><div className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm leading-7 text-slate-800">{section.template}</div><p className="mt-3 text-sm leading-6 text-slate-500">{section.explanation_zh}</p></Card>)}</div>
+        <div className="mt-5 grid gap-4 xl:grid-cols-2">{selectedTask2Framework.sections.map((section, index) => <Card key={section.section}><div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-blue-700">{index + 1}</span><h3 className="font-semibold text-slate-900">{section.section}</h3></div><Button variant="ghost" onClick={() => copyStudyText(section.template)}>复制</Button></div><p className="mt-3 text-xs font-medium text-blue-700">{section.purpose_zh}</p><Pattern value={section.template}/><p className="mt-3 text-sm leading-6 text-slate-500">{section.explanation_zh}</p></Card>)}</div>
         <Card className="mt-5"><h3 className="font-semibold text-slate-900">写作提醒与学习重点</h3><div className="mt-3 grid gap-3 md:grid-cols-2">{selectedTask2Framework.language_notes.map((note, index) => <div key={index} className="rounded-xl border border-slate-100 p-3"><b className="text-sm text-slate-800">{note.title}</b><p className="mt-1 text-sm leading-6 text-slate-500">{note.detail}</p></div>)}</div><p className="mt-4 text-xs leading-5 text-slate-400">Band 标签表示该框架的学习目标，不代表背诵模板即可获得对应分数。请根据题目要求独立展开论证。</p></Card>
       </> : <Card className="mt-5"><p className="text-sm text-slate-500">该题型的框架正在加载，或此分数段尚未发布。</p></Card>}
     </> : <>
@@ -2710,7 +2797,7 @@ export const WriteWiseInteractiveMVP = () => {
             {selectedTask1Framework.sections.map(section => <section key={section.section} className="rounded-xl border border-slate-200 p-4">
               <h4 className="font-semibold">{section.section}</h4>
               <p className="mt-1 text-xs text-slate-600">{section.purpose_zh}</p>
-              <p className="mt-2 rounded-lg bg-slate-50 p-3 text-sm leading-6">{section.template}</p>
+              <Pattern value={section.template}/>
               <p className="mt-2 text-xs leading-5 text-slate-600">{section.explanation_zh}</p>
             </section>)}
           </div>
@@ -2722,11 +2809,11 @@ export const WriteWiseInteractiveMVP = () => {
         </> : <p className="mt-3 text-sm text-slate-500">当前分档框架暂未加载。</p>}
       </Card>}
       <Card className="mt-5"><div className="flex items-center justify-between gap-2"><h3 className="font-semibold text-slate-900">{selectedTask1Category?.name_zh || "Task 1"} · 模板与表达</h3><Pill tone="blue">{templateExam}</Pill></div>
-        {selectedTask1Templates.length ? <div className="mt-4 space-y-4">{selectedTask1Templates.map(template => <div key={template.id} className="rounded-xl border border-slate-200 p-4"><div className="flex items-center justify-between gap-2"><b className="text-sm text-slate-800">{template.title}</b><Button variant="ghost" onClick={() => copyStudyText(template.template_text)}>复制模板</Button></div><div className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-4 text-sm leading-7 text-slate-800">{template.template_text}</div>{template.translation_zh && <p className="mt-3 text-sm leading-6 text-slate-600">{template.translation_zh}</p>}{template.usage_notes_zh && <p className="mt-2 rounded-lg bg-blue-50 p-3 text-xs leading-5 text-blue-800">使用说明：{template.usage_notes_zh}</p>}</div>)}</div> : <div className="mt-4 rounded-xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">该类型模板正在整理中。</div>}
+        {selectedTask1Templates.length ? <div className="mt-4 space-y-4">{selectedTask1Templates.map(template => <div key={template.id} className="rounded-xl border border-slate-200 p-4"><div className="flex items-center justify-between gap-2"><b className="text-sm text-slate-800">{template.title}</b><Button variant="ghost" onClick={() => copyStudyText(template.template_text)}>复制模板</Button></div><Pattern value={template.template_text}/>{template.translation_zh && <p className="mt-3 text-sm leading-6 text-slate-600">{template.translation_zh}</p>}{template.usage_notes_zh && <p className="mt-2 rounded-lg bg-blue-50 p-3 text-xs leading-5 text-blue-800">使用说明：{template.usage_notes_zh}</p>}</div>)}</div> : <div className="mt-4 rounded-xl border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">该类型模板正在整理中。</div>}
       </Card>
       <Card className="mt-5"><h3 className="font-semibold text-slate-900">Task 1 通用文章结构</h3><div className="mt-3 grid gap-3 sm:grid-cols-2">{(templateExam === "Academic" ? [["Introduction", "准确改写题目背景，说明图表展示的对象、指标、地点和时间。"], ["Overview", "概括最明显的整体趋势、最高/最低值或主要变化，不堆砌具体数字。"], ["Body Paragraph 1", "按相似趋势或主要类别分组，选择关键数据进行比较。"], ["Body Paragraph 2", "补充另一组重要数据，突出差异、变化或例外。"]] : [["Greeting & Opening", "根据收信人关系选择正式、半正式或非正式称呼。"], ["Purpose", "第一段直接说明写信目的和必要背景。"], ["Main Details", "按照题目给出的要点逐一回应，并提供具体细节。"], ["Closing", "使用与语气相符的结束语，并检查是否覆盖全部要求。"]]).map((item, index) => <div key={item[0]} className="rounded-xl bg-slate-50 p-3"><b className="text-sm text-slate-800">{index + 1}. {item[0]}</b><p className="mt-1 text-sm leading-6 text-slate-500">{item[1]}</p></div>)}</div></Card>
     </>}
-  </>;
+</div>;
   const VocabularyStudio = () => {
     const typeLabel = (type: string) => type === "word" ? "核心单词" : type === "phrase" ? "词组搭配" : "高分句子";
     const lists=["我的收藏","我的错词","手选词单","查词记录"]

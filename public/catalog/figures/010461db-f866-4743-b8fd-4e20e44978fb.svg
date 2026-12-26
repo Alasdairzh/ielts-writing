@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" font-family="DejaVu Sans, sans-serif"><title>Hydroelectric power station</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="680" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Hydroelectric power station</text>
+<path d="M0 127L102 171H276L304 318H202L117 205L0 150Z" fill="#cde8ff" stroke="#315ea5" stroke-width="2" stroke-linejoin="round" />
+<path d="M267 137H288L347 318H290Z" fill="#92a7b3" stroke="#17344e" stroke-width="2" stroke-linejoin="round" />
+<rect x="573" y="244" width="154" height="284" rx="1" fill="#d2dee4" stroke="#17344e" stroke-width="2"/>
+<rect x="815" y="383" width="185" height="146" rx="0" fill="#cde8ff" stroke="none" stroke-width="2"/>
+<path d="M243 303H326L551 470H825" fill="none" stroke="#17344e" stroke-width="40" stroke-linejoin="round" />
+<path d="M243 303H326L551 470H825" fill="none" stroke="white" stroke-width="36" stroke-linejoin="round" />
+<path d="M16 106L94 142" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M359 316L524 438" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M497 476L335 358" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M739 459H807" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M806 480H739" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M647 424V324" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M728 302H953" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="579.5" y="275.5" width="135" height="49" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="647" y="306.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Generator</text>
+<rect x="576.0" y="437.5" width="142" height="65" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="647" y="476.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Turbines</text>
+<text x="43" y="205" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">River</text>
+<text x="203" y="217" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">High-level</text>
+<text x="203" y="238" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">reservoir</text>
+<text x="317" y="120" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Dam</text>
+<text x="650" y="224" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Power station</text>
+<text x="848" y="257" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Power lines to</text>
+<text x="848" y="278" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">the national grid</text>
+<text x="902" y="433" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Low-level</text>
+<text x="902" y="454" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">reservoir</text>
+<text x="771" y="437" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Day</text>
+<text x="775" y="512" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Night</text>
+<text x="475" y="326" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Day</text>
+<text x="376" y="425" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Night</text>
+<text x="151" y="380" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Intake open by day,</text>
+<text x="151" y="401" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">closed at night</text>
+<text x="694" y="379" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Shaft</text>
+<path d="M207 357L245 316" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="45.0" y="549.0" width="910" height="98" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="500" y="593.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Reversible turbines</text>
+<text x="500" y="615.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Day • Drive the generator        Night • Pump water back to the high-level reservoir</text></svg>

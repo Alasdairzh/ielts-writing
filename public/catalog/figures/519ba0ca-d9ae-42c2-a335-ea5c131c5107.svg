@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="880" viewBox="0 0 1000 880" font-family="DejaVu Sans, sans-serif"><title>Adult education</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="880" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Adult education</text>
+<text x="40" y="117" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Reasons for study (%)</text>
+<path d="M372 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="372" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">0</text>
+<path d="M436 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="436" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">5</text>
+<path d="M500 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="500" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">10</text>
+<path d="M564 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="564" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">15</text>
+<path d="M628 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="628" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">20</text>
+<path d="M692 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="692" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">25</text>
+<path d="M756 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="756" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">30</text>
+<path d="M820 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="820" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">35</text>
+<path d="M884 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="884" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">40</text>
+<path d="M948 144V442" fill="none" stroke="#d9eae8" stroke-width="2" stroke-linejoin="round" />
+<text x="948" y="465" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">45</text>
+<text x="358" y="170" font-size="17" fill="#17344e" text-anchor="end" font-weight="400">Interest in subject</text>
+<rect x="372" y="150" width="512.0" height="27" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="894.0" y="170" font-size="17" fill="#17344e" text-anchor="start" font-weight="700">40</text>
+<text x="358" y="213" font-size="17" fill="#17344e" text-anchor="end" font-weight="400">To gain qualifications</text>
+<rect x="372" y="193" width="486.40000000000003" height="27" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="868.4000000000001" y="213" font-size="17" fill="#17344e" text-anchor="start" font-weight="700">38</text>
+<text x="358" y="256" font-size="17" fill="#17344e" text-anchor="end" font-weight="400">Helpful for current job</text>
+<rect x="372" y="236" width="281.6" height="27" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="663.6" y="256" font-size="17" fill="#17344e" text-anchor="start" font-weight="700">22</text>
+<text x="358" y="299" font-size="17" fill="#17344e" text-anchor="end" font-weight="400">To improve prospects of promotion</text>
+<rect x="372" y="279" width="256.0" height="27" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="638.0" y="299" font-size="17" fill="#17344e" text-anchor="start" font-weight="700">20</text>
+<text x="358" y="342" font-size="17" fill="#17344e" text-anchor="end" font-weight="400">Enjoy learning/studying</text>
+<rect x="372" y="322" width="256.0" height="27" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="638.0" y="342" font-size="17" fill="#17344e" text-anchor="start" font-weight="700">20</text>
+<text x="358" y="385" font-size="17" fill="#17344e" text-anchor="end" font-weight="400">To be able to change job</text>
+<rect x="372" y="365" width="153.60000000000002" height="27" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="535.6" y="385" font-size="17" fill="#17344e" text-anchor="start" font-weight="700">12</text>
+<text x="358" y="428" font-size="17" fill="#17344e" text-anchor="end" font-weight="400">To meet people</text>
+<rect x="372" y="408" width="115.2" height="27" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="497.2" y="428" font-size="17" fill="#17344e" text-anchor="start" font-weight="700">9</text>
+<text x="40" y="523" font-size="22" fill="#007873" text-anchor="start" font-weight="700">How the costs of each course should be shared</text>
+<path d="M246 691L246.0 548.0A143 143 0 0 1 330.05329107782364 806.6894301956174Z" fill="#007873" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="633.0" width="21" height="21" rx="4" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="475" y="650.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Individuals</text>
+<text x="950" y="650.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">40%</text>
+<path d="M246 691L330.05329107782364 806.6894301956174A143 143 0 0 1 103.0 691.0Z" fill="#315ea5" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="681.0" width="21" height="21" rx="4" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="475" y="698.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Employer</text>
+<text x="950" y="698.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">35%</text>
+<path d="M246 691L103.0 691.0A143 143 0 0 1 245.99999999999997 548.0Z" fill="#ba4925" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="729.0" width="21" height="21" rx="4" fill="#ba4925" stroke="none" stroke-width="2"/>
+<text x="475" y="746.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Taxpayer</text>
+<text x="950" y="746.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">25%</text></svg>

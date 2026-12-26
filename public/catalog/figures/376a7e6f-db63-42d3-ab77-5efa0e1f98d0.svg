@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="990" viewBox="0 0 1000 990" font-family="DejaVu Sans, sans-serif"><title>Silkworms and silk cloth</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="990" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Silkworms and silk cloth</text>
+<text x="40" y="115" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Life cycle of the silkworm</text>
+<rect x="40.0" y="150.0" width="256" height="80" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="168" y="196.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Eggs</text>
+<rect x="360.0" y="150.0" width="256" height="80" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="488" y="185.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Silkworm larvae</text>
+<text x="488" y="206.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">feed on mulberry leaves</text>
+<rect x="712.0" y="150.0" width="256" height="80" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="840" y="185.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Larvae produce</text>
+<text x="840" y="206.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">silk thread</text>
+<rect x="712.0" y="317.0" width="256" height="80" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="840" y="363.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Cocoon</text>
+<rect x="360.0" y="317.0" width="256" height="80" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="488" y="363.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Moth</text>
+<path d="M297 190H358" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M617 190H710" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M840 231V315" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M711 357H618" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M359 357H168V232" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="327" y="143" font-size="17" fill="#007873" text-anchor="middle" font-weight="400">10 days</text>
+<text x="661" y="143" font-size="17" fill="#007873" text-anchor="middle" font-weight="400">4–6 weeks</text>
+<text x="759" y="277" font-size="17" fill="#007873" text-anchor="middle" font-weight="400">3–8 days</text>
+<text x="661" y="318" font-size="17" fill="#007873" text-anchor="middle" font-weight="400">16 days</text>
+<text x="40" y="462" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Production of silk cloth</text>
+<rect x="153.0" y="498.5" width="360" height="61" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="333" y="535.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Select cocoons</text>
+<rect x="153.0" y="597.5" width="360" height="61" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="333" y="634.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Boil in water</text>
+<path d="M333 560v36" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="153.0" y="696.5" width="360" height="61" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="333" y="733.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Unwind 300–900 m of thread</text>
+<path d="M333 659v36" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="153.0" y="795.5" width="360" height="61" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="333" y="832.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Twist</text>
+<path d="M333 758v36" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="153.0" y="894.5" width="360" height="61" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="333" y="931.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Weave</text>
+<path d="M333 857v36" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="653.0" y="837.0" width="214" height="76" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="760" y="881.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Dye</text>
+<path d="M514 826L651 863" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M514 925L651 888" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/></svg>

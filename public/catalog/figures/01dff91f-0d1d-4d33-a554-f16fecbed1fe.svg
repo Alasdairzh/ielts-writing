@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="638" viewBox="0 0 1000 638" font-family="DejaVu Sans, sans-serif"><title>How bamboo fabric is made</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="638" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">How bamboo fabric is made</text>
+<rect x="51.5" y="121.0" width="263" height="112" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="183" y="172.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Plant bamboo</text>
+<text x="183" y="193.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">in spring</text>
+<circle cx="183" cy="121" r="20" fill="#007873"/>
+<text x="183" y="127" font-size="17" fill="white" text-anchor="middle" font-weight="700">1</text>
+<rect x="368.5" y="121.0" width="263" height="112" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="500" y="172.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Harvest</text>
+<text x="500" y="193.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">in autumn</text>
+<circle cx="500" cy="121" r="20" fill="#007873"/>
+<text x="500" y="127" font-size="17" fill="white" text-anchor="middle" font-weight="700">2</text>
+<rect x="685.5" y="121.0" width="263" height="112" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="817" y="172.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Cut into strips</text>
+<text x="817" y="193.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">with a circular saw</text>
+<circle cx="817" cy="121" r="20" fill="#007873"/>
+<text x="817" y="127" font-size="17" fill="white" text-anchor="middle" font-weight="700">3</text>
+<rect x="685.5" y="300.0" width="263" height="112" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="817" y="351.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Crush strips to</text>
+<text x="817" y="372.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">make liquid pulp</text>
+<circle cx="817" cy="300" r="20" fill="#007873"/>
+<text x="817" y="306" font-size="17" fill="white" text-anchor="middle" font-weight="700">4</text>
+<rect x="368.5" y="300.0" width="263" height="112" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="500" y="351.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Filter to separate long</text>
+<text x="500" y="372.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">fibres from liquid</text>
+<circle cx="500" cy="300" r="20" fill="#007873"/>
+<text x="500" y="306" font-size="17" fill="white" text-anchor="middle" font-weight="700">5</text>
+<rect x="51.5" y="300.0" width="263" height="112" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="183" y="351.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Soften fibres with water</text>
+<text x="183" y="372.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">and amine oxide</text>
+<circle cx="183" cy="300" r="20" fill="#007873"/>
+<text x="183" y="306" font-size="17" fill="white" text-anchor="middle" font-weight="700">6</text>
+<rect x="51.5" y="479.0" width="263" height="112" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="183" y="541.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Spin into yarn</text>
+<circle cx="183" cy="479" r="20" fill="#007873"/>
+<text x="183" y="485" font-size="17" fill="white" text-anchor="middle" font-weight="700">7</text>
+<rect x="368.5" y="479.0" width="263" height="112" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="500" y="541.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Weave into fabric</text>
+<circle cx="500" cy="479" r="20" fill="#007873"/>
+<text x="500" y="485" font-size="17" fill="white" text-anchor="middle" font-weight="700">8</text>
+<rect x="685.5" y="479.0" width="263" height="112" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="817" y="530.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Make garments</text>
+<text x="817" y="551.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">such as socks and T-shirts</text>
+<circle cx="817" cy="479" r="20" fill="#007873"/>
+<text x="817" y="485" font-size="17" fill="white" text-anchor="middle" font-weight="700">9</text>
+<path d="M316 177H366" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M633 177H683" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M817 235V277" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M684 356H634" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M367 356H317" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M183 414V456" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M316 535H366" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M633 535H683" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/></svg>

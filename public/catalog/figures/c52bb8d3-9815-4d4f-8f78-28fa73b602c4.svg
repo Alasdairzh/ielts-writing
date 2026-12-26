@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="928" viewBox="0 0 1000 928" font-family="DejaVu Sans, sans-serif"><title>Chorleywood • Village development, 1868–1994</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="928" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Chorleywood • Village development, 1868–1994</text>
+<g transform="translate(12 46) scale(1.65)">
+<defs><pattern id="old" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ecf8ff"/><path d="M0 3H6" stroke="#315ea5"/></pattern><pattern id="new" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fff3db"/><path d="M0 0L7 7" stroke="#ba4925"/></pattern></defs>
+<path d="M189 211Q201 173 229 163Q249 160 226 222Q179 237 189 211Z" fill="#d9eae8" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M113 350L174 231Q231 217 217 272Q202 321 150 353Q118 366 113 350Z" fill="url(#old)" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M39 190Q104 251 129 255Q144 272 90 361Q47 367 50 267ZZ" fill="#007873" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M162 354L215 294Q262 308 346 294Q376 303 242 333L196 355Z" fill="#007873" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M315 101Q329 66 418 80Q437 85 430 131Q319 150 315 101Z" fill="url(#new)" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M462 75Q586 80 566 167L469 131Q459 112 462 75Z" fill="url(#new)" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M331 271Q331 240 390 237Q423 243 409 270Q355 282 331 271Z" fill="url(#new)" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M438 265L456 206Q475 201 485 243L531 297ZZ" fill="url(#new)" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M401 352L425 290Q530 285 525 344ZZ" fill="url(#new)" stroke="#17344e" stroke-width="1.3" stroke-linejoin="round" />
+<path d="M133 29Q235 61 305 125Q338 158 448 141Q547 176 565 205M234 33C197 93 229 128 175 208Q109 303 94 369" fill="none" stroke="#17344e" stroke-width="5" stroke-linejoin="round" />
+<path d="M425 33Q459 132 443 180L375 379" fill="none" stroke="#17344e" stroke-width="8" stroke-linejoin="round" />
+<path d="M425 33Q459 132 443 180L375 379" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" />
+<circle cx="447" cy="141" r="14" fill="#17344e"/>
+<circle cx="447" cy="141" r="12" fill="white"/>
+<path d="M30 166Q114 264 207 282Q289 298 403 281T561 326" fill="none" stroke="#17344e" stroke-width="5" stroke-linejoin="round" />
+<path d="M30 166Q114 264 207 282Q289 298 403 281T561 326" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-dasharray="12 8" />
+<path d="M177 272L205 284" fill="none" stroke="#17344e" stroke-width="10" stroke-linejoin="round" />
+<text x="329" y="192" font-size="12" fill="#17344e" text-anchor="middle" font-weight="700">Chorleywood Park</text>
+<text x="329" y="208" font-size="12" fill="#17344e" text-anchor="middle" font-weight="700">and Golf Course</text>
+<text x="283" y="254" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Chorleywood Station</text>
+<path d="M226 258L194 274" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<rect x="355" y="399" width="42" height="18" rx="0" fill="#d9eae8" stroke="#17344e" stroke-width="2"/>
+<text x="413" y="414" font-size="13" fill="#17344e" text-anchor="start" font-weight="400">1868–1883</text>
+<rect x="355" y="427" width="42" height="18" rx="0" fill="url(#old)" stroke="#17344e" stroke-width="2"/>
+<text x="413" y="442" font-size="13" fill="#17344e" text-anchor="start" font-weight="400">1883–1922</text>
+<rect x="355" y="455" width="42" height="18" rx="0" fill="#007873" stroke="#17344e" stroke-width="2"/>
+<text x="413" y="470" font-size="13" fill="#17344e" text-anchor="start" font-weight="400">1922–1970</text>
+<rect x="355" y="483" width="42" height="18" rx="0" fill="url(#new)" stroke="#17344e" stroke-width="2"/>
+<text x="413" y="498" font-size="13" fill="#17344e" text-anchor="start" font-weight="400">1970–1994</text>
+<path d="M40 412h64" fill="none" stroke="#17344e" stroke-width="7" stroke-linejoin="round" />
+<text x="119" y="416" font-size="13" fill="#17344e" text-anchor="start" font-weight="400">Main road</text>
+<path d="M40 448h64" fill="none" stroke="#17344e" stroke-width="7" stroke-linejoin="round" />
+<path d="M40 448h64" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<text x="119" y="452" font-size="13" fill="#17344e" text-anchor="start" font-weight="400">Motorway (built 1970)</text>
+<path d="M40 484h64" fill="none" stroke="#17344e" stroke-width="7" stroke-linejoin="round" />
+<path d="M40 484h64" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 8" />
+<text x="119" y="488" font-size="13" fill="#17344e" text-anchor="start" font-weight="400">Railway (built 1909)</text>
+</g></svg>

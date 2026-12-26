@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1310" viewBox="0 0 1000 1310" font-family="DejaVu Sans, sans-serif"><title>Little Chalfont Library</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="1310" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Little Chalfont Library</text>
+<text x="40" y="112" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Age of library members (2016)</text>
+<path d="M246 280L246.0 137.0A143 143 0 0 1 386.46707685420245 253.2044720142414Z" fill="#007873" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="198.0" width="21" height="21" rx="4" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="475" y="215.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Children</text>
+<text x="950" y="215.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">22%</text>
+<path d="M246 280L386.46707685420245 253.2044720142414A143 143 0 0 1 350.24251372126184 377.89023614780245Z" fill="#315ea5" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="246.0" width="21" height="21" rx="4" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="475" y="263.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Young adults 13–17</text>
+<text x="950" y="263.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">15%</text>
+<path d="M246 280L350.24251372126184 377.89023614780245A143 143 0 1 1 148.1097638521975 175.75748627873818Z" fill="#ba4925" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="294.0" width="21" height="21" rx="4" fill="#ba4925" stroke="none" stroke-width="2"/>
+<text x="475" y="311.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Adults 18–64</text>
+<text x="950" y="311.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">51%</text>
+<path d="M246 280L148.1097638521975 175.75748627873818A143 143 0 0 1 245.99999999999997 137.0Z" fill="#f4ba50" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="342.0" width="21" height="21" rx="4" fill="#f4ba50" stroke="none" stroke-width="2"/>
+<text x="475" y="359.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Adults 65 and over</text>
+<text x="950" y="359.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">12%</text>
+<text x="40" y="467" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Total loans by category (2016)</text>
+<rect x="40" y="486" width="920" height="48" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<text x="54" y="516" font-size="16" fill="white" text-anchor="start" font-weight="700">Category</text>
+<text x="825.0" y="516" font-size="16" fill="white" text-anchor="middle" font-weight="700">Share</text>
+<rect x="40" y="534" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="564" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Children’s fiction</text>
+<text x="825.0" y="564" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">38%</text>
+<rect x="40" y="582" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="612" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Children’s non-fiction</text>
+<text x="825.0" y="612" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">6%</text>
+<rect x="40" y="630" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="660" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Children’s DVDs</text>
+<text x="825.0" y="660" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1%</text>
+<rect x="40" y="678" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="708" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Young adults</text>
+<text x="825.0" y="708" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2%</text>
+<rect x="40" y="726" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="756" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Adult fiction</text>
+<text x="825.0" y="756" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">38%</text>
+<rect x="40" y="774" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="804" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Adult non-fiction</text>
+<text x="825.0" y="804" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">13%</text>
+<rect x="40" y="822" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="852" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Adult audio books</text>
+<text x="825.0" y="852" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2%</text>
+<text x="40" y="917" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Total number of loans (2007–2016)</text>
+<text x="42" y="956" font-size="17" fill="#17344e" text-anchor="start" font-weight="400">Number of loans</text>
+<rect x="759" y="939" width="19" height="19" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="798" y="955" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Loans</text>
+<text x="109" y="1238.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">0</text>
+<path d="M120 1232.0H958" fill="none" stroke="#17344e" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="1188.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">5,000</text>
+<path d="M120 1182.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="1138.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">10,000</text>
+<path d="M120 1132.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="1088.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">15,000</text>
+<path d="M120 1082.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="1038.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">20,000</text>
+<path d="M120 1032.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="988.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">25,000</text>
+<path d="M120 982.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="161.9" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2007</text>
+<text x="245.7" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2008</text>
+<text x="329.5" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2009</text>
+<text x="413.3" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2010</text>
+<text x="497.09999999999997" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2011</text>
+<text x="580.9" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2012</text>
+<text x="664.6999999999999" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2013</text>
+<text x="748.5" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2014</text>
+<text x="832.3" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2015</text>
+<text x="916.1" y="1257" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2016</text>
+<rect x="139.9" y="1075.0" width="42" height="157.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="223.7" y="1043.0" width="42" height="189.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="307.5" y="1042.0" width="42" height="190.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="391.3" y="1026.0" width="42" height="206.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="475.09999999999997" y="1022.0" width="42" height="210.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="558.9" y="1025.0" width="42" height="207.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="642.6999999999999" y="1036.0" width="42" height="196.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="726.5" y="1025.0" width="42" height="207.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="810.3" y="1020.0" width="42" height="212.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="894.1" y="1016.0" width="42" height="216.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/></svg>

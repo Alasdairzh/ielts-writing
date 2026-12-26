@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="857" viewBox="0 0 1000 857" font-family="DejaVu Sans, sans-serif"><title>Export earnings (2015–2016)</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="857" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Export earnings (2015–2016)</text>
+<text x="40" y="115" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Export earnings by product category</text>
+<text x="42" y="154" font-size="17" fill="#17344e" text-anchor="start" font-weight="400">$ billions</text>
+<rect x="558" y="137" width="19" height="19" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="597" y="153" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">2015</text>
+<rect x="759" y="137" width="19" height="19" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="798" y="153" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">2016</text>
+<text x="109" y="436.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">10</text>
+<path d="M120 430.0H958" fill="none" stroke="#17344e" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="394.33333333333337" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">20</text>
+<path d="M120 388.33333333333337H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="352.66666666666663" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">30</text>
+<path d="M120 346.66666666666663H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="311.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">40</text>
+<path d="M120 305.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="269.3333333333333" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">50</text>
+<path d="M120 263.3333333333333H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="227.66666666666666" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">60</text>
+<path d="M120 221.66666666666666H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="186.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">70</text>
+<path d="M120 180.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="203.8" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Petroleum</text>
+<text x="203.8" y="475" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">products</text>
+<text x="371.4" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Engineered</text>
+<text x="371.4" y="475" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">goods</text>
+<text x="539.0" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Gems and</text>
+<text x="539.0" y="475" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">jewellery</text>
+<text x="706.6" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Agricultural</text>
+<text x="706.6" y="475" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">products</text>
+<text x="874.1999999999999" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Textiles</text>
+<rect x="159.8" y="217.5" width="42" height="212.5" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="327.4" y="234.16666666666666" width="42" height="195.83333333333334" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="495.0" y="292.5" width="42" height="137.5" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="662.6" y="340.41666666666663" width="42" height="89.58333333333337" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="830.1999999999999" y="363.33333333333337" width="42" height="66.66666666666663" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="203.8" y="209.16666666666666" width="42" height="220.83333333333334" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="371.4" y="215.41666666666666" width="42" height="214.58333333333334" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="539.0" y="300.8333333333333" width="42" height="129.16666666666669" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="706.6" y="338.33333333333337" width="42" height="91.66666666666663" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="874.1999999999999" y="339.58333333333337" width="42" height="90.41666666666663" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="40" y="515" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Percentage change in values (2015–2016)</text>
+<rect x="40" y="534" width="920" height="48" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<text x="54" y="564" font-size="16" fill="white" text-anchor="start" font-weight="700">Product category</text>
+<text x="805.0" y="564" font-size="16" fill="white" text-anchor="middle" font-weight="700">Change</text>
+<rect x="40" y="582" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="612" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Petroleum products</text>
+<text x="805.0" y="612" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">+3%</text>
+<rect x="40" y="630" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="660" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Engineered goods</text>
+<text x="805.0" y="660" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">+8.5%</text>
+<rect x="40" y="678" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="708" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Gems and jewellery</text>
+<text x="805.0" y="708" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">−5.18%</text>
+<rect x="40" y="726" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="756" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Agricultural products</text>
+<text x="805.0" y="756" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">+0.81%</text>
+<rect x="40" y="774" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="804" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Textiles</text>
+<text x="805.0" y="804" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">+15.24%</text></svg>

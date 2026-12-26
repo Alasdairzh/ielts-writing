@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="925" viewBox="0 0 1000 925" font-family="DejaVu Sans, sans-serif"><title>Marriage and divorce in the USA</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="925" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Marriage and divorce in the USA</text>
+<text x="40" y="115" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Number of marriages and divorces, 1970–2000</text>
+<text x="42" y="154" font-size="17" fill="#17344e" text-anchor="start" font-weight="400">Millions</text>
+<rect x="558" y="137" width="19" height="19" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="597" y="153" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Marriages</text>
+<rect x="759" y="137" width="19" height="19" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="798" y="153" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Divorces</text>
+<text x="109" y="436.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">0.0</text>
+<path d="M120 430.0H958" fill="none" stroke="#17344e" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="394.33333333333337" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">0.5</text>
+<path d="M120 388.33333333333337H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="352.66666666666663" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">1.0</text>
+<path d="M120 346.66666666666663H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="311.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">1.5</text>
+<path d="M120 305.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="269.3333333333333" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">2.0</text>
+<path d="M120 263.3333333333333H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="227.66666666666666" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">2.5</text>
+<path d="M120 221.66666666666666H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="186.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">3.0</text>
+<path d="M120 180.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="224.75" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1970</text>
+<text x="434.25" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1980</text>
+<text x="643.75" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1990</text>
+<text x="853.25" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2000</text>
+<rect x="180.75" y="221.66666666666666" width="42" height="208.33333333333334" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="390.25" y="221.66666666666666" width="42" height="208.33333333333334" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="599.75" y="238.33333333333334" width="42" height="191.66666666666666" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="809.25" y="263.3333333333333" width="42" height="166.66666666666669" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="224.75" y="346.66666666666663" width="42" height="83.33333333333337" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="434.25" y="313.33333333333337" width="42" height="116.66666666666663" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="643.75" y="338.33333333333337" width="42" height="91.66666666666663" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="853.25" y="346.66666666666663" width="42" height="83.33333333333337" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="40" y="519" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Marital status of adult Americans, 1970 and 2000</text>
+<text x="42" y="558" font-size="17" fill="#17344e" text-anchor="start" font-weight="400">Percentage of adults</text>
+<rect x="558" y="541" width="19" height="19" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="597" y="557" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">1970</text>
+<rect x="759" y="541" width="19" height="19" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="798" y="557" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">2000</text>
+<text x="109" y="840.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">0</text>
+<path d="M120 834.0H958" fill="none" stroke="#17344e" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="808.75" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">10</text>
+<path d="M120 802.75H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="777.5" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">20</text>
+<path d="M120 771.5H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="746.25" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">30</text>
+<path d="M120 740.25H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="715.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">40</text>
+<path d="M120 709.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="683.75" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">50</text>
+<path d="M120 677.75H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="652.5" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">60</text>
+<path d="M120 646.5H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="621.25" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">70</text>
+<path d="M120 615.25H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="590.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">80</text>
+<path d="M120 584.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="224.75" y="859" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Never</text>
+<text x="224.75" y="879" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">married</text>
+<text x="434.25" y="859" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Married</text>
+<text x="643.75" y="859" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Widowed</text>
+<text x="853.25" y="859" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">Divorced</text>
+<rect x="180.75" y="787.125" width="42" height="46.875" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="390.25" y="615.25" width="42" height="218.75" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="599.75" y="812.125" width="42" height="21.875" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="809.25" y="827.75" width="42" height="6.25" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="224.75" y="771.5" width="42" height="62.5" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="434.25" y="649.625" width="42" height="184.375" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="643.75" y="818.375" width="42" height="15.625" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/>
+<rect x="853.25" y="809.0" width="42" height="25.0" rx="0" fill="#315ea5" stroke="none" stroke-width="2"/></svg>

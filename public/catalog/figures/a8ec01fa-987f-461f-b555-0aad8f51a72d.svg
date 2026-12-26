@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="888" viewBox="0 0 1000 888" font-family="DejaVu Sans, sans-serif"><title>Japanese tourism</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="888" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Japanese tourism</text>
+<text x="40" y="115" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Japanese tourists travelling abroad</text>
+<text x="42" y="154" font-size="17" fill="#17344e" text-anchor="start" font-weight="400">Millions</text>
+<rect x="759" y="137" width="19" height="19" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="798" y="153" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Tourists</text>
+<text x="109" y="436.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">0</text>
+<path d="M120 430.0H958" fill="none" stroke="#17344e" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="408.22222222222223" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">2</text>
+<path d="M120 402.22222222222223H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="380.44444444444446" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">4</text>
+<path d="M120 374.44444444444446H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="352.66666666666663" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">6</text>
+<path d="M120 346.66666666666663H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="324.8888888888889" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">8</text>
+<path d="M120 318.8888888888889H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="297.1111111111111" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">10</text>
+<path d="M120 291.1111111111111H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="269.3333333333333" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">12</text>
+<path d="M120 263.3333333333333H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="241.55555555555554" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">14</text>
+<path d="M120 235.55555555555554H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="213.77777777777777" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">16</text>
+<path d="M120 207.77777777777777H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="186.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">18</text>
+<path d="M120 180.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="158.0909090909091" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1985</text>
+<text x="234.27272727272728" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1986</text>
+<text x="310.4545454545455" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1987</text>
+<text x="386.6363636363636" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1988</text>
+<text x="462.81818181818187" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1989</text>
+<text x="539.0" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1990</text>
+<text x="615.1818181818182" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1991</text>
+<text x="691.3636363636364" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1992</text>
+<text x="767.5454545454546" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1993</text>
+<text x="843.7272727272727" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1994</text>
+<text x="919.909090909091" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1995</text>
+<rect x="136.0909090909091" y="361.94444444444446" width="42" height="68.05555555555554" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="212.27272727272728" y="353.6111111111111" width="42" height="76.38888888888891" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="288.4545454545455" y="332.77777777777777" width="42" height="97.22222222222223" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="364.6363636363636" y="311.94444444444446" width="42" height="118.05555555555554" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="440.81818181818187" y="298.05555555555554" width="42" height="131.94444444444446" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="517.0" y="277.22222222222223" width="42" height="152.77777777777777" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="593.1818181818182" y="280.0" width="42" height="150.0" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="669.3636363636364" y="266.1111111111111" width="42" height="163.8888888888889" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="745.5454545454546" y="263.3333333333333" width="42" height="166.66666666666669" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="821.7272727272727" y="242.5" width="42" height="187.5" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<rect x="897.909090909091" y="216.11111111111111" width="42" height="213.88888888888889" rx="0" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="40" y="510" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Australia’s share of Japan’s tourist market</text>
+<text x="42" y="549" font-size="17" fill="#17344e" text-anchor="start" font-weight="400">Percentage travelling to Australia</text>
+<path d="M759 542h33" fill="none" stroke="#007873" stroke-width="4" stroke-linejoin="round" />
+<text x="798" y="548" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Share (%)</text>
+<text x="109" y="831.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">0</text>
+<path d="M120 825.0H958" fill="none" stroke="#17344e" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="795.2857142857142" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">1</text>
+<path d="M120 789.2857142857142H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="759.5714285714286" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">2</text>
+<path d="M120 753.5714285714286H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="723.8571428571429" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">3</text>
+<path d="M120 717.8571428571429H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="688.1428571428571" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">4</text>
+<path d="M120 682.1428571428571H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="652.4285714285714" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">5</text>
+<path d="M120 646.4285714285714H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="616.7142857142857" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">6</text>
+<path d="M120 610.7142857142857H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="581.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">7</text>
+<path d="M120 575.0H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="120.0" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1985</text>
+<text x="213.11111111111111" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1986</text>
+<text x="306.22222222222223" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1987</text>
+<text x="399.33333333333337" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1988</text>
+<text x="492.44444444444446" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1989</text>
+<text x="585.5555555555555" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1990</text>
+<text x="678.6666666666667" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1991</text>
+<text x="771.7777777777778" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1992</text>
+<text x="864.8888888888889" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1993</text>
+<text x="958.0" y="850" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1994</text>
+<path d="M120.0 753.5714285714286 L213.11111111111111 717.8571428571429 L306.22222222222223 682.1428571428571 L399.33333333333337 653.5714285714286 L492.44444444444446 675.0 L585.5555555555555 653.5714285714286 L678.6666666666667 639.2857142857142 L771.7777777777778 625.0 L864.8888888888889 603.5714285714286 L958.0 610.7142857142857" fill="none" stroke="#007873" stroke-width="4" stroke-linejoin="round" /></svg>

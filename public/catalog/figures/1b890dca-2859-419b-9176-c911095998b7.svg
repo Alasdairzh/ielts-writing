@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="823" viewBox="0 0 1000 823" font-family="DejaVu Sans, sans-serif"><title>Cement and concrete production</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="823" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Cement and concrete production</text>
+<text x="40" y="120" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Cement production</text>
+<text x="733" y="120" font-size="22" fill="#007873" text-anchor="middle" font-weight="700">Concrete production</text>
+<path d="M490 93V790" fill="none" stroke="#d9eae8" stroke-width="3" stroke-linejoin="round" />
+<rect x="35.0" y="152.0" width="192" height="60" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="131" y="188.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Limestone</text>
+<rect x="269.0" y="152.0" width="192" height="60" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="365" y="188.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Clay</text>
+<rect x="150.0" y="249.0" width="192" height="60" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="246" y="285.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Crusher</text>
+<rect x="150.0" y="350.0" width="192" height="60" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="246" y="386.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Mixer</text>
+<rect x="150.0" y="552.0" width="192" height="60" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="246" y="588.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Grinder</text>
+<rect x="150.0" y="653.0" width="192" height="60" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="246" y="689.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Cement</text>
+<rect x="150.0" y="744.0" width="192" height="60" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="246" y="780.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Bags</text>
+<rect x="523.0" y="152.0" width="192" height="60" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="619" y="188.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Cement • 15%</text>
+<rect x="755.0" y="152.0" width="192" height="60" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="851" y="188.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Water • 10%</text>
+<rect x="523.0" y="274.0" width="192" height="60" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="619" y="310.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Sand • 25%</text>
+<rect x="755.0" y="274.0" width="192" height="60" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="851" y="310.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Gravel* • 50%</text>
+<rect x="639.0" y="653.0" width="192" height="60" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="735" y="689.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Concrete</text>
+<path d="M131 213L200 247" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M365 213L292 247" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M246 310V348" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M316 411V429" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M172 537V548" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M246 613V651" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M246 714V742" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M50 518H133" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M619 213L731 330V504" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M851 213L741 330V504" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M619 335L665 504" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M851 335L805 504" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M735 617V651" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="316" y="335" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Powder</text>
+<text x="78" y="501" font-size="17" fill="#17344e" text-anchor="middle" font-weight="400">Heat</text>
+<g transform="translate(246 481) rotate(-17)">
+<rect x="-112" y="-24" width="224" height="48" rx="16" fill="#d9eae8" stroke="#17344e" stroke-width="2"/>
+<text x="0" y="6" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Rotating heater</text>
+</g>
+<path d="M246 411H316" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" />
+<path d="M172 550H246" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" />
+<path d="M631 500L616 571Q735 611 854 571L839 500" fill="#d9eae8" stroke="#17344e" stroke-width="3" stroke-linejoin="round" />
+<text x="735" y="548" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Concrete mixer</text>
+<path d="M615 586Q735 643 855 586" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="735" y="770" font-size="18" fill="#17344e" text-anchor="middle" font-weight="400">* Gravel = small stones</text></svg>

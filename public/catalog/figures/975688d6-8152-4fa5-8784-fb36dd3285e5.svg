@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="784" viewBox="0 0 1000 784" font-family="DejaVu Sans, sans-serif"><title>Biofuel production • How ethanol is made</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="784" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Biofuel production • How ethanol is made</text>
+<rect x="64.0" y="98.0" width="212" height="72" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="170" y="140.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Sunlight + CO₂</text>
+<rect x="64.0" y="232.0" width="212" height="72" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="170" y="263.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Plants and trees</text>
+<text x="170" y="285.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">grow</text>
+<rect x="357.0" y="232.0" width="212" height="72" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="463" y="263.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Mechanical</text>
+<text x="463" y="285.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">harvesting</text>
+<rect x="653.0" y="232.0" width="212" height="72" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="759" y="263.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Pre-processing</text>
+<text x="759" y="285.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">into fragments</text>
+<rect x="653.0" y="374.0" width="212" height="72" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="759" y="416.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Cellulose</text>
+<rect x="357.0" y="374.0" width="212" height="72" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="463" y="416.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Processing</text>
+<rect x="64.0" y="374.0" width="212" height="72" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="170" y="416.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Sugars</text>
+<rect x="64.0" y="517.0" width="212" height="72" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="170" y="559.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Microbes added</text>
+<rect x="357.0" y="517.0" width="212" height="72" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="463" y="559.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Ethanol</text>
+<rect x="653.0" y="473.0" width="212" height="72" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="759" y="515.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Car</text>
+<rect x="653.0" y="569.0" width="212" height="72" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="759" y="611.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Truck</text>
+<rect x="653.0" y="665.0" width="212" height="72" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="759" y="707.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Aircraft</text>
+<path d="M170 171V230" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M277 268H355" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M570 268H651" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M759 305V372" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M652 410H571" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M356 410H278" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M170 447V515" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M277 553H355" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M570 553L651 509" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M570 553L651 605" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M570 553L651 701" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M866 701H937V133H278" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M866 605H937" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M866 509H937" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M866 268H937" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="580" y="116" font-size="19" fill="#007873" text-anchor="middle" font-weight="700">Carbon dioxide returned to the cycle</text></svg>

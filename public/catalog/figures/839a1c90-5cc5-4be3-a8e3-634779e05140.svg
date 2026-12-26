@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="755" viewBox="0 0 1000 755" font-family="DejaVu Sans, sans-serif"><title>Land degradation</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="755" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Land degradation</text>
+<text x="40" y="112" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Causes of worldwide land degradation</text>
+<path d="M246 280L246.0 137.0A143 143 0 0 1 382.001081830207 324.18943019561743Z" fill="#007873" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="198.0" width="21" height="21" rx="4" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="475" y="215.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Deforestation</text>
+<text x="950" y="215.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">30%</text>
+<path d="M246 280L382.001081830207 324.18943019561743A143 143 0 0 1 177.10922460345475 405.3118552462725Z" fill="#315ea5" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="246.0" width="21" height="21" rx="4" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="475" y="263.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Over-cultivation</text>
+<text x="950" y="263.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">28%</text>
+<path d="M246 280L177.10922460345475 405.3118552462725A143 143 0 0 1 185.11356130619458 150.60973149735923Z" fill="#ba4925" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="294.0" width="21" height="21" rx="4" fill="#ba4925" stroke="none" stroke-width="2"/>
+<text x="475" y="311.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Over-grazing</text>
+<text x="950" y="311.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">35%</text>
+<path d="M246 280L185.11356130619458 150.60973149735923A143 143 0 0 1 245.99999999999997 137.0Z" fill="#f4ba50" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="342.0" width="21" height="21" rx="4" fill="#f4ba50" stroke="none" stroke-width="2"/>
+<text x="475" y="359.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Other</text>
+<text x="950" y="359.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">7%</text>
+<text x="40" y="463" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Causes of land degradation by region (% of land degraded)</text>
+<rect x="40" y="482" width="920" height="48" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<text x="54" y="512" font-size="16" fill="white" text-anchor="start" font-weight="700">Region</text>
+<text x="338.0" y="512" font-size="16" fill="white" text-anchor="middle" font-weight="700">Deforestation</text>
+<text x="530.0" y="512" font-size="16" fill="white" text-anchor="middle" font-weight="700">Over-cultivation</text>
+<text x="719.5" y="512" font-size="16" fill="white" text-anchor="middle" font-weight="700">Over-grazing</text>
+<text x="885.0" y="512" font-size="16" fill="white" text-anchor="middle" font-weight="700">Total</text>
+<rect x="40" y="530" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="560" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">North America</text>
+<text x="338.0" y="560" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">0.2</text>
+<text x="530.0" y="560" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">3.3</text>
+<text x="719.5" y="560" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1.5</text>
+<text x="885.0" y="560" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">5%</text>
+<rect x="40" y="578" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="608" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Europe</text>
+<text x="338.0" y="608" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">9.8</text>
+<text x="530.0" y="608" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">7.7</text>
+<text x="719.5" y="608" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">5.5</text>
+<text x="885.0" y="608" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">23%</text>
+<rect x="40" y="626" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="656" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Oceania*</text>
+<text x="338.0" y="656" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1.7</text>
+<text x="530.0" y="656" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">0</text>
+<text x="719.5" y="656" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">11.3</text>
+<text x="885.0" y="656" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">13%</text>
+<text x="40" y="715" font-size="17" fill="#17344e" text-anchor="start" font-weight="400">* Oceania includes Australia, New Zealand and other islands in the South Pacific.</text></svg>

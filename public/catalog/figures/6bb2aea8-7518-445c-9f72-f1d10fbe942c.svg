@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="820" viewBox="0 0 1000 820" font-family="DejaVu Sans, sans-serif"><title>Library survey</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="820" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Library survey</text>
+<text x="40" y="112" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Categories of library users</text>
+<path d="M246 280L246.0 137.0A143 143 0 0 1 298.641811033909 412.9580374820199Z" fill="#007873" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="174.0" width="21" height="21" rx="4" fill="#007873" stroke="none" stroke-width="2"/>
+<text x="475" y="191.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Full-time undergraduate</text>
+<text x="950" y="191.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">44%</text>
+<path d="M246 280L298.641811033909 412.9580374820199A143 143 0 0 1 113.04196251798007 332.641811033909Z" fill="#315ea5" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="222.0" width="21" height="21" rx="4" fill="#315ea5" stroke="none" stroke-width="2"/>
+<text x="475" y="239.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Full-time postgraduate</text>
+<text x="950" y="239.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">25%</text>
+<path d="M246 280L113.04196251798007 332.641811033909A143 143 0 0 1 130.3105698043825 195.94670892217636Z" fill="#ba4925" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="270.0" width="21" height="21" rx="4" fill="#ba4925" stroke="none" stroke-width="2"/>
+<text x="475" y="287.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Part-time postgraduate</text>
+<text x="950" y="287.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">16%</text>
+<path d="M246 280L130.3105698043825 195.94670892217636A143 143 0 0 1 185.11356130619458 150.60973149735923Z" fill="#f4ba50" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="318.0" width="21" height="21" rx="4" fill="#f4ba50" stroke="none" stroke-width="2"/>
+<text x="475" y="335.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Distance learning (all courses)</text>
+<text x="950" y="335.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">8%</text>
+<path d="M246 280L185.11356130619458 150.60973149735923A143 143 0 0 1 245.99999999999997 137.0Z" fill="#865da1" stroke="white" stroke-width="2" stroke-linejoin="round" />
+<rect x="440" y="366.0" width="21" height="21" rx="4" fill="#865da1" stroke="none" stroke-width="2"/>
+<text x="475" y="383.0" font-size="18" fill="#17344e" text-anchor="start" font-weight="400">Academic staff</text>
+<text x="950" y="383.0" font-size="19" fill="#17344e" text-anchor="end" font-weight="700">7%</text>
+<text x="40" y="469" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Library user satisfaction (%)</text>
+<rect x="40" y="488" width="920" height="48" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<text x="54" y="518" font-size="16" fill="white" text-anchor="start" font-weight="700">Service</text>
+<text x="460.5" y="518" font-size="16" fill="white" text-anchor="middle" font-weight="700">Very satisfied</text>
+<text x="661.5" y="518" font-size="16" fill="white" text-anchor="middle" font-weight="700">Fairly satisfied</text>
+<text x="862.5" y="518" font-size="16" fill="white" text-anchor="middle" font-weight="700">Not satisfied</text>
+<rect x="40" y="536" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="566" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Library opening hours</text>
+<text x="460.5" y="566" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">65</text>
+<text x="661.5" y="566" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">35</text>
+<text x="862.5" y="566" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">0</text>
+<rect x="40" y="584" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="614" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Helpfulness of staff</text>
+<text x="460.5" y="614" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">95</text>
+<text x="661.5" y="614" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">5</text>
+<text x="862.5" y="614" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">0</text>
+<rect x="40" y="632" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="662" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Availability of books</text>
+<text x="460.5" y="662" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">50</text>
+<text x="661.5" y="662" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">40</text>
+<text x="862.5" y="662" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">10</text>
+<rect x="40" y="680" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="710" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Availability of journals</text>
+<text x="460.5" y="710" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">45</text>
+<text x="661.5" y="710" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">35</text>
+<text x="862.5" y="710" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">20</text>
+<rect x="40" y="728" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="758" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Reliability of wi-fi</text>
+<text x="460.5" y="758" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">48</text>
+<text x="661.5" y="758" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">33</text>
+<text x="862.5" y="758" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">19</text></svg>

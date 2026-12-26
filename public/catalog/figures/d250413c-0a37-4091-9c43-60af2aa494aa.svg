@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="655" viewBox="0 0 1000 655" font-family="DejaVu Sans, sans-serif"><title>Preparing a weather forecast</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="655" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Preparing a weather forecast</text>
+<text x="121" y="119" font-size="18" fill="#007873" text-anchor="middle" font-weight="700">Incoming</text>
+<text x="121" y="141" font-size="18" fill="#007873" text-anchor="middle" font-weight="700">information</text>
+<text x="372" y="119" font-size="18" fill="#007873" text-anchor="middle" font-weight="700">Analysis and</text>
+<text x="372" y="141" font-size="18" fill="#007873" text-anchor="middle" font-weight="700">forecasting</text>
+<text x="623" y="119" font-size="18" fill="#007873" text-anchor="middle" font-weight="700">Preparing the</text>
+<text x="623" y="141" font-size="18" fill="#007873" text-anchor="middle" font-weight="700">broadcast</text>
+<text x="874" y="119" font-size="18" fill="#007873" text-anchor="middle" font-weight="700">Broadcast</text>
+<rect x="23.5" y="176.0" width="195" height="90" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="121" y="227.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Satellite</text>
+<rect x="23.5" y="350.0" width="195" height="90" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="121" y="401.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Radar</text>
+<rect x="23.5" y="524.0" width="195" height="90" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="121" y="575.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Drifting buoy</text>
+<rect x="274.5" y="176.0" width="195" height="90" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="372" y="227.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Satellite photo</text>
+<rect x="274.5" y="350.0" width="195" height="90" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="372" y="401.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Radar screen</text>
+<rect x="274.5" y="524.0" width="195" height="90" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="372" y="575.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Synoptic chart</text>
+<rect x="776.5" y="176.0" width="195" height="90" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="874" y="227.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">TV newsreader</text>
+<rect x="776.5" y="350.0" width="195" height="90" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="874" y="401.0" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Radio</text>
+<rect x="776.5" y="524.0" width="195" height="90" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="874" y="564.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">Recorded phone</text>
+<text x="874" y="585.5" font-size="17" fill="#17344e" text-anchor="middle" font-weight="700">announcement</text>
+<rect x="531.5" y="350.0" width="183" height="90" rx="12" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="623" y="401.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Computer</text>
+<path d="M220 221H273" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M220 395H273" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M220 569H273" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M121 267V309H244V538H273" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M121 441V497H228V552H273" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M471 221L556 348" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M471 395H529" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M471 569L556 442" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M690 348L775 221" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M716 395H775" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M690 442L775 569" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/></svg>

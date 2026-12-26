@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="DejaVu Sans, sans-serif"><title>The life cycle of salmon</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="620" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">The life cycle of salmon</text>
+<rect x="308.0" y="105.0" width="384" height="116" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="500" y="147.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Upper river • slow moving</text>
+<text x="500" y="169.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Eggs among reeds and small stones</text>
+<text x="500" y="191.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Approx. 5–6 months</text>
+<rect x="26.0" y="345.0" width="384" height="116" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="218" y="398.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Lower river • fast flowing</text>
+<text x="218" y="420.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Approx. 4 years</text>
+<rect x="590.0" y="345.0" width="384" height="116" rx="12" fill="#d9eae8" stroke="none" stroke-width="2"/>
+<text x="782" y="398.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Open sea</text>
+<text x="782" y="420.0" font-size="18" fill="#17344e" text-anchor="middle" font-weight="700">Approx. 5 years</text>
+<path d="M323 223L218 343" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M412 403H588" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M782 343L677 223" fill="none" stroke="#17344e" stroke-width="3" stroke-linejoin="round" marker-end="url(#arr)"/>
+<text x="146" y="255" font-size="20" fill="#17344e" text-anchor="middle" font-weight="700">1   Fry</text>
+<text x="146" y="279" font-size="20" fill="#17344e" text-anchor="middle" font-weight="700">3–8 cm</text>
+<text x="500" y="466" font-size="20" fill="#17344e" text-anchor="middle" font-weight="700">2   Smolt</text>
+<text x="500" y="490" font-size="20" fill="#17344e" text-anchor="middle" font-weight="700">12–15 cm</text>
+<text x="858" y="255" font-size="20" fill="#17344e" text-anchor="middle" font-weight="700">3   Adult salmon</text>
+<text x="858" y="279" font-size="20" fill="#17344e" text-anchor="middle" font-weight="700">70–76 cm</text>
+<g transform="translate(148 535) scale(0.45)">
+<path d="M-65 0Q-16 -35 40 -4L70 -19L65 0L70 19L40 4Q-16 35 -65 0Z" fill="#007873" stroke="#007873" stroke-width="2" stroke-linejoin="round" />
+<circle cx="-41" cy="-3" r="3" fill="white"/>
+</g>
+<g transform="translate(500 535) scale(0.7)">
+<path d="M-65 0Q-16 -35 40 -4L70 -19L65 0L70 19L40 4Q-16 35 -65 0Z" fill="#007873" stroke="#007873" stroke-width="2" stroke-linejoin="round" />
+<circle cx="-41" cy="-3" r="3" fill="white"/>
+</g>
+<g transform="translate(855 535) scale(1.15)">
+<path d="M-65 0Q-16 -35 40 -4L70 -19L65 0L70 19L40 4Q-16 35 -65 0Z" fill="#007873" stroke="#007873" stroke-width="2" stroke-linejoin="round" />
+<circle cx="-41" cy="-3" r="3" fill="white"/>
+</g></svg>

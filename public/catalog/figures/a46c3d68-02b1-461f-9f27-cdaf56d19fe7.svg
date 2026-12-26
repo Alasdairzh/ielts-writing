@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="730" viewBox="0 0 1000 730" font-family="DejaVu Sans, sans-serif"><title>Water use around the world</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="730" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">Water use around the world</text>
+<text x="40" y="115" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Global water use by sector</text>
+<text x="42" y="154" font-size="17" fill="#17344e" text-anchor="start" font-weight="400">km³</text>
+<path d="M357 147h33" fill="none" stroke="#007873" stroke-width="4" stroke-linejoin="round" />
+<text x="396" y="153" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Agriculture</text>
+<path d="M558 147h33" fill="none" stroke="#315ea5" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 5" />
+<text x="597" y="153" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Industrial use</text>
+<path d="M759 147h33" fill="none" stroke="#ba4925" stroke-width="4" stroke-linejoin="round" stroke-dasharray="3 4" />
+<text x="798" y="153" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Domestic use</text>
+<text x="109" y="436.0" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">0</text>
+<path d="M120 430.0H958" fill="none" stroke="#17344e" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="364.57142857142856" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">1,000</text>
+<path d="M120 358.57142857142856H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="293.1428571428571" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">2,000</text>
+<path d="M120 287.1428571428571H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="109" y="221.71428571428572" font-size="16" fill="#17344e" text-anchor="end" font-weight="400">3,000</text>
+<path d="M120 215.71428571428572H958" fill="none" stroke="#d9eae8" stroke-width="1.5" stroke-linejoin="round" />
+<text x="120.0" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1900</text>
+<text x="203.8" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1910</text>
+<text x="287.6" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1920</text>
+<text x="371.4" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1930</text>
+<text x="455.2" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1940</text>
+<text x="539.0" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1950</text>
+<text x="622.8" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1960</text>
+<text x="706.6" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1970</text>
+<text x="790.4" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1980</text>
+<text x="874.1999999999999" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">1990</text>
+<text x="958.0" y="455" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">2000</text>
+<path d="M120.0 394.2857142857143 L203.8 389.2857142857143 L287.6 382.8571428571429 L371.4 375.7142857142857 L455.2 368.57142857142856 L539.0 354.2857142857143 L622.8 327.8571428571429 L706.6 308.57142857142856 L790.4 280.0 L874.1999999999999 250.0 L958.0 215.71428571428572" fill="none" stroke="#007873" stroke-width="4" stroke-linejoin="round" />
+<path d="M120.0 426.42857142857144 L203.8 425.3571428571429 L287.6 424.2857142857143 L371.4 423.2142857142857 L455.2 421.7857142857143 L539.0 418.57142857142856 L622.8 407.8571428571429 L706.6 397.1428571428571 L790.4 383.57142857142856 L874.1999999999999 365.7142857142857 L958.0 344.2857142857143" fill="none" stroke="#315ea5" stroke-width="4" stroke-linejoin="round" stroke-dasharray="10 5" />
+<path d="M120.0 428.57142857142856 L203.8 428.2142857142857 L287.6 427.8571428571429 L371.4 427.1428571428571 L455.2 426.7857142857143 L539.0 426.07142857142856 L622.8 424.2857142857143 L706.6 420.7142857142857 L790.4 415.7142857142857 L874.1999999999999 409.2857142857143 L958.0 402.8571428571429" fill="none" stroke="#ba4925" stroke-width="4" stroke-linejoin="round" stroke-dasharray="3 4" />
+<text x="40" y="505" font-size="22" fill="#007873" text-anchor="start" font-weight="700">Water consumption in Brazil and Congo in 2000</text>
+<rect x="40" y="524" width="920" height="48" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<text x="54" y="554" font-size="16" fill="white" text-anchor="start" font-weight="700">Country</text>
+<text x="425.0" y="554" font-size="16" fill="white" text-anchor="middle" font-weight="700">Population</text>
+<text x="590.0" y="554" font-size="16" fill="white" text-anchor="middle" font-weight="700">Irrigated land</text>
+<text x="820.0" y="554" font-size="16" fill="white" text-anchor="middle" font-weight="700">Consumption per person</text>
+<rect x="40" y="572" width="920" height="48" rx="0" fill="#f9fbfc" stroke="none" stroke-width="2"/>
+<text x="54" y="602" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Brazil</text>
+<text x="425.0" y="602" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">176 million</text>
+<text x="590.0" y="602" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">26,500 km²</text>
+<text x="820.0" y="602" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">359 m³</text>
+<rect x="40" y="620" width="920" height="48" rx="0" fill="#eef4f7" stroke="none" stroke-width="2"/>
+<text x="54" y="650" font-size="16" fill="#17344e" text-anchor="start" font-weight="400">Democratic Republic of Congo</text>
+<text x="425.0" y="650" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">5.2 million</text>
+<text x="590.0" y="650" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">100 km²</text>
+<text x="820.0" y="650" font-size="16" fill="#17344e" text-anchor="middle" font-weight="400">8 m³</text></svg>

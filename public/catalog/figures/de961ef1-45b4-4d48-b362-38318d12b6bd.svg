@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1360" viewBox="0 0 1000 1360" font-family="DejaVu Sans, sans-serif"><title>College café</title><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#17344e"/></marker></defs>
+<rect x="0" y="0" width="1000" height="1360" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1000" height="70" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="10" height="70" rx="0" fill="#52d4bc" stroke="none" stroke-width="2"/>
+<text x="30" y="46" font-size="28" fill="white" text-anchor="start" font-weight="700">College café</text>
+<g transform="translate(60 98) scale(2.1)">
+<rect x="1" y="1" width="177" height="89" rx="0" fill="white" stroke="#17344e" stroke-width="2"/>
+<path d="M1 52H27V25H151V90" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<text x="88" y="17" font-size="11" fill="#17344e" text-anchor="middle" font-weight="700">Kitchen</text>
+<rect x="61" y="62" width="90" height="28" rx="0" fill="#d9eae8" stroke="#17344e" stroke-width="2"/>
+<text x="106.0" y="72.47" font-size="9" fill="#17344e" text-anchor="middle" font-weight="700">Serving area</text>
+<text x="106.0" y="85.47" font-size="9" fill="#17344e" text-anchor="middle" font-weight="700">All food &amp; drink</text>
+<rect x="1" y="90" width="409" height="155" rx="0" fill="#eef4f7" stroke="#17344e" stroke-width="2"/>
+<text x="298" y="53" font-size="14" fill="#17344e" text-anchor="middle" font-weight="700">Café before redesign</text>
+<rect x="178" y="90" width="64" height="65" rx="0" fill="white" stroke="#17344e" stroke-width="2"/>
+<text x="210.0" y="111.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Staff</text>
+<text x="210.0" y="125.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">dining</text>
+<text x="210.0" y="139.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">room</text>
+<rect x="242" y="90" width="64" height="65" rx="0" fill="white" stroke="#17344e" stroke-width="2"/>
+<text x="274.0" y="111.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Staff</text>
+<text x="274.0" y="125.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">dining</text>
+<text x="274.0" y="139.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">room</text>
+<text x="188" y="195" font-size="11" fill="#17344e" text-anchor="middle" font-weight="700">Tables and chairs</text>
+<rect x="320" y="218" width="90" height="27" rx="0" fill="white" stroke="#17344e" stroke-width="2"/>
+<text x="365.0" y="234.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Toilets</text>
+<rect x="385" y="167" width="25" height="24" rx="0" fill="#d9eae8" stroke="#17344e" stroke-width="2"/>
+<text x="397.5" y="182.3" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Bin</text>
+<path d="M15 90h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M15 90v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M187 155h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M187 155v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M251 155h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M251 155v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M385 218h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M385 218v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M410 106v29" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" />
+<path d="M410 106h11M410 135h11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+</g>
+<g transform="translate(60 658) scale(2.1)">
+<rect x="1" y="1" width="177" height="89" rx="0" fill="white" stroke="#17344e" stroke-width="2"/>
+<path d="M1 52H27V25H151V90" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<text x="88" y="17" font-size="11" fill="#17344e" text-anchor="middle" font-weight="700">Kitchen</text>
+<rect x="61" y="62" width="90" height="28" rx="0" fill="#d9eae8" stroke="#17344e" stroke-width="2"/>
+<text x="106.0" y="78.97" font-size="9" fill="#17344e" text-anchor="middle" font-weight="700">Hot meals</text>
+<rect x="1" y="90" width="409" height="155" rx="0" fill="#eef4f7" stroke="#17344e" stroke-width="2"/>
+<text x="298" y="53" font-size="14" fill="#17344e" text-anchor="middle" font-weight="700">Café today</text>
+<rect x="178" y="90" width="64" height="65" rx="0" fill="white" stroke="#17344e" stroke-width="2"/>
+<text x="210.0" y="118.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Takeaway</text>
+<text x="210.0" y="132.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">food</text>
+<rect x="242" y="90" width="64" height="65" rx="0" fill="white" stroke="#17344e" stroke-width="2"/>
+<text x="274.0" y="118.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Coffee</text>
+<text x="274.0" y="132.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">bar</text>
+<text x="188" y="195" font-size="11" fill="#17344e" text-anchor="middle" font-weight="700">Tables and chairs</text>
+<rect x="320" y="218" width="90" height="27" rx="0" fill="white" stroke="#17344e" stroke-width="2"/>
+<text x="365.0" y="234.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Toilets</text>
+<rect x="1" y="120" width="54" height="93" rx="0" fill="#d9eae8" stroke="#17344e" stroke-width="2"/>
+<text x="28.0" y="162.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">Salad</text>
+<text x="28.0" y="176.8" font-size="10" fill="#17344e" text-anchor="middle" font-weight="700">bar</text>
+<rect x="357" y="158" width="53" height="52" rx="0" fill="#d9eae8" stroke="#17344e" stroke-width="2"/>
+<text x="383.5" y="180.47" font-size="9" fill="#17344e" text-anchor="middle" font-weight="700">Recycling</text>
+<text x="383.5" y="193.47" font-size="9" fill="#17344e" text-anchor="middle" font-weight="700">bins</text>
+<rect x="1" y="245" width="48" height="70" rx="0" fill="#d9eae8" stroke="#17344e" stroke-width="2"/>
+<text x="25.0" y="282.64" font-size="8" fill="#17344e" text-anchor="middle" font-weight="700">Barbecue</text>
+<text x="204" y="291" font-size="11" fill="#17344e" text-anchor="middle" font-weight="700">Outdoor seating</text>
+<rect x="71" y="280" width="27" height="13" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<circle cx="75" cy="274" r="3" fill="#007873"/>
+<circle cx="75" cy="299" r="3" fill="#007873"/>
+<circle cx="84" cy="274" r="3" fill="#007873"/>
+<circle cx="84" cy="299" r="3" fill="#007873"/>
+<circle cx="93" cy="274" r="3" fill="#007873"/>
+<circle cx="93" cy="299" r="3" fill="#007873"/>
+<rect x="116" y="280" width="27" height="13" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<circle cx="120" cy="274" r="3" fill="#007873"/>
+<circle cx="120" cy="299" r="3" fill="#007873"/>
+<circle cx="129" cy="274" r="3" fill="#007873"/>
+<circle cx="129" cy="299" r="3" fill="#007873"/>
+<circle cx="138" cy="274" r="3" fill="#007873"/>
+<circle cx="138" cy="299" r="3" fill="#007873"/>
+<rect x="272" y="280" width="27" height="13" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<circle cx="276" cy="274" r="3" fill="#007873"/>
+<circle cx="276" cy="299" r="3" fill="#007873"/>
+<circle cx="285" cy="274" r="3" fill="#007873"/>
+<circle cx="285" cy="299" r="3" fill="#007873"/>
+<circle cx="294" cy="274" r="3" fill="#007873"/>
+<circle cx="294" cy="299" r="3" fill="#007873"/>
+<rect x="316" y="280" width="27" height="13" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<circle cx="320" cy="274" r="3" fill="#007873"/>
+<circle cx="320" cy="299" r="3" fill="#007873"/>
+<circle cx="329" cy="274" r="3" fill="#007873"/>
+<circle cx="329" cy="299" r="3" fill="#007873"/>
+<circle cx="338" cy="274" r="3" fill="#007873"/>
+<circle cx="338" cy="299" r="3" fill="#007873"/>
+<rect x="369" y="280" width="27" height="13" rx="0" fill="#17344e" stroke="none" stroke-width="2"/>
+<circle cx="373" cy="274" r="3" fill="#007873"/>
+<circle cx="373" cy="299" r="3" fill="#007873"/>
+<circle cx="382" cy="274" r="3" fill="#007873"/>
+<circle cx="382" cy="299" r="3" fill="#007873"/>
+<circle cx="391" cy="274" r="3" fill="#007873"/>
+<circle cx="391" cy="299" r="3" fill="#007873"/>
+<path d="M15 90h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M15 90v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M187 155h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M187 155v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M251 155h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M251 155v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M385 218h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M385 218v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M46 245h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M46 245v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M293 245h14" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" />
+<path d="M293 245v-11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+<path d="M410 106v29" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" />
+<path d="M410 106h11M410 135h11" fill="none" stroke="#17344e" stroke-width="1" stroke-linejoin="round" />
+</g></svg>

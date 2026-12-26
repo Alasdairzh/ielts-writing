@@ -1257,7 +1257,7 @@ function ModelEssayGenerator({
   </details>;
 }
 export const WriteWiseInteractiveMVP = () => {
-  const [page, setPage] = useState<Page>(()=>location.hash==="#vocabulary"?"vocabularyStudio":location.hash==="#cambridge" ? "library":"dashboard");
+  const [page, setPage] = useState<Page>(()=>["#vocabulary","#training"].includes(location.hash)?"vocabularyStudio":location.hash==="#cambridge" ? "library":"dashboard");
   const [exam, setExam] = useState<Exam>("Academic");
   const [task, setTask] = useState<Task>("Task 2");
   const [mode, setMode] = useState<"exam" | "practice">("exam");
@@ -1344,13 +1344,21 @@ export const WriteWiseInteractiveMVP = () => {
   const [templateTask1CategorySlug, setTemplateTask1CategorySlug] = useState("academic_line_graph");
   const [templateTask2CategorySlug, setTemplateTask2CategorySlug] = useState("task2_opinion");
   const [templateBand, setTemplateBand] = useState("7.0");
-  const [vocabTab, setVocabTab] = useState<"topics" | "dictionary" | "practice" | "myWords">("topics");
+  const [vocabTab, setVocabTab] = useState<"topics" | "dictionary" | "practice" | "myWords">(location.hash==="#training"?"practice":"topics");
   const [vocabTopicSlug, setVocabTopicSlug] = useState("全部");
   const [vocabEntryFilter, setVocabEntryFilter] = useState("全部");
   const [vocabSearch, setVocabSearch] = useState("");
   const [picked,setPicked]=useState<string[]>([])
   const [source,setSource]=useState("全部词汇")
   const [book,setBook]=useState("我的收藏")
+  const [stage,setStage]=useState<"gallery"|"setup">("gallery")
+  const [multi,setMulti]=useState(false)
+  const [origin,setOrigin]=useState("gallery")
+  const topOfStudio=()=>requestAnimationFrame(()=>window.scrollTo(0,0))
+  function gallery(){
+    setRound([]);setTopics([]);setMulti(false);setStage("gallery")
+    setVocabTab("practice");setPage("vocabularyStudio");topOfStudio()
+  }
   const [topics,setTopics]=useState<string[]>([])
   const [kind,setKind]=useState("全部")
   const [amount,setAmount]=useState("")
@@ -1775,17 +1783,19 @@ export const WriteWiseInteractiveMVP = () => {
   const toggleSavedVocabulary = (id: string) => setVocabSavedIds(old => old.includes(id) ? old.filter(item => item !== id) : [...old, id]);
   function remember(key:string,data:unknown){try{localStorage.setItem(key,JSON.stringify(data))}catch{setToast("存储空间不足，请勿关闭页面。")}}
   const showBook=(name:string)=>{setBook(name);setVocabTab("myWords")}
-  const chosen=(entry:VocabularyEntry,name:string)=>name==="我的收藏"?vocabSavedIds.includes(entry.id):name==="需要复习"?vocabWrongIds.includes(entry.id):name==="手选词单"?picked.includes(entry.id):name==="查词记录"?entry.topic_id==="dict":name.startsWith("写作进阶")?entry.subtopic===name:true
+  const chosen=(entry:VocabularyEntry,name:string)=>name==="我的收藏"?vocabSavedIds.includes(entry.id):name==="我的错词"?vocabWrongIds.includes(entry.id):name==="手选词单"?picked.includes(entry.id):name==="查词记录"?entry.topic_id==="dict":name.startsWith("写作进阶")?entry.subtopic===name:true
   const pool=vocabularyEntries.filter(e=>chosen(e,source)&&(!topics.length||topics.includes(e.topic_id))&&(kind==="全部"||e.entry_type===kind)&&(!filterWords||[e.term,e.meaning_zh,e.subtopic,e.definition_en,...(e.collocations||[])].some(s=>s?.toLowerCase().includes(filterWords.toLowerCase()))))
   const count=amount===""?pool.length:Number(amount)
   const validCount=count>=1&&Number.isInteger(count)&&count<=pool.length
-  function setup(name="全部词汇",topic=false,spell=false){
-    setSource(name);setTopics(topic&&selectedVocabTopic?[selectedVocabTopic.id]:[])
+  function setup(name="全部词汇",topic=false,spell=false,ids:string[]=[],fromBook=false){
+    setOrigin(fromBook?"book":topic?"topic":"gallery");setStage("setup");topOfStudio()
+    setSource(name);setTopics(topic&&selectedVocabTopic?[selectedVocabTopic.id]:ids)
     setKind(topic?vocabEntryFilter:"全部");setFilterWords(topic?vocabSearch.trim():"")
     setRound([]);setAmount("");setVocabTab("practice");setPage("vocabularyStudio")
     if(spell)setPracticeMode("看中文拼英文")
   }
   function beginWords(items:VocabularyEntry[],size=items.length){
+    topOfStudio()
     setRound(shuffle(items).slice(0,size));setMistakes([]);setIndex(0);setGrade(null);setAnswer("")
   }
   const current=round[index]
@@ -2195,9 +2205,9 @@ export const WriteWiseInteractiveMVP = () => {
         })}
       </div>
       <div className="flex flex-wrap gap-2">
-        <Button onClick={() => setup()}>自选背词训练</Button>
+        <Button onClick={() => gallery()}>自选背词训练</Button>
         <Button variant="secondary" onClick={() => setup("全部词汇",false,true)}>拼写训练</Button>
-        <Button variant="secondary" disabled={!vocabWrongIds.length} onClick={() => setup("需要复习")}>复习错词（{vocabWrongIds.length}）</Button>
+        <Button variant="secondary" disabled={!vocabWrongIds.length} onClick={() => setup("我的错词")}>复习错词（{vocabWrongIds.length}）</Button>
         <Button variant="secondary" disabled={!vocabSavedIds.length} onClick={() => setup("我的收藏")}>练习收藏（{vocabSavedIds.length}）</Button>
       </div>
     </Card>}
@@ -2640,7 +2650,7 @@ export const WriteWiseInteractiveMVP = () => {
   </>;
   const VocabularyStudio = () => {
     const typeLabel = (type: string) => type === "word" ? "核心单词" : type === "phrase" ? "词组搭配" : "高分句子";
-    const lists=["我的收藏","需要复习","手选词单","查词记录"]
+    const lists=["我的收藏","我的错词","手选词单","查词记录"]
     const list=vocabularyEntries.filter(e=>chosen(e,book))
     const row="flex flex-wrap items-center gap-2"
     const field="min-w-0 rounded-lg bg-white border border-slate-300 px-3 py-2.5 text-sm focus:border-blue-600"
@@ -2654,10 +2664,31 @@ export const WriteWiseInteractiveMVP = () => {
     </div>)
     const pairBlock=(title:string,items:Pair[])=><section className="border-t border-slate-200 py-5"><h3 className="mb-3 text-sm font-semibold text-slate-500">{title}</h3>{items.length?items.map(([a,b],i)=><div key={i} className="mb-2 grid gap-1 text-sm leading-6 sm:grid-cols-[minmax(160px,1fr)_2fr] sm:gap-6"><strong>{a}</strong><span className="text-slate-600">{b}</span></div>):<p className="text-sm text-slate-500">这个义项没有常用的直接对应词。</p>}</section>
     const match=found&&vocabularyEntries.find(e=>norm(e.term)===norm(found.term))
+    const sceneNames=["all","saved","wrong","task1-trends","task1-comparisons","task2-syntax","crime-law","education","environment","technology","health","government","society","work-economy","media","culture","transport","globalisation"]
+    const sections=vocabularyTopics.filter(t=>topics.includes(t.id))
+    const title=sections.length?sections.map(t=>t.name_zh).join("、"):source==="全部词汇"?"全部主题":source
+    function art(i:number,detail=false){
+      const cuts=[2,192,368,540,704,867,1024],r=Math.floor(i/3)
+      return <svg className="ww-scene" aria-hidden="true" viewBox={[i%3*512+2,cuts[r],507,cuts[r+1]-5-cuts[r]].join(" ")} preserveAspectRatio={detail&&![0,3,4,8,16].includes(i)?"xMaxYMid slice":"xMidYMid slice"}><image href="/word-scenes.webp" width="1536" height="1024"/></svg>
+    }
+    function cover(name:string,en:string,scene:number,n:number,id?:string){
+      const active=!!id&&multi&&topics.includes(id)
+      return <button key={name} type="button" className="ww-cover" aria-label={name+" · "+n+" 条"} aria-pressed={multi&&id?active:undefined}
+        onClick={()=>{
+          if(multi&&id){setTopics(old=>membership(old,id,!old.includes(id)));return}
+          setup(id||scene===0?"全部词汇":name,false,false,id?[id]:[])
+        }}>
+        {art(scene<0?0:scene)}
+        <span className="ww-caption"><em>{en}</em><strong>{name}</strong><small>{n} 条</small></span>
+        <span className="ww-go">{multi&&id?(active?"✓":"＋"):"↗"}</span>
+      </button>
+    }
     return <>
+{vocabTab!=="practice"&&<>
       <Heading title="主题词汇中心" subtitle="按话题积累写作表达，收藏生词，回看错题。"/>
-      <div className="mb-5 grid grid-cols-3 divide-x divide-slate-200 border-y border-slate-200 bg-white py-4">{["词汇与表达","我的收藏","需要复习"].map((name,i)=><button key={name} onClick={()=>{if(i)showBook(name);else{setVocabTab("topics");setVocabTopicSlug("全部")}}} className="px-2 text-left sm:px-6 hover:text-blue-700"><span className="text-sm">{name} →</span><strong className="mt-1 block text-2xl">{[vocabularyEntries.length,vocabSavedIds.length,vocabWrongIds.length][i]}</strong></button>)}</div>
-      <div className="mb-5 flex flex-wrap gap-2">{([{
+      <div className="mb-5 grid grid-cols-3 divide-x divide-slate-200 border-y border-slate-200 bg-white py-4">{["词汇与表达","我的收藏","我的错词"].map((name,i)=><button key={name} onClick={()=>{if(i)showBook(name);else{setVocabTab("topics");setVocabTopicSlug("全部")}}} className="px-2 text-left sm:px-6 hover:text-blue-700"><span className="text-sm">{name} →</span><strong className="mt-1 block text-2xl">{[vocabularyEntries.length,vocabSavedIds.length,vocabWrongIds.length][i]}</strong></button>)}</div>
+</>}
+<div className="ww-tabs">{([{
           id: "topics",
           label: "主题词库"
         }, {
@@ -2669,10 +2700,10 @@ export const WriteWiseInteractiveMVP = () => {
         }, {
           id: "myWords",
           label: "我的词汇"
-        }] as const).map(tab => <button key={tab.id} onClick={()=>{if(tab.id==="practice"&&vocabTab==="practice")setRound([]);setVocabTab(tab.id)}} className={"rounded-xl px-4 py-2.5 text-sm font-semibold " + (vocabTab === tab.id ? "bg-blue-600 text-white" : "border border-slate-200 bg-white text-slate-600")}>{tab.label}</button>)}</div>
+        }] as const).map(tab => <button key={tab.id} aria-current={vocabTab===tab.id?"page":undefined} onClick={()=>tab.id==="practice"?gallery():setVocabTab(tab.id)}>{tab.label}</button>)}</div>
       {catalogLoading ? <Card><p className="py-8 text-center text-sm text-slate-400">正在加载主题词库…</p></Card> : catalogError ? <Card><p className="text-sm text-rose-600">词库加载失败：{catalogError}</p></Card> : <>
       {vocabTab === "topics" && <>
-<div className={row+" mb-5"}><Button onClick={()=>setup()}>自选范围练习</Button><Button variant="secondary" onClick={()=>setup("手选词单")}>手选词单 · {picked.length}</Button><Button variant="secondary" onClick={()=>setup("写作进阶 02")}>写作进阶 02 · 新词与搭配</Button></div>
+<div className={row+" mb-5"}><Button onClick={()=>gallery()}>自选范围练习</Button><Button variant="secondary" onClick={()=>setup("手选词单")}>手选词单 · {picked.length}</Button><Button variant="secondary" onClick={()=>setup("写作进阶 02")}>写作进阶 02 · 新词与搭配</Button></div>
         {vocabTopicSlug === "全部" ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{vocabularyTopics.map(topic => {
               const count = vocabularyEntries.filter(entry => entry.topic_id === topic.id).length;
               return <button key={topic.id} onClick={() => {
@@ -2722,31 +2753,52 @@ searchDict(entry.term);
       </Card>}
       {vocabTab==="myWords"&&<Card>
         <div className={row}>{lists.map(name=><button key={name} className={chip(book===name)} onClick={()=>showBook(name)}>{name} · {vocabularyEntries.filter(e=>chosen(e,name)).length}</button>)}</div>
-        <div className="my-5 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-slate-500">{book==="需要复习"?"答错自动加入，再答对后移出。":"收藏、查词和错题记录保存在本机。手选词单仅本次有效。"}</p><Button disabled={!list.length} onClick={()=>setup(book)}>练习这组词</Button></div>
-        {list.length?showList(list,book==="需要复习"):<p className="py-8 text-center text-slate-500">{book==="需要复习"?"还没有错题，试试背词训练吧。":"这里还没有词条。"}</p>}
+        <div className="my-5 flex flex-wrap items-center justify-between gap-3"><p className="text-sm text-slate-500">{book==="我的错词"?"答错自动加入，再答对后移出。":"收藏、查词和错题记录保存在本机。手选词单仅本次有效。"}</p><Button disabled={!list.length} onClick={()=>setup(book,false,false,[],true)}>练习这组词</Button></div>
+        {list.length?showList(list,book==="我的错词"):<p className="py-8 text-center text-slate-500">{book==="我的错词"?"还没有错题，试试背词训练吧。":"这里还没有词条。"}</p>}
       </Card>}
-      {vocabTab==="practice"&&<Card>
-      {!round.length?<div className="max-w-5xl space-y-6">
-        <section><h2 className="mb-3 font-semibold">练哪些词</h2><div className={row}>{["全部词汇",...lists,"写作进阶 01","写作进阶 02"].map(name=><button key={name} onClick={()=>setSource(name)} aria-pressed={source===name} className={chip(source===name)}>{name}</button>)}</div></section>
-        <section><h2 className="mb-3 font-semibold">主题 <span className="text-xs font-normal text-slate-500">可多选</span></h2>
-        <div className={row}><button className={chip(!topics.length)} onClick={()=>setTopics([])}>全部主题</button>{vocabularyTopics.map(t=><button key={t.id} aria-pressed={topics.includes(t.id)} className={chip(topics.includes(t.id))} onClick={()=>setTopics(old=>membership(old,t.id,!old.includes(t.id)))}>{t.name_zh}</button>)}</div>
-        <div className={row+" mt-3"}><select aria-label="词条类型" value={kind} className={field} onChange={e=>setKind(e.target.value)}><option>全部</option><option value="word">单词</option><option value="phrase">词组</option><option value="sentence">句子</option></select><input placeholder="按关键词缩小范围" aria-label="练习关键词" className={field+" flex-1"} value={filterWords} onChange={e=>setFilterWords(e.target.value)}/></div></section>
-        <section><h2 className="mb-3 font-semibold">练习方式</h2><div className={row}>{["看中文选英文","看英文选中文","看中文拼英文"].map(m=><button key={m} className={chip(practiceMode===m)} onClick={()=>setPracticeMode(m)}>{m}</button>)}</div></section>
-        <section><h2 className="mb-3 font-semibold">随机抽题 · 可用 {pool.length} 条</h2>
-        <div className={row}><button className={chip(amount==="")} onClick={()=>setAmount("")}>全部</button>{[5,10,20,50].filter(n=>n<=pool.length).map(n=><button key={n} className={chip(amount===String(n))} onClick={()=>setAmount(String(n))}>{n} 题</button>)}
-        <input aria-label="自定义题数" type="number" placeholder="自定义题数" min={1} max={pool.length} className={field+" w-32"} value={amount} onChange={e=>setAmount(e.target.value)}/></div>
-        {!validCount&&<p className="mt-3 text-sm text-amber-800">{pool.length?"请输入 1 至 "+pool.length+" 的整数。":"当前范围没有词条，请切换词单或清除筛选。"}</p>}</section>
-        <div className={row}><Button disabled={!validCount} onClick={()=>beginWords(pool,count)}>开始练习{validCount?" · "+count+" 题":""}</Button><Button variant="ghost" onClick={()=>setup()}>清除筛选</Button></div>
-        <details><summary className="cursor-pointer text-sm text-blue-700">预览范围并手选词条（已选 {picked.length}）</summary>{showList(pool)}</details>
-      </div>:current?<div className="mx-auto max-w-2xl space-y-5">
-        <div className={row+" justify-between text-sm text-slate-600"}><span>{practiceMode}　{index+1} / {round.length}</span>{save(current)}<button onClick={()=>setRound([])}>重新选词</button></div>
+      {vocabTab==="practice"&&<>
+        {stage==="gallery"?<section className="ww-gallery">
+          <div className="flex items-center justify-between mb-4"><h2 className="font-bold text-2xl">选择主题</h2>
+          <button className="font-medium text-sm text-blue-700 py-2" onClick={()=>{setMulti(!multi);setTopics([])}}>{multi?"取消多选":"多选主题"}</button></div>
+          {!multi&&<div className="ww-grid mb-4">
+            {cover("全部主题","All topics",0,vocabularyEntries.length)}
+            {cover("我的收藏","Favourites",1,vocabularyEntries.filter(e=>chosen(e,"我的收藏")).length)}
+            {cover("我的错词","Review",2,vocabularyEntries.filter(e=>chosen(e,"我的错词")).length)}
+          </div>}
+          <div className="ww-grid">{vocabularyTopics.map(t=>cover(t.name_zh,t.name_en,sceneNames.indexOf(t.slug),vocabularyEntries.filter(e=>e.topic_id===t.id).length,t.id))}</div>
+          {multi?<div className="sticky bottom-2 bg-white border-t py-3 px-3 flex items-center justify-between"><span>已选 {topics.length} 个主题</span><Button disabled={!topics.length} onClick={()=>setup("全部词汇",false,false,topics)}>下一步 →</Button></div>:
+          <div className="flex gap-x-6 flex-wrap mt-5 border-t border-slate-200">{["手选词单","查词记录","写作进阶 01","写作进阶 02"].map(s=><button key={s} onClick={()=>setup(s)} className="py-3 text-sm text-slate-600 hover:text-blue-700">{s} · {vocabularyEntries.filter(e=>chosen(e,s)).length} →</button>)}</div>}
+        </section>:!round.length?<section className="ww-setup">
+          <button className="text-sm text-blue-700 mb-5" onClick={()=>{if(origin==="book")showBook(source);else if(origin==="topic")setVocabTab("topics");else gallery()}}>← {origin==="book"?"返回"+source:origin==="topic"?"返回词库":"返回主题"}</button>
+          <div className="ww-layout">
+            <div className="ww-intro">
+              <div className="ww-art">{art(Math.max(0,sceneNames.indexOf(sections[0]?.slug??(source==="我的收藏"?"saved":source==="我的错词"?"wrong":"all"))),true)}</div>
+              <h2>{title}</h2><p className="text-slate-500 text-sm mt-2">{pool.length} 条可练{pool.length>1?" · 本轮随机抽取，不重复":""}</p>
+            </div>
+            {pool.length?<div>
+              <h3 className="text-lg font-semibold">随机抽题</h3>
+              <div className="ww-number"><input type="number" aria-label="自定义题数" min={1} max={pool.length} value={amount===""?pool.length:amount==="empty"?"":amount} onFocus={e=>e.target.select()} onChange={e=>setAmount(e.target.value||"empty")}/><span> / {pool.length} 题</span></div>
+              {pool.length>1&&<input className="w-full accent-blue-600 cursor-pointer" type="range" min={1} max={pool.length} value={validCount?count:1} aria-label="拖动调整题数" onChange={e=>setAmount(e.target.value)}/>}
+              <div className="flex gap-5 text-sm text-slate-500">{[5,10,20,50].filter(n=>n<pool.length).concat(pool.length).map(n=><button key={n} className={"py-2 "+(n===count?"text-blue-700 font-bold":"")} onClick={()=>setAmount(String(n))}>{n===pool.length?"全部":n+" 题"}</button>)}</div>
+              {!validCount&&<p role="alert" className="text-sm text-rose-700">请输入 1 至 {pool.length} 的整数。</p>}
+              <fieldset className="mt-7"><legend className="text-lg font-semibold mb-2">练习方式</legend>
+                {["看中文选英文","看英文选中文","看中文拼英文"].map((m,i)=><label className="ww-mode" key={m}>
+                  <input type="radio" name="word-mode" checked={practiceMode===m} onChange={()=>setPracticeMode(m)}/><span>{m}</span><small>{["中文 → English","English → 中文","输入英文"][i]}</small>
+                </label>)}
+              </fieldset>
+              <button className="mt-7 rounded-lg w-full bg-blue-600 text-white font-semibold py-3 hover:bg-blue-700 disabled:opacity-40" disabled={!validCount} onClick={()=>beginWords(pool,count)}>开始练习{validCount?" · "+count+" 题":""} →</button>
+            </div>:<div className="py-8"><h3 className="text-xl font-semibold">{source==="我的错词"?"暂时没有错词":"还没有可练习的词"}</h3>
+            <p className="mt-2 mb-6 text-slate-500">{source==="我的错词"?"答错的词会自动出现在这里。":source==="我的收藏"?"在主题词库里点击 ☆ 收藏，即可单独练习收藏的词。":"可以先在词库挑选想练的单词。"}</p><Button onClick={()=>gallery()}>去选主题</Button></div>}
+          </div>
+        </section>:<Card>{current?<div className="mx-auto max-w-2xl space-y-5">
+        <div className={row+" justify-between text-sm text-slate-600"}><span>{practiceMode}　{index+1} / {round.length}</span>{save(current)}<button onClick={()=>gallery()}>重新选词</button></div>
         <progress className="w-full h-1 accent-blue-600" value={index+(grade!==null?1:0)} max={round.length}/>
         <h2 className="break-words py-3 text-2xl font-bold">{english?current.term:current.meaning_zh}</h2>
         {spell?<form className={row} onSubmit={e=>{e.preventDefault();submitWord(answer,norm(answer)===norm(current.term))}}><input autoFocus disabled={grade!==null} className={field+" flex-1"} aria-label="拼写英文" placeholder="输入英文" autoComplete="off" spellCheck={false} value={answer} onChange={e=>setAnswer(e.target.value)}/><button className={chip(true)} disabled={!answer.trim()||grade!==null}>检查拼写</button></form>:
         <div className="grid gap-3">{choices.map((e,i)=><button key={e.id} disabled={grade!==null} onClick={()=>submitWord(labelFor(e),e.id===current.id)} className={"rounded-xl border p-4 text-left text-sm "+(grade===null?"border-slate-200 hover:border-blue-500 hover:bg-blue-50":e.id===current.id?"border-green-600 bg-green-50 text-green-900":answer===labelFor(e)?"border-rose-500 bg-rose-50":"border-slate-100 text-slate-500")}><b className="mr-4">{"ABCD"[i]}</b>{labelFor(e)}</button>)}</div>}
-        {grade!==null&&<div role="status" className="space-y-3"><b className={grade?"text-green-700":"text-rose-700"}>{grade?"回答正确":"回答错误，已加入需要复习"}</b><p>{current.term} · {current.meaning_zh}</p><p>{current.example_sentence}</p><p className="text-sm text-slate-500">{current.example_translation_zh}</p><Button onClick={()=>{setIndex(index+1);setGrade(null);setAnswer("")}}>{index+1===round.length?"查看结果":"下一题 →"}</Button></div>}
-      </div>:<><h2 className="mb-5 text-xl font-bold">本轮答对 {round.length-mistakes.length} / {round.length} 题</h2><div className={row}>{mistakes.length>0&&<Button onClick={()=>beginWords(round.filter(e=>mistakes.includes(e.id)))}>只练本轮错词</Button>}<Button variant="secondary" onClick={()=>beginWords(round)}>再练这组</Button><Button variant="secondary" onClick={()=>setRound([])}>重新选词</Button></div>{showList(round.filter(e=>mistakes.includes(e.id)),true)}</>}
-      </Card>}
+        {grade!==null&&<div role="status" className="space-y-3"><b className={grade?"text-green-700":"text-rose-700"}>{grade?"回答正确":"回答错误，已加入我的错词"}</b><p>{current.term} · {current.meaning_zh}</p><p>{current.example_sentence}</p><p className="text-sm text-slate-500">{current.example_translation_zh}</p><Button onClick={()=>{setIndex(index+1);setGrade(null);setAnswer("")}}>{index+1===round.length?"查看结果":"下一题 →"}</Button></div>}
+      </div>:<><h2 className="mb-5 text-xl font-bold">本轮答对 {round.length-mistakes.length} / {round.length} 题</h2><div className={row}>{mistakes.length>0&&<Button onClick={()=>beginWords(round.filter(e=>mistakes.includes(e.id)))}>只练本轮错词</Button>}<Button variant="secondary" onClick={()=>beginWords(round)}>再练这组</Button><Button variant="secondary" onClick={()=>gallery()}>重新选词</Button></div>{showList(round.filter(e=>mistakes.includes(e.id)),true)}</>}
+      </Card>}</>}
       </>}
     </>;
   };

@@ -2033,7 +2033,7 @@ export const WriteWiseInteractiveMVP = () => {
   const Sidebar = () => <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white px-4 py-6 lg:flex lg:flex-col">
     <button onClick={() => setPage("dashboard")} className="mb-9 flex items-center gap-3 px-2 text-left"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-lg font-bold text-white">W</span><span><b className="block text-lg tracking-tight text-slate-900">WriteWise</b><small className="text-[10px] tracking-[0.16em] text-slate-400">IELTS WRITING</small></span></button>
     <div className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">学习空间</div>
-    <nav className="space-y-1">{nav.slice(0, 8).map(n => <button key={n.id} onClick={() => setPage(n.id)} className={"flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium " + (page === n.id ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-50")}><span className="w-5 text-center">{n.icon}</span>{n.label}</button>)}</nav>
+    <nav className="space-y-1"><a href="/practice/index.html" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-blue-700 hover:bg-blue-50"><span className="w-5 text-center">✎</span>改编练习<span className="ml-auto text-xs">215 题</span></a>{nav.slice(0, 8).map(n => <button key={n.id} onClick={() => setPage(n.id)} className={"flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium " + (page === n.id ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-50")}><span className="w-5 text-center">{n.icon}</span>{n.label}</button>)}</nav>
     <div className="mb-3 mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">个人积累</div>
     <nav className="space-y-1">{nav.slice(8).map(n => <button key={n.id} onClick={() => setPage(n.id)} className={"flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium " + (page === n.id ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-50")}><span className="w-5 text-center">{n.icon}</span>{n.label}</button>)}</nav>
 
@@ -2059,12 +2059,13 @@ export const WriteWiseInteractiveMVP = () => {
       <nav aria-label="移动端学习导航" className="pb-2 lg:hidden">
         <label htmlFor="writewise-mobile-page" className="sr-only">切换页面</label>
         <select id="writewise-mobile-page" value={isMainPage ? page : ""} onChange={event => {
+          if (event.target.value === "practice-v21") { window.location.assign("/practice/index.html"); return; }
           const destination = nav.find(item => item.id === event.target.value);
           if (destination) setPage(destination.id);
           else if (event.target.value === "admin") setPage("admin");
         }} className="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base font-medium text-slate-800">
           {!isMainPage && <option value="" disabled>{currentPageLabel}</option>}
-          <optgroup label="学习空间">{nav.slice(0, 8).map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</optgroup>
+          <optgroup label="学习空间"><option value="practice-v21">改编练习 · 215 题</option>{nav.slice(0, 8).map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</optgroup>
           <optgroup label="个人积累">{nav.slice(8).map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</optgroup>
           {page !== "admin" && <option value="admin">管理后台</option>}
         </select>

@@ -1,0 +1,49 @@
+.wwTabs,.wwMeta,.wwSplit,.wwActions,.wwLine,.wwQuick,.wwBooks{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.wwTabs{border-bottom:1px solid #dce3ed;margin-bottom:20px;gap:clamp(12px,3vw,34px)}
+.wwTabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#536379;padding:10px 0 14px}
+.wwTabs button.bg-blue-600{color:#1555db;border-color:currentColor}
+.wwBank,.wwOverview>section,.wwType{box-shadow:none;border:1px solid #e6ecf4;border-radius:12px}
+.wwLine,.wwSplit{justify-content:space-between}
+.wwLine button,.wwQuick button,.wwQuick a,.wwPersonal summary{color:#1454ce;cursor:pointer;font-size:14px;font-weight:600}
+.wwBooks{gap:6px;margin-top:12px}
+.wwBooks button{color:#3f5069;font-weight:500;min-width:55px;background:#f4f7fb;padding:8px 10px;border:none;border-radius:6px;font-size:14px}
+.wwBooks button:hover,.wwActions button:hover{background:#e8efff;color:#1243b4}
+.wwBooks button[aria-pressed=true]{background:#1758df;color:white}
+.wwRow{padding:24px 4px;border-bottom:1px solid #e4e9f1;content-visibility:auto;contain-intrinsic-size:auto 155px}
+.wwMeta{font-size:13px;color:#52637b;line-height:1.55;gap:7px 12px}
+.wwMeta b{color:#154fc7;background:#e8f0ff;border-radius:20px;padding:3px 11px}
+.wwMeta strong{color:#172944;font-size:16px}
+.wwMeta span+span{border-left:1px solid #d9e1eb;padding-left:12px}
+.wwMeta small{font-size:12px;color:#62738c}
+.wwPair{margin:12px 0 5px;line-height:1.45;overflow-wrap:anywhere}
+.wwPair strong{display:block;color:#11243f;font-size:19px}
+button:hover .wwPair strong{color:#1555db}
+.wwPair span{display:block;font:17px/1.45 Georgia,serif;color:#475c77;margin-top:3px}
+.wwSplit>div:first-child{flex:1 1 330px;min-width:0}
+.wwSplit p{margin-top:9px;color:#60728a;font-size:13px}
+.wwSplit em{font-style:normal;color:#047456}
+.wwActions{gap:16px;color:#1555db;font-size:14px;font-weight:600}
+.wwActions button{border-radius:8px;min-height:40px}
+.wwQuick,.wwPersonal{margin-bottom:18px;padding:15px 20px;background:#edf4ff;border-radius:10px;gap:12px 26px}
+.wwPersonal[open] summary{margin-bottom:14px}
+.wwMetrics{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;padding:16px 0;background:white;border-block:1px solid #e3eaf3;gap:20px 0}
+.wwMetrics div{padding:0 20px;border-left:1px solid #e3eaf3}
+.wwMetrics small{font-size:14px;color:#506077}
+.wwMetrics strong{display:block;color:#11243f;font-size:26px;margin-top:6px}
+.wwType h3{font-size:21px}
+.wwType:hover{border-color:#94b6ed}
+@media(max-width:680px){
+.wwMetrics{grid-template-columns:repeat(2,1fr)}
+.wwTabs button{font-size:13px}
+.wwBank{padding:12px}
+.wwBank input,.wwBank select{min-width:0;width:100%}
+.wwBank input[type=checkbox]{width:auto}
+.wwBooks{display:grid;grid-template-columns:repeat(5,1fr)}
+.wwBooks button{min-width:0;padding:9px 0;font-size:13px}
+.wwActions{gap:10px;justify-content:space-between;width:100%}
+.wwMeta{gap:6px;font-size:12px}
+.wwMeta span+span{padding-left:6px}
+.wwPair strong{font-size:17px}
+.wwPair span{font-size:16px}
+.wwRow{padding:19px 0}
+}

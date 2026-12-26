@@ -88,7 +88,7 @@ export function Study({home,goal,exam,reports,wrong,attempts,go,saveGoal,ask}:Pr
  {p&&<p>生成后从今天重新计时，旧计划将备份到本机。</p>}
  <button className="wwPrimary" disabled={busy} onClick={()=>create(false)}>本地生成计划</button>
  <button className="wwAlt" disabled={busy} onClick={()=>create(true)}>{busy?'正在生成，请稍候…':'用 DeepSeek 定制重点'}</button>
- <small>本地生成不耗额度。AI 版使用 1 次生成额度，仅发送设置和统计摘要，按阶段定制重点与建议，时间表由本地安排。</small></>:<p>请填写 1 至 180 之间的整数。</p>}
+ <small>AI 版仅发送设置和统计摘要，按阶段定制重点与建议，时间表由本地安排。</small></>:<p>请填写 1 至 180 之间的整数。</p>}
  {error&&<p role="alert">{error}</p>}</aside></div></div></section>
  }
  const {jobs,start,days,step,marks}=p

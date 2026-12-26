@@ -9,6 +9,28 @@ function Pattern({value}:{value:string}){
 }
 type PickState={source:string;volume:string;test:string;query:string;id:string;category:string}
 const emptyPick=(source="cambridge"):PickState=>({source,volume:"",test:"",query:"",id:"",category:""})
+function englishType(q:CatalogQuestion){
+  const label=(q.primaryType||q.question_type||"").trim()
+  return /[A-Za-z]/.test(label) && !/[一-鿿]/.test(label) ? label : ""
+}
+const typeSections = [
+  {title:"Task 1 · 学术类小作文", groups:["academic_task1"]},
+  {title:"Task 2 · 大作文", groups:["task2_essay"]},
+  {title:"书信类 · 培训类小作文", groups:["general_task1","general_letter_style","general_letter_purpose"]}
+]
+function BankTypeOptions({english,categories}:{english:string[],categories:QuestionCategory[]}){
+  return <>
+    <option value="全部">全部题型</option>
+    {english.length>0&&<optgroup label="英文题型">{english.map(type=><option key={type} value={"en:"+type}>{type}</option>)}</optgroup>}
+    {typeSections.map(({title,groups})=>{
+      const items=groups.flatMap(group=>categories.filter(c=>c.category_group===group)
+        .sort((a,b)=>a.sort_order-b.sort_order))
+      return items.length>0&&<optgroup key={title} label={title}>
+        {items.map(c=><option key={c.slug} value={c.slug}>{c.name_zh} · {c.name_en}</option>)}
+      </optgroup>
+    })}
+  </>
+}
 function bankSource(q:CatalogQuestion){return ["cambridge","writewise_original"].includes(q.source_kind)?q.source_kind:"other"}
 function pickFor(q:CatalogQuestion){return {...emptyPick(bankSource(q)),id:q.id,volume:String(volumeOf(q)||""),test:testOf(q)}}
 function paperText(q:CatalogQuestion){
@@ -1830,7 +1852,7 @@ useEffect(()=>{if(generatedId&&page==="practice")document.getElementById("genera
     const matchesBook = page !== "library" || selectedBookVolume === "全部" || String(volume) === selectedBookVolume;
     const matchesExam = filterExam === "全部" || q.exam_type === filterExam;
     const matchesTask = filterTask === "全部" || q.task_type === filterTask;
-    const matchesCategory = selectedCategorySlug === "全部" || (q.primaryType && selectedCategorySlug==="en:"+q.primaryType) || linkedSlugs.includes(selectedCategorySlug);
+    const matchesCategory = selectedCategorySlug === "全部" || selectedCategorySlug==="en:"+englishType(q) || linkedSlugs.includes(selectedCategorySlug);
     if (page === "library" && figuresOnly && !q.plotKind && !figureFor(q)) return false;
     const haystack = [...names(q),volume?"剑"+volume:"",volume?"剑 "+volume:"",q.primaryType,q.secondaryType,q.components,figureFor(q)?.title, q.title, q.prompt, q.topic || "", q.question_type || "", q.source_name || ""].join(" ").toLowerCase();
     return (!readingOnly || bilingualIds.has(q.id)) && (!favoritesOnly || favoriteQuestionIds.has(q.id)) && matchesBank && matchesBook && matchesExam && matchesTask && matchesCategory && haystack.includes(search.trim().toLowerCase());
@@ -2489,7 +2511,7 @@ exam:item.exam||(item.questionType==="Letter"?"General Training":"Academic"),
     const bankRows = catalogQuestions.filter(q => isCambridgeBank ? q.source_kind === "cambridge" : isWriteWiseBank ? q.source_kind === "writewise_original" : q.source_kind === "official_sample" || q.source_kind === "user_contributed");
     const activeBankCount = bankRows.length;
     const availableIds = new Set(bankRows.filter(q=>(filterExam==="全部"||q.exam_type===filterExam)&&(filterTask==="全部"||q.task_type===filterTask)).map(q=>q.id));
-    const englishTypes = [...new Set(bankRows.filter(q=>availableIds.has(q.id)).map(q=>q.primaryType).filter((value):value is string=>!!value))].sort();
+    const englishTypes = [...new Set(bankRows.filter(q=>availableIds.has(q.id)).map(englishType).filter(Boolean))].sort();
     const availableTypes = new Set(catalogLinks.filter(l=>availableIds.has(l.question_id)).map(l=>l.category_id));
     const bankTitle = isCambridgeBank ? "剑桥题库" : isWriteWiseBank ? "WriteWise 原创题" : "其他来源真题";
     const bankSubtitle = isCambridgeBank ? "按册数、Test 和写作任务排列。题面与图示为教学改写，原题请参阅对应书册。" : isWriteWiseBank ? "精选原创题。个人 AI 练习题可在学习总览回看。" : "官方样题提供原题链接，另附公开练习入口。";
@@ -2533,7 +2555,7 @@ exam:item.exam||(item.questionType==="Letter"?"General Training":"Academic"),
             setFilterTask(e.target.value);setFiguresOnly(false);
             setSelectedCategorySlug("全部");
           }} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="全部">全部任务</option><option>Task 1</option><option>Task 2</option></select>
-          <select aria-label="题型" value={selectedCategorySlug} onChange={e => {setSelectedCategorySlug(e.target.value);setFiguresOnly(false)}} className="min-w-0 w-full truncate rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="全部">全部题型</option>{englishTypes.length>0 && <optgroup label="英文题型">{englishTypes.map(type=><option key={type} value={"en:"+type}>{type}</option>)}</optgroup>}{catalogCategories.filter(c=>availableTypes.has(c.id)).map(c => <option key={c.slug} value={c.slug}>{c.name_zh} · {c.name_en}</option>)}</select>
+          <select aria-label="题型" value={selectedCategorySlug} onChange={e => {setSelectedCategorySlug(e.target.value);setFiguresOnly(false)}} className="min-w-0 w-full truncate rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><BankTypeOptions english={englishTypes} categories={catalogCategories.filter(c=>availableTypes.has(c.id))}/></select>
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="搜索中文、英文或 Test 1" className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-400" />
         </div>
 <div className="wwStats"><span>共 <b>{activeBankCount}</b> 道 · 当前 <b>{filteredCatalogQuestions.length}</b> 道</span><label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={favoritesOnly} onChange={event => setFavoritesOnly(event.target.checked)} />只看收藏</label>{<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={readingOnly} onChange={e=>setReadingOnly(e.target.checked)}/>范文含译文</label>}

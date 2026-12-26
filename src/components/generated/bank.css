@@ -1,49 +1,84 @@
-.wwTabs,.wwMeta,.wwSplit,.wwActions,.wwLine,.wwQuick,.wwBooks{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.wwTabs{border-bottom:1px solid #dce3ed;margin-bottom:20px;gap:clamp(12px,3vw,34px)}
-.wwTabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#536379;padding:10px 0 14px}
-.wwTabs button.bg-blue-600{color:#1555db;border-color:currentColor}
-.wwBank,.wwOverview>section,.wwType{box-shadow:none;border:1px solid #e6ecf4;border-radius:12px}
-.wwLine,.wwSplit{justify-content:space-between}
-.wwLine button,.wwQuick button,.wwQuick a,.wwPersonal summary{color:#1454ce;cursor:pointer;font-size:14px;font-weight:600}
-.wwBooks{gap:6px;margin-top:12px}
-.wwBooks button{color:#3f5069;font-weight:500;min-width:55px;background:#f4f7fb;padding:8px 10px;border:none;border-radius:6px;font-size:14px}
-.wwBooks button:hover,.wwActions button:hover{background:#e8efff;color:#1243b4}
-.wwBooks button[aria-pressed=true]{background:#1758df;color:white}
-.wwRow{padding:24px 4px;border-bottom:1px solid #e4e9f1;content-visibility:auto;contain-intrinsic-size:auto 155px}
+/* Keep question layout independent from the study checklist. */
+.wwBank,.wwOverview>section,.wwType{box-shadow:none;border:1px solid #e1e7ef;border-radius:14px}
+.wwBank{container:bank / inline-size}
+.wwTabs,.wwMeta,.wwLine,.wwQuick,.wwStats,.wwDetails{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.wwTabs{margin-bottom:20px;gap:10px}
+.wwTabs button{min-height:44px;padding:10px 20px;border-radius:11px}
+.wwTabs button:not(.bg-blue-600):hover,.wwBooks button:hover{background:#f2f7ff;border-color:#95b9fe;color:#154cca}
+.wwLine{gap:14px}
+.wwLine b{font-size:16px;color:#14233b}
+.wwLine button,.wwQuick button,.wwQuick a{color:#1454ce;cursor:pointer;font-size:14px;font-weight:600}
+.wwLine button:last-child{margin-left:auto}
+.wwLine .wwAll{font-size:13px;border-radius:6px;padding:5px 9px;border:1px solid #dfe6ef;color:#536379}
+.wwLine .wwAll[aria-pressed=true]{color:#1454ce;background:#ebf3ff;border-color:transparent}
+.wwBooks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px}
+.wwBooks button{color:#243b58;font-weight:600;background:white;min-height:48px;border:1px solid #dde5ef;border-radius:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.wwBooks button[aria-pressed=true]{background:#155bed;color:white;border-color:#155bed}
+.wwFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr);gap:10px;margin-top:18px}
+.wwFilters:has([aria-label=试卷]){grid-template-columns:.8fr 1fr .85fr 1fr 1.4fr}
+.wwFilters :is(select,input){min-width:0;width:100%;border-radius:9px;min-height:44px}
+.wwStats{background:#f6f9fd;margin-top:14px;padding:11px 14px;gap:8px 24px;color:#53667e;font-size:13px;border-radius:8px}
+.wwStats b{color:#172944}
+.wwStats>span{margin-right:auto}
+.wwStats label{cursor:pointer;white-space:nowrap}
+.wwStats input{width:15px;height:15px;accent-color:#155bed}
+.wwQuestion{display:grid;grid-template-columns:minmax(0,1fr) 286px;align-items:center;gap:24px;padding:20px 2px;border-bottom:1px solid #e4e9f1;content-visibility:auto;contain-intrinsic-size:auto 155px}
+.wwQuestion:last-child{border-bottom:none;padding-bottom:4px}
+.wwBody,.wwBody>button{min-width:0;max-width:100%;display:block}
+.wwBody>button{width:fit-content}
+.wwDetails{margin-top:9px;color:#5a6c85;font-size:13px;gap:5px 16px}
+.wwDetails em{font-style:normal;color:#047456}
+.wwActions{display:grid;grid-template-columns:1fr 1fr 1.12fr;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.wwActions button{border-radius:9px;min-height:42px;padding:8px 0;white-space:nowrap}
+.wwActions button:nth-child(2){color:#1555db}
+.wwActions button:nth-child(2):hover{background:#eff5ff}
+.wwQuick{margin-bottom:18px;padding:15px 20px;background:#edf4ff;border-radius:10px;gap:12px 26px}
 .wwMeta{font-size:13px;color:#52637b;line-height:1.55;gap:7px 12px}
 .wwMeta b{color:#154fc7;background:#e8f0ff;border-radius:20px;padding:3px 11px}
 .wwMeta strong{color:#172944;font-size:16px}
 .wwMeta span+span{border-left:1px solid #d9e1eb;padding-left:12px}
 .wwMeta small{font-size:12px;color:#62738c}
-.wwPair{margin:12px 0 5px;line-height:1.45;overflow-wrap:anywhere}
+.wwPair{margin:7px 0 0;line-height:1.45;overflow-wrap:anywhere}
 .wwPair strong{display:block;color:#11243f;font-size:19px}
 button:hover .wwPair strong{color:#1555db}
 .wwPair span{display:block;font:17px/1.45 Georgia,serif;color:#475c77;margin-top:3px}
-.wwSplit>div:first-child{flex:1 1 330px;min-width:0}
-.wwSplit p{margin-top:9px;color:#60728a;font-size:13px}
-.wwSplit em{font-style:normal;color:#047456}
-.wwActions{gap:16px;color:#1555db;font-size:14px;font-weight:600}
-.wwActions button{border-radius:8px;min-height:40px}
-.wwQuick,.wwPersonal{margin-bottom:18px;padding:15px 20px;background:#edf4ff;border-radius:10px;gap:12px 26px}
-.wwPersonal[open] summary{margin-bottom:14px}
 .wwMetrics{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;padding:16px 0;background:white;border-block:1px solid #e3eaf3;gap:20px 0}
 .wwMetrics div{padding:0 20px;border-left:1px solid #e3eaf3}
 .wwMetrics small{font-size:14px;color:#506077}
 .wwMetrics strong{display:block;color:#11243f;font-size:26px;margin-top:6px}
 .wwType h3{font-size:21px}
 .wwType:hover{border-color:#94b6ed}
-@media(max-width:680px){
-.wwMetrics{grid-template-columns:repeat(2,1fr)}
-.wwTabs button{font-size:13px}
-.wwBank{padding:12px}
-.wwBank input,.wwBank select{min-width:0;width:100%}
-.wwBank input[type=checkbox]{width:auto}
-.wwBooks{display:grid;grid-template-columns:repeat(5,1fr)}
-.wwBooks button{min-width:0;padding:9px 0;font-size:13px}
-.wwActions{gap:10px;justify-content:space-between;width:100%}
-.wwMeta{gap:6px;font-size:12px}
-.wwMeta span+span{padding-left:6px}
+
+@container bank (max-width:820px){
+.wwFilters,.wwFilters:has([aria-label=试卷]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.wwFilters input:nth-child(5){grid-column:1/-1}
+.wwStats>span{width:100%}
+.wwQuestion{grid-template-columns:minmax(0,1fr) 258px;gap:14px}
+}
+@container bank (max-width:680px){
+.wwQuestion{grid-template-columns:minmax(0,1fr);gap:13px;padding:18px 0}
+.wwActions{width:min(100%,320px)}
+.wwMeta{gap:5px 8px;font-size:12px}
+.wwMeta span+span{padding-left:8px}
+.wwBooks{gap:6px}
+.wwBooks button{min-height:44px;font-size:14px}
+.wwStats{gap:8px 14px;padding:10px}
+.wwStats label{font-size:12px;gap:5px}
 .wwPair strong{font-size:17px}
 .wwPair span{font-size:16px}
-.wwRow{padding:19px 0}
+}
+@container bank (max-width:490px){
+.wwBooks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wwLine{gap:6px}
+.wwLine b{font-size:14px}
+.wwLine button,.wwLine .wwAll{font-size:12px}
+.wwFilters :is(select,input){padding-inline:6px;font-size:13px}
+.wwDetails{gap:5px 10px;font-size:12px}
+.wwActions,.wwActions button{font-size:13px}
+}
+@media(max-width:680px){
+.wwMetrics{grid-template-columns:repeat(2,1fr)}
+.wwTabs{gap:6px;margin-bottom:12px}
+.wwTabs button{font-size:12px;padding:8px 4px;flex:auto}
+.wwBank{padding:12px}
 }

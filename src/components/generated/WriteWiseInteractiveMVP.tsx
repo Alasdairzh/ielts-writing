@@ -2522,9 +2522,9 @@ exam:item.exam||(item.questionType==="Letter"?"General Training":"Academic"),
 
       {page==="otherBank"&&<div className="wwQuick"><b>British Council 公开练习</b>{["academic","general-training"].map((kind,i)=><a key={kind} href={"https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/"+kind+"/writing?language=en"} target="_blank" rel="noreferrer">{i?"培训类":"学术类"} ↗</a>)}</div>}
       <Card className="wwBank">
-        <div className="wwLine">{isCambridgeBank&&<select className="rounded-lg border border-slate-200 px-3 py-2 text-sm" aria-label="试卷" value={testFilter} onChange={e=>setTestFilter(e.target.value)}><option value="全部">全部 Test</option>{[...new Set(bankRows.filter(q=>selectedBookVolume==="全部"||String(volumeOf(q))===selectedBookVolume).map(testOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true})).map(t=><option key={t} value={t}>Test {t}</option>)}</select>}<b>{isCambridgeBank?"选择册数":"筛选题目"}</b><button onClick={clearFilters}>清除筛选</button></div>
-        {isCambridgeBank && <div className="wwBooks"><button aria-pressed={selectedBookVolume==="全部"} onClick={()=>{setTestFilter("全部");setSelectedBookVolume("全部")}}>全部</button>{bookVolumeNumbers.map(volume => <button key={volume} aria-pressed={selectedBookVolume===String(volume)} onClick={() => {setTestFilter("全部");setSelectedBookVolume(selectedBookVolume === String(volume) ? "全部" : String(volume))}} className={"rounded-xl border px-2 py-3 text-sm font-semibold transition " + (selectedBookVolume === String(volume) ? "border-blue-300 bg-blue-50 text-blue-700" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300")}>剑 {volume}</button>)}</div>}
-        <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+<div className="wwLine"><b>{isCambridgeBank?"选择剑桥册数":"筛选题目"}</b>{isCambridgeBank&&<button className="wwAll" aria-pressed={selectedBookVolume==="全部"} onClick={()=>{setTestFilter("全部");setSelectedBookVolume("全部")}}>全部册数</button>}<button onClick={clearFilters}>清除筛选</button></div>
+{isCambridgeBank&&<div className="wwBooks">{bookVolumeNumbers.map(volume=><button key={volume} aria-pressed={selectedBookVolume===String(volume)} onClick={()=>{setTestFilter("全部");setSelectedBookVolume(selectedBookVolume===String(volume)?"全部":String(volume))}}>剑 {volume}</button>)}</div>}
+<div className="wwFilters">{isCambridgeBank&&<select className="rounded-lg border border-slate-200 px-3 py-2 text-sm" aria-label="试卷" value={testFilter} onChange={e=>setTestFilter(e.target.value)}><option value="全部">全部 Test</option>{[...new Set(bankRows.filter(q=>selectedBookVolume==="全部"||String(volumeOf(q))===selectedBookVolume).map(testOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"en",{numeric:true})).map(t=><option key={t} value={t}>Test {t}</option>)}</select>}
           <select aria-label="考试类型" value={filterExam} onChange={e => {
             setFilterExam(e.target.value);setFiguresOnly(false);
             setSelectedCategorySlug("全部");
@@ -2536,7 +2536,7 @@ exam:item.exam||(item.questionType==="Letter"?"General Training":"Academic"),
           <select aria-label="题型" value={selectedCategorySlug} onChange={e => {setSelectedCategorySlug(e.target.value);setFiguresOnly(false)}} className="min-w-0 w-full truncate rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm"><option value="全部">全部题型</option>{englishTypes.length>0 && <optgroup label="英文题型">{englishTypes.map(type=><option key={type} value={"en:"+type}>{type}</option>)}</optgroup>}{catalogCategories.filter(c=>availableTypes.has(c.id)).map(c => <option key={c.slug} value={c.slug}>{c.name_zh} · {c.name_en}</option>)}</select>
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="搜索中文、英文或 Test 1" className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-blue-400" />
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-500"><span>本题库已收录：<b className="text-slate-800">{activeBankCount}</b> 道</span><span>当前筛选结果：<b className="text-slate-800">{filteredCatalogQuestions.length}</b> 道</span><label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={favoritesOnly} onChange={event => setFavoritesOnly(event.target.checked)} />只看收藏</label>{<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={readingOnly} onChange={e=>setReadingOnly(e.target.checked)}/>范文含译文</label>}
+<div className="wwStats"><span>共 <b>{activeBankCount}</b> 道 · 当前 <b>{filteredCatalogQuestions.length}</b> 道</span><label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700"><input type="checkbox" checked={favoritesOnly} onChange={event => setFavoritesOnly(event.target.checked)} />只看收藏</label>{<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={readingOnly} onChange={e=>setReadingOnly(e.target.checked)}/>范文含译文</label>}
         {isCambridgeBank && <label className="flex items-center gap-2 text-sm text-blue-700"><input type="checkbox" checked={figuresOnly} onChange={event => {setFiguresOnly(event.target.checked);if(event.target.checked){setFilterExam("Academic");setFilterTask("Task 1");setSelectedCategorySlug("全部")}}} />只看有图题</label>}</div>
         {catalogLoading ? <div className="py-12 text-center text-sm text-slate-400">正在加载题库和学习资源…</div> : catalogError ? <div className="mt-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">题库暂时无法连接：{catalogError}</div> : filteredCatalogQuestions.length ? <div className="wwRows">{filteredCatalogQuestions.map(question => {
             const book = catalogBooks.find(item => item.id === question.book_id);
@@ -2547,17 +2547,17 @@ exam:item.exam||(item.questionType==="Letter"?"General Training":"Academic"),
             const tags = links.map(link => catalogCategories.find(category => category.id === link.category_id)).filter(Boolean) as QuestionCategory[];
             const translated=catalogEssays.filter(e=>e.question_id===question.id&&(e.parallel||e.chinese_translation?.trim())).length
             const source=book?"剑 "+book.volume_no:isWriteWiseBank?"原创":question.source_kind==="official_sample"?"官方样题":verificationStatusLabel(question)
-            return <div key={question.id} className="wwRow">
+return <article key={question.id} className="wwQuestion"><div className="wwBody">
               <div className="wwMeta"><b>{source}</b>{book&&<strong>Test {testOf(question)}</strong>}<span>{question.task_type}</span><span>{question.exam_type}</span><span>{kind||tags.find(t=>t.slug!=="gt_letter")?.name_zh||question.question_type}</span>{book&&<small>教学改写</small>}</div>
-              <div className="wwSplit"><div><button className="text-left" onClick={()=>openQuestionDetail(question)}><TitlePair q={question}/></button>
-              <p>{question.task_type==="Task 1"?"20 分钟 · 150 词起":"40 分钟 · 250 词起"}{count>0&&"　"+count+" 篇范文"}{translated>0&&<em>　{translated} 篇有译文</em>}</p></div>
-              <div className="wwActions">{renderQuestionFavorite(question.id)}<button onClick={()=>openQuestionDetail(question)}>{kind?"看图与范文":count?"查看范文":"题目详情"}</button><Button onClick={()=>startCatalogQuestion(question)}>开始练习</Button></div></div>
+              <button className="text-left" onClick={()=>openQuestionDetail(question)}><TitlePair q={question}/></button>
+<div className="wwDetails"><span>{question.task_type==="Task 1"?"20 分钟 · 150 词起":"40 分钟 · 250 词起"}</span>{count>0&&<span>{count} 篇范文</span>}{translated>0&&<em>{translated} 篇有译文</em>}            {question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="inline-flex text-xs font-medium text-blue-700 hover:underline">原始来源 ↗</a>}</div></div>
+              <div className="wwActions">{renderQuestionFavorite(question.id)}<button onClick={()=>openQuestionDetail(question)}>{kind?"看图与范文":count?"查看范文":"题目详情"}</button><Button onClick={()=>startCatalogQuestion(question)}>开始练习</Button></div></article>;
 
 
 
 
-            {question.source_url && <a href={question.source_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-medium text-blue-700 hover:underline">打开原始来源 ↗</a>}
-          </div>;
+
+
           })}</div> : <div className="mt-5 rounded-2xl border border-dashed border-slate-200 px-5 py-12 text-center">
           <p className="font-semibold text-slate-800">{catalogQuestions.length ? "没有找到符合筛选条件的题目" : isCambridgeBank ? "剑桥册数目录已建立，题目索引尚未导入" : isWriteWiseBank ? "原创练习题库尚未发布题目" : "其他来源真题尚未导入"}</p>
           <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-slate-500">{catalogQuestions.length ? "试试清除筛选条件，或进入题型专题学习。" : isCambridgeBank ? "目前已建立册数和题型结构，但尚未导入每一册的 Test / Task 题目记录。完整剑桥题干需要来自授权内容、合法来源或你提供的材料。" : isWriteWiseBank ? "这里将收录独立原创的 IELTS 练习题。正式发布前会检查题目指令、难度、题型和参考答案；不会把模板示例伪装成真题。" : "这里用于整理官方样题、其他公开来源和用户提供的回忆题。每条题目都会保留来源名称，并显示官方核验、来源已核对或待核验状态。"}</p>

@@ -1812,6 +1812,15 @@ export const WriteWiseInteractiveMVP = () => {
     setRound(shuffle(items).slice(0,size));setMistakes([]);setIndex(0);setGrade(null);setAnswer("")
   }
   const current=round[index]
+  const advanceWord=()=>{
+    setIndex(i=>i+1)
+    setGrade(null)
+    setAnswer("")
+  }
+  const nextWordButton=useRef<HTMLButtonElement>(null)
+  useEffect(()=>{
+    if(page==="vocabularyStudio"&&vocabTab==="practice"&&current&&grade!==null) nextWordButton.current?.focus()
+  },[page,vocabTab,current,grade])
   const choices=useMemo(()=>{
     if(!current)return []
     const used=new Set([norm(current.term),norm(current.meaning_zh)])
@@ -2844,13 +2853,15 @@ searchDict(entry.term);
             </div>:<div className="ww-paper"><h3 className="text-xl font-semibold">{source==="我的错词"?"暂时没有错词":"还没有可练习的词"}</h3>
             <p className="mt-2 mb-6 text-slate-500">{source==="我的错词"?"答错的词会自动出现在这里。":source==="我的收藏"?"在主题词库里点击 ☆ 收藏，即可单独练习收藏的词。":"可以先在词库挑选想练的单词。"}</p><Button onClick={()=>gallery()}>去选主题</Button></div>}
           </div>
-        </section>:<Card>{current?<div className="mx-auto max-w-2xl space-y-5">
+        </section>:<Card>{current?<div className="mx-auto max-w-2xl space-y-5" onKeyDown={e=>{
+        if(e.key==="Enter"&&(e.repeat||e.nativeEvent.isComposing||e.nativeEvent.keyCode===229))e.preventDefault()
+      }}>
         <div className={row+" justify-between text-sm text-slate-600"}><span>{practiceMode}　{index+1} / {round.length}</span>{save(current)}<button onClick={()=>gallery()}>重新选词</button></div>
         <progress className="w-full h-1 accent-blue-600" value={index+(grade!==null?1:0)} max={round.length}/>
         <h2 className="break-words py-3 text-2xl font-bold">{english?current.term:current.meaning_zh}</h2>
-        {spell?<form className={row} onSubmit={e=>{e.preventDefault();submitWord(answer,norm(answer)===norm(current.term))}}><input autoFocus disabled={grade!==null} className={field+" flex-1"} aria-label="拼写英文" placeholder="输入英文" autoComplete="off" spellCheck={false} value={answer} onChange={e=>setAnswer(e.target.value)}/><button className={chip(true)} disabled={!answer.trim()||grade!==null}>检查拼写</button></form>:
+        {spell?<form key={current.id} className={row} onSubmit={e=>{e.preventDefault();submitWord(answer,norm(answer)===norm(current.term))}}><input autoFocus disabled={grade!==null} className={field+" flex-1"} aria-label="拼写英文" placeholder="输入英文" autoComplete="off" spellCheck={false} value={answer} onChange={e=>setAnswer(e.target.value)}/><button className={chip(true)} disabled={!answer.trim()||grade!==null}>检查拼写</button></form>:
         <div className="grid gap-3">{choices.map((e,i)=><button key={e.id} disabled={grade!==null} onClick={()=>submitWord(labelFor(e),e.id===current.id)} className={"rounded-xl border p-4 text-left text-sm "+(grade===null?"border-slate-200 hover:border-blue-500 hover:bg-blue-50":e.id===current.id?"border-green-600 bg-green-50 text-green-900":answer===labelFor(e)?"border-rose-500 bg-rose-50":"border-slate-100 text-slate-500")}><b className="mr-4">{"ABCD"[i]}</b>{labelFor(e)}</button>)}</div>}
-        {grade!==null&&<div role="status" className="space-y-3"><b className={grade?"text-green-700":"text-rose-700"}>{grade?"回答正确":"回答错误，已加入我的错词"}</b><p>{current.term} · {current.meaning_zh}</p><p>{current.example_sentence}</p><p className="text-sm text-slate-500">{current.example_translation_zh}</p><Button onClick={()=>{setIndex(index+1);setGrade(null);setAnswer("")}}>{index+1===round.length?"查看结果":"下一题 →"}</Button></div>}
+        {grade!==null&&<div role="status" className="space-y-3"><b className={grade?"text-green-700":"text-rose-700"}>{grade?"回答正确":"回答错误，已加入我的错词"}</b><p>{current.term} · {current.meaning_zh}</p><p>{current.example_sentence}</p><p className="text-sm text-slate-500">{current.example_translation_zh}</p><button ref={nextWordButton} type="button" className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" onClick={advanceWord}>{index+1===round.length?"查看结果":"下一题 →"}</button><span className="ml-3 text-xs text-slate-500">按 Enter 继续</span></div>}
       </div>:<><h2 className="mb-5 text-xl font-bold">本轮答对 {round.length-mistakes.length} / {round.length} 题</h2><div className={row}>{mistakes.length>0&&<Button onClick={()=>beginWords(round.filter(e=>mistakes.includes(e.id)))}>只练本轮错词</Button>}<Button variant="secondary" onClick={()=>beginWords(round)}>再练这组</Button><Button variant="secondary" onClick={()=>gallery()}>重新选词</Button></div>{showList(round.filter(e=>mistakes.includes(e.id)),true)}</>}
       </Card>}</>}
       </>}
